@@ -1,0 +1,17 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 212.2 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.28     30.4 s  understood 0.986
+am_fenrir @1.32     29.4 s  understood 0.966
+am_fenrir @1.36     25.2 s  understood 0.966
+chose am_fenrir @1.28 (understood 0.986): tempo 1.050 -> about 28.9 s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s]  8%|▊         | 28.1M/360M [00:00<00:01, 294MB/s] 16%|█▌        | 56.2M/360M [00:00<00:01, 293MB/s] 24%|██▎       | 85.1M/360M [00:00<00:00, 297MB/s] 32%|███▏      | 114M/360M [00:00<00:00, 287MB/s]  40%|███▉      | 142M/360M [00:00<00:00, 293MB/s] 47%|████▋     | 170M/360M [00:00<00:00, 288MB/s] 55%|█████▍    | 198M/360M [00:00<00:00, 271MB/s] 66%|██████▋   | 239M/360M [00:00<00:00, 318MB/s] 78%|███████▊  | 282M/360M [00:00<00:00, 357MB/s] 89%|████████▉ | 322M/360M [00:01<00:00, 377MB/s]100%|██████████| 360M/360M [00:01<00:00, 336MB/s]
+aligned 103 words over 29.42 s, mean confidence 0.98, shortest word 0.04 s
+heard: America bought Alaska for about two cents an acre. In 1867, the United States paid Russia $7.2 million for the whole territory. Newspapers mocked the deal as Seward's Folly and Seward's Icebox. Critics called it a frozen wasteland fit only for polar bears. You see, the land was more than twice the size of Texas. Then prospectors found gold in the frozen ground. Later, oil turned up too. The icebox everyone laughed at became a treasure chest. Today it is the largest state in the country. Send this to anyone who thinks a bad deal stays bad. Remember the critics laughed because...
+intelligibility 0.995 (1.0 = every word understood)
+  delete: said ['dollars'] -> heard []
