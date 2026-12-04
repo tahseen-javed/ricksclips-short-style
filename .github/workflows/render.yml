@@ -142,4 +142,4 @@ jobs:
           for f in short.json audio voice_report.txt scene_report.txt stills_report.txt; do [ -e $P/$f ] && git add -f $P/$f; done; true
           [ "${{ inputs.mode }}" = "full" ] && [ -f $P/render.mp4 ] && git add -f $P/render.mp4 $P/check_report.txt || true
           git commit -qm "Build $P (${{ inputs.mode }})" || { echo "nothing to commit"; exit 0; }
-          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; echo "push race, retry $i"; sleep $((5 + RANDOM % 15)); done
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash -q && git push -q && break; echo "push race, retry $i"; sleep $((5 + RANDOM % 15)); done
