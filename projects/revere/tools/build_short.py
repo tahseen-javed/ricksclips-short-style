@@ -58,7 +58,7 @@ yard("PM", "library.png", "libfl.jpg"); box("PM", 0, 0.04, -2.9, [2.4, 0.06, 1.2
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
 put("bubH", "bubble", pos("HK", 0.0, 0.04, -3.0), 1.5); put("megaH", "mega", pos("HK", 4.0, 0.04, -2.8), 0.9)
 put("vilM", "village", pos("MA", 0.0, 0.04, -2.9), 1.2)
-human("revW", "revere", pos("WN", -1.2, 0.04, -2.4), face="happy", h=1.5); put("doorW", "door", pos("WN", 0.7, 0.04, -2.9), 1.3)
+human("revW", "revere", pos("WN", -1.3, 0.04, -2.4), face="happy", h=1.5); put("doorW", "door", pos("WN", 1.6, 0.04, -2.9), 1.3)
 put("ridR", "riders", pos("RD", 0.0, 0.04, -2.9), 1.0); put("finR", "finish", pos("RD", 4.2, 0.04, -2.9), 1.1)
 put("patT", "patrol", pos("PT", 0.0, 0.04, -2.9), 1.0); put("postT", "post", pos("PT", 4.2, 0.04, -2.8), 1.5)
 human("preP", "prescott", pos("PS", -2.0, 0.04, -2.4), face="happy", h=1.5); put("leapP", "leap", pos("PS", 1.4, 0.04, -2.9), 1.0)
@@ -109,10 +109,10 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 0.8, -3.0), dist=5.6, yaw=8, pitch=6)
+HOOK = dict(anchor=(0.0, 0.95, -3.0), dist=6.4, yaw=8, pitch=6)
 CAPX = dict(wordsPer=1, accent="#ff2d55", accentFrom=say("Send"), holdLast=True, accentWords=["never", "1775", "quieter", "regulars", "only", "captured", "concord", "prescott", "escaped", "warned", "1860", "poem", "lone", "faded"])
 def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: an RGB-glitch sign, re-placed in every hook shot, escalates by face
-    cid = T(s, "stop", at=at, dy=0.31, wf=0.62, hf=0.24); act(s, at, cid, face=face)
+    cid = T(s, "stop", at=at, dy=0.35, wf=0.62, hf=0.24); act(s, at, cid, face=face)
     if k: act(s, at, cid, pop=k)
     if shake: act(s, at, cid, shake=shake)
     return cid
@@ -123,8 +123,8 @@ s = crane("In 1775", "MA", (0.0, 0.8, -2.9), 6.4, 22, 2, 36, 8); c = STOP(s, "de
 s = S("almost everyone", "MA", (0.0, 0.8, -2.9), 5.0, -8, pitch=6, zoom=12); STOP(s, "esc"); act(s, rel(s, "Massachusetts"), "vilM", hop=0.15, shake=0.3)
 s = S("still called", "MA", (0.0, 0.8, -2.9), 4.8, 6, pitch=14, pitchTo=4); c = STOP(s, "esc"); act(s, rel(s, "called"), c, face="waitg", pop=1.3, shake=0.4); act(s, rel(s, "called") + 0.12, c, face="wait"); act(s, rel(s, "themselves"), "vilM", shake=0.5)
 # ---- His real warning was quieter. The Regulars are coming out. He was not even the only rider that night.
-s = S("His real", "WN", (-0.25, 0.8, -2.6), 6.2, -8, pitch=6, zoom=-10, pan=(-4, 0), dof=dict(focus="revW", blur=0.4)); ft(s, "revW", ["shocked", "happy", "smug"])
-s = S("The Regulars", "WN", (0.7, 0.7, -2.9), 4.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="doorW", blur=0.5)); act(s, 0.0, "doorW", pop=1.2, shake=0.6); snap(s, rel(s, "Regulars"), 10)
+s = S("His real", "WN", (-1.3, 0.85, -2.4), 4.2, 10, pitch=6, zoom=10, dof=dict(focus="revW", blur=0.4)); ft(s, "revW", ["shocked", "happy", "smug"])
+s = S("The Regulars", "WN", (1.6, 0.7, -2.9), 4.8, -6, pitch=6, zoom=8, type="macro", dof=dict(focus="doorW", blur=0.5)); act(s, 0.0, "doorW", pop=1.2, shake=0.6); snap(s, rel(s, "Regulars"), 10)
 s = crane("He was not", "RD", (0.0, 0.6, -2.9), 6.6, -22, 2, 50, 10); T(s, "notonly", at=rel(s, "only"), dy=0.38, wf=0.62); act(s, rel(s, "rider"), "ridR", shake=0.4)
 # ---- You see, a British patrol captured Revere before he ever reached Concord. A young doctor named Samuel Prescott escaped the same patrol.
 s = S("You see", "PT", (0.0, 0.6, -2.9), 5.6, -14, pitch=6, yawTo=-4); act(s, rel(s, "patrol"), "patT", shake=0.4)
@@ -141,7 +141,7 @@ s = S("Then in", "PM", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cuta
 s = S("poem made", "PM", (0.0, 0.75, -2.9), 4.4, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="poemM", blur=0.5)); act(s, 0.0, "poemM", pop=1.2, shake=0.6); T(s, "lone", at=rel(s, "lone"), dy=0.38, wf=0.5); snap(s, 0.05, 10)
 s = S("The doctor faded", "PM", (0.0, 0.75, -2.9), 5.2, -6, pitch=6, zoom=-10, pan=(-4, 0)); act(s, rel(s, "faded"), "poemM", face="fade", shake=0.4); T(s, "faded", at=rel(s, "faded"), dy=0.38, wf=0.62)
 # ---- Send this to anyone who still yells that line. Because the real Paul Revere
-s = S("Send this", "HK", (4.0, 0.55, -2.8), 4.6, 12, pitch=6, yawTo=-2); act(s, rel(s, "yells"), "megaH", pop=1.2, shake=0.6); cfx(s, rel(s, "yells"), "bang", "megaH", 0.5)
+s = S("Send this", "HK", (4.35, 0.55, -2.8), 5.0, 12, pitch=6, yawTo=-2); act(s, rel(s, "yells"), "megaH", pop=1.2, shake=0.6); cfx(s, rel(s, "yells"), "bang", "megaH", 0.5)
 s = S("Because the", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "bubH", face="x", shake=0.3); act(s, rel(s, "Paul"), "bubH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 
