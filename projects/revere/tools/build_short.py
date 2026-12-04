@@ -119,7 +119,8 @@ def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: an
 # ---- Paul Revere never shouted the British are coming. In 1775, almost everyone in Massachusetts still called themselves British.
 s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "g1", 0.0, k=1.3, shake=0.2); act(s, 0.12, c, face="g2"); act(s, 0.3, c, face="default", pop=1.2)
 act(s, 0.0, "bubH", face="default", shake=0.4); act(s, rel(s, "never"), "bubH", face="x", pop=1.2, shake=0.7)
-s = crane("In 1775", "MA", (0.0, 0.8, -2.9), 6.4, 22, 2, 36, 8); c = STOP(s, "default"); act(s, rel(s, "1775"), c, face="escg", pop=1.3, shake=0.4); act(s, rel(s, "1775") + 0.12, c, face="esc"); snap(s, rel(s, "1775"), 9)
+s = S("shouted the", "HK", (0.0, 0.95, -3.0), 5.6, -6, pitch=4, zoom=12); STOP(s, "default"); act(s, 0.0, "bubH", face="x", shake=0.3); act(s, rel(s, "coming"), "bubH", pop=1.15, shake=0.5); snap(s, rel(s, "coming"), 10)
+s = crane("In 1775", "MA", (0.0, 0.8, -2.9), 6.4, 22, 2, 36, 8); c = STOP(s, "default"); act(s, rel(s, "1775"), c, face="escg", pop=1.3, shake=0.4); act(s, rel(s, "1775") + 0.12, c, face="esc")
 s = S("almost everyone", "MA", (0.0, 0.8, -2.9), 5.0, -8, pitch=6, zoom=12); STOP(s, "esc"); act(s, rel(s, "Massachusetts"), "vilM", hop=0.15, shake=0.3)
 s = S("still called", "MA", (0.0, 0.8, -2.9), 4.8, 6, pitch=14, pitchTo=4); c = STOP(s, "esc"); act(s, rel(s, "called"), c, face="waitg", pop=1.3, shake=0.4); act(s, rel(s, "called") + 0.12, c, face="wait"); act(s, rel(s, "themselves"), "vilM", shake=0.5)
 # ---- His real warning was quieter. The Regulars are coming out. He was not even the only rider that night.
@@ -141,7 +142,8 @@ s = S("Then in", "PM", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cuta
 s = S("poem made", "PM", (0.0, 0.75, -2.9), 4.4, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="poemM", blur=0.5)); act(s, 0.0, "poemM", pop=1.2, shake=0.6); T(s, "lone", at=rel(s, "lone"), dy=0.38, wf=0.5); snap(s, 0.05, 10)
 s = S("The doctor faded", "PM", (0.0, 0.75, -2.9), 5.2, -6, pitch=6, zoom=-10, pan=(-4, 0)); act(s, rel(s, "faded"), "poemM", face="fade", shake=0.4); T(s, "faded", at=rel(s, "faded"), dy=0.38, wf=0.62)
 # ---- Send this to anyone who still yells that line. Because the real Paul Revere
-s = S("Send this", "HK", (4.35, 0.55, -2.8), 5.0, 12, pitch=6, yawTo=-2); act(s, rel(s, "yells"), "megaH", pop=1.2, shake=0.6); cfx(s, rel(s, "yells"), "bang", "megaH", 0.5)
+s = S("Send this", "HK", (4.35, 0.55, -2.8), 5.0, 12, pitch=6, yawTo=-2); act(s, 0.1, "megaH", shake=0.3)
+s = S("who still yells", "HK", (4.35, 0.55, -2.8), 4.4, -8, pitch=4, zoom=12); act(s, rel(s, "yells"), "megaH", pop=1.2, shake=0.6); cfx(s, rel(s, "yells"), "bang", "megaH", 0.5)
 s = S("Because the", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "bubH", face="x", shake=0.3); act(s, rel(s, "Paul"), "bubH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 

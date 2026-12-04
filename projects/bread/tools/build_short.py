@@ -133,7 +133,8 @@ s = S("or face", "NY", (-3.55, 1.0, -2.4), 4.6, 8, pitch=14, pitchTo=4); ft(s, "
 s = crane("Families went", "HM", (0.0, 0.9, -2.5), 6.8, 22, 2, 38, 8); ft(s, "maeH", ["happy", "nervous"]); ft(s, "pipH", ["shocked", "happy"])
 s = S("sawing every", "HM", (4.2, 0.75, -2.6), 3.6, -6, pitch=8, zoom=12, type="macro", dof=dict(focus="saw2H", blur=0.5)); act(s, 0.05, "saw2H", shake=0.6); T(s, "byhand", at=rel(s, "hand"), dy=0.38, wf=0.5)
 # ---- You see, the war was eating everything. Sliced loaves needed extra wax paper to stay fresh.
-s = S("You see", "WF", (0.0, 1.0, -3.0), 5.4, 10, pitch=6, zoom=-12); act(s, rel(s, "eating"), "warW", face="eat", shake=0.7); T(s, "eats", at=rel(s, "war"), dy=0.38, wf=0.66); snap(s, rel(s, "eating"), 9)
+s = S("You see", "WF", (0.0, 1.0, -3.0), 5.4, 10, pitch=6, zoom=-12); act(s, rel(s, "war"), "warW", shake=0.4)
+s = S("eating everything", "WF", (0.0, 1.0, -3.0), 4.8, -8, pitch=6, zoom=12); act(s, 0.0, "warW", face="eat", shake=0.7); T(s, "eats", at=0.05, dy=0.38, wf=0.66); snap(s, 0.05, 9)
 s = S("Sliced loaves needed", "PT", (0.0, 0.8, -2.8), 3.8, 14, pitch=6, yawTo=-4, type="macro", dof=dict(focus="waxP", blur=0.5)); act(s, 0.1, "waxP", shake=0.4)
 s = S("wax paper", "PT", (0.0, 0.8, -2.8), 4.6, -4, pitch=14, pitchTo=3); T(s, "waxc", at=0.05, dy=0.38, wf=0.56); act(s, rel(s, "fresh"), "waxP", face="fresh", shake=0.5)
 # ---- Officials also hoped the ban would hold down bread prices. The savings turned out tiny, and shoppers were furious.
