@@ -195,3 +195,12 @@ frame width in close-ups, cute characters (big round heads, shiny eyes, blush).
 - Template _tmp/v33/tb.py + tm.py (splice_v.py): same-set glides only when the anchors are < 1.2 m apart, otherwise dissolve (half-seen signs mid-glide in eno). Multi-face card names: count them (roll faces r1..r8, an 'r9' silently fell back to default).
 - Frame-safety misses of the local check: a character hidden by hide() at t=0 is still visible on frame 0 (start it at PARK instead); "_" decor with text (firehouse sign, 1867 board) gets cut at edges - give text props checked ids; a decor tree can cover a sign; cards in yaw-arc macros drift off the edge (use push/pull under cards).
 - Renders: bulb 3 (Rosa/firehouse edge, then tree over the sign), eno 2, chunks 2, streisand 1 (+1 cancelled). ~677K new tokens for 4 videos = ~169K each (under the 200K cap).
+
+## Videos 37-40 (sliced bread ban, cotton candy dentist, Alaska 2 cents, Paul Revere) -> projects/bread, floss, alaska, revere (one chat, 2026-12-04)
+- tools/v37_assets.py (copy to each project): hats toque, kerchief, garrison, boater, headmirror, ushanka, prospector, tricorn; bodies baker, polka, official, dentist, candy, furcoat, flannel, colonial, frock; build_cast6(); stopper_units() (words/chars appear one by one: falling stack, typewriter), scratch() (scratch-off), glitch() (RGB split).
+- Template _tmp/v37/tb37.py = v33 tb.py + captions CAPX: accent colour from say("Send") (share line) + accentWords keywords (lower-case, no trailing punctuation: render.mjs clean() strips . , ; :), holdLast keeps the last caption to the final frame. render.mjs/stage.js got caption colour (committed).
+- make_assets.py needs the font path as argv[2] (fonts/Montserrat-ExtraBold.ttf), else stamp()/fit() crash on B.FONT=None.
+- Cloud stills gate TOO_BRIGHT (mean luma > 215) hit 3 of 4 videos on the first try: white clinic set (floss), steep 62-degree crane over snow (alaska), cream cutaway paper (revere). Keep crane pitch <= 40 over pale floors, sun <= 2.0 / fill <= 1.3 on white sets, cutaway paper luma <= ~190. The local dry run does not catch it.
+- camcheck DIAGRAM_MISSING: every video needs one cutaway diagram before the last shot (counter with a number in items, or timeline with years).
+- Never `git add projects/<name>` after a local asset build (it commits bg/props/puppets/textures/short.json); add only projects/<name>/tools.
+- Phrases: "7.2" -> say("72"); a repeated opener ("Revere never" = word 2 and word 60) needs a longer unique phrase ("Revere never finished").
