@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "bigger",
+ "size": [
+  880,
+  420
+ ],
+ "feetY": 420,
+ "head": {
+  "center": [
+   440.0,
+   210.0
+  ],
+  "diameter": 880
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    438,
+    416,
+    4,
+    4
+   ],
+   "pivot": [
+    440.0,
+    418
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    880,
+    420
+   ],
+   "pivot": [
+    440.0,
+    210.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "treas",
+ "size": [
+  700,
+  460
+ ],
+ "feetY": 460,
+ "head": {
+  "center": [
+   350.0,
+   230.0
+  ],
+  "diameter": 700
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    348,
+    456,
+    4,
+    4
+   ],
+   "pivot": [
+    350.0,
+    458
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    700,
+    460
+   ],
+   "pivot": [
+    350.0,
+    230.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

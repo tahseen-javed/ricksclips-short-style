@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "bearc",
+ "size": [
+  1012,
+  302
+ ],
+ "feetY": 302,
+ "head": {
+  "center": [
+   506.0,
+   151.0
+  ],
+  "diameter": 1012
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    504,
+    298,
+    4,
+    4
+   ],
+   "pivot": [
+    506.0,
+    300
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1012,
+    302
+   ],
+   "pivot": [
+    506.0,
+    151.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

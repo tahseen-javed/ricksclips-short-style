@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "check",
+ "size": [
+  1500,
+  900
+ ],
+ "feetY": 900,
+ "head": {
+  "center": [
+   750.0,
+   450.0
+  ],
+  "diameter": 1500
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    748,
+    896,
+    4,
+    4
+   ],
+   "pivot": [
+    750.0,
+    898
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1500,
+    900
+   ],
+   "pivot": [
+    750.0,
+    450.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

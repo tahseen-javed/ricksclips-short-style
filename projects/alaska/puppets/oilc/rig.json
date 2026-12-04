@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "oilc",
+ "size": [
+  714,
+  288
+ ],
+ "feetY": 288,
+ "head": {
+  "center": [
+   357.0,
+   144.0
+  ],
+  "diameter": 714
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    355,
+    284,
+    4,
+    4
+   ],
+   "pivot": [
+    357.0,
+    286
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    714,
+    288
+   ],
+   "pivot": [
+    357.0,
+    144.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

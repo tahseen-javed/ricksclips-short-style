@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "name": "compare",
+ "size": [
+  1600,
+  1100
+ ],
+ "feetY": 1100,
+ "head": {
+  "center": [
+   800.0,
+   550.0
+  ],
+  "diameter": 1600
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    798,
+    1096,
+    4,
+    4
+   ],
+   "pivot": [
+    800.0,
+    1098
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1600,
+    1100
+   ],
+   "pivot": [
+    800.0,
+    550.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "x2": {
+   "file": "faces/x2.png",
+   "size": [
+    1600,
+    1100
+   ],
+   "pivot": [
+    800.0,
+    550.0
+   ],
+   "center": [
+    800.0,
+    550.0
+   ],
+   "diameter": 1600
+  }
+ }
+}

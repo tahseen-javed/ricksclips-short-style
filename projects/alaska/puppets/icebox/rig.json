@@ -1,0 +1,84 @@
+{
+ "version": 2,
+ "name": "icebox",
+ "size": [
+  1300,
+  1300
+ ],
+ "feetY": 1300,
+ "head": {
+  "center": [
+   650.0,
+   650.0
+  ],
+  "diameter": 1300
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    648,
+    1296,
+    4,
+    4
+   ],
+   "pivot": [
+    650.0,
+    1298
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1300,
+    1300
+   ],
+   "pivot": [
+    650.0,
+    650.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "open": {
+   "file": "faces/open.png",
+   "size": [
+    1300,
+    1300
+   ],
+   "pivot": [
+    650.0,
+    650.0
+   ],
+   "center": [
+    650.0,
+    650.0
+   ],
+   "diameter": 1300
+  },
+  "treasure": {
+   "file": "faces/treasure.png",
+   "size": [
+    1300,
+    1300
+   ],
+   "pivot": [
+    650.0,
+    650.0
+   ],
+   "center": [
+    650.0,
+    650.0
+   ],
+   "diameter": 1300
+  }
+ }
+}

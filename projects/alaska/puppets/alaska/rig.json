@@ -1,0 +1,84 @@
+{
+ "version": 2,
+ "name": "alaska",
+ "size": [
+  1500,
+  1200
+ ],
+ "feetY": 1200,
+ "head": {
+  "center": [
+   750.0,
+   600.0
+  ],
+  "diameter": 1500
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    748,
+    1196,
+    4,
+    4
+   ],
+   "pivot": [
+    750.0,
+    1198
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1500,
+    1200
+   ],
+   "pivot": [
+    750.0,
+    600.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "gold": {
+   "file": "faces/gold.png",
+   "size": [
+    1500,
+    1200
+   ],
+   "pivot": [
+    750.0,
+    600.0
+   ],
+   "center": [
+    750.0,
+    600.0
+   ],
+   "diameter": 1500
+  },
+  "laugh": {
+   "file": "faces/laugh.png",
+   "size": [
+    1500,
+    1200
+   ],
+   "pivot": [
+    750.0,
+    600.0
+   ],
+   "center": [
+    750.0,
+    600.0
+   ],
+   "diameter": 1500
+  }
+ }
+}

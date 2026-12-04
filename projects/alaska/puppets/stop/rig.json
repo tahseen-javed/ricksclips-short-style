@@ -1,0 +1,132 @@
+{
+ "version": 2,
+ "name": "stop",
+ "size": [
+  1000,
+  470
+ ],
+ "feetY": 470,
+ "head": {
+  "center": [
+   500.0,
+   235.0
+  ],
+  "diameter": 1000
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    498,
+    466,
+    4,
+    4
+   ],
+   "pivot": [
+    500.0,
+    468
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "s0": {
+   "file": "faces/s0.png",
+   "size": [
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ],
+   "center": [
+    500.0,
+    235.0
+   ],
+   "diameter": 1000
+  },
+  "s1": {
+   "file": "faces/s1.png",
+   "size": [
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ],
+   "center": [
+    500.0,
+    235.0
+   ],
+   "diameter": 1000
+  },
+  "s2": {
+   "file": "faces/s2.png",
+   "size": [
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ],
+   "center": [
+    500.0,
+    235.0
+   ],
+   "diameter": 1000
+  },
+  "esc": {
+   "file": "faces/esc.png",
+   "size": [
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ],
+   "center": [
+    500.0,
+    235.0
+   ],
+   "diameter": 1000
+  },
+  "wait": {
+   "file": "faces/wait.png",
+   "size": [
+    1000,
+    470
+   ],
+   "pivot": [
+    500.0,
+    235.0
+   ],
+   "center": [
+    500.0,
+    235.0
+   ],
+   "diameter": 1000
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "laughc",
+ "size": [
+  972,
+  300
+ ],
+ "feetY": 300,
+ "head": {
+  "center": [
+   486.0,
+   150.0
+  ],
+  "diameter": 972
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    484,
+    296,
+    4,
+    4
+   ],
+   "pivot": [
+    486.0,
+    298
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    972,
+    300
+   ],
+   "pivot": [
+    486.0,
+    150.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

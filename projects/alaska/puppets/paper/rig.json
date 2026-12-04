@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "name": "paper",
+ "size": [
+  1200,
+  1400
+ ],
+ "feetY": 1400,
+ "head": {
+  "center": [
+   600.0,
+   700.0
+  ],
+  "diameter": 1200
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    598,
+    1396,
+    4,
+    4
+   ],
+   "pivot": [
+    600.0,
+    1398
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1200,
+    1400
+   ],
+   "pivot": [
+    600.0,
+    700.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "icebox": {
+   "file": "faces/icebox.png",
+   "size": [
+    1200,
+    1400
+   ],
+   "pivot": [
+    600.0,
+    700.0
+   ],
+   "center": [
+    600.0,
+    700.0
+   ],
+   "diameter": 1200
+  }
+ }
+}

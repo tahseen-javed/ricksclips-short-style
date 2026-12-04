@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "waste",
+ "size": [
+  932,
+  298
+ ],
+ "feetY": 298,
+ "head": {
+  "center": [
+   466.0,
+   149.0
+  ],
+  "diameter": 932
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    464,
+    294,
+    4,
+    4
+   ],
+   "pivot": [
+    466.0,
+    296
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    932,
+    298
+   ],
+   "pivot": [
+    466.0,
+    149.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}
