@@ -1,31 +1,31 @@
-music: 27.0 s, 1775 fife-and-drum march 126 + midnight gallop 140 + story-twist ballad 116
-   autofit S02 distance 5.0 -> 6.3
+music: 32.6 s, 1775 fife-and-drum march 126 + midnight gallop 140 + story-twist ballad 116
+   autofit S02 distance 5.0 -> 6.7
    autofit S03 distance 4.8 -> 6.1
-   autofit S08 distance 4.6 -> 5.2
+   autofit S08 distance 4.6 -> 5.5
    autofit S14 distance 4.8 -> 5.4
-   autofit S16 distance 4.4 -> 5.9
+   autofit S16 distance 4.4 -> 6.2
    autofit S18 distance 5.0 -> 6.3
 shot  start   dur  phrase
-S00    0.00  1.90  0                          d 6.4
-S01    1.90  1.14  In 1775                    d 6.4  snap
-S02    3.04  1.30  almost everyone            d 6.3
-S03    4.34  1.32  still called               d 6.1
-S04    5.66  1.31  His real                   d 4.2
-S05    6.97  1.12  The Regulars               d 4.8  snap
-S06    8.09  1.36  not even                   d 6.6
-S07    9.45  1.16  You see                    d 5.6
-S08   10.61  0.98  captured Revere            d 5.2  snap
-S09   11.59  0.96  ever reached               d 5.0
-S10   12.55  1.54  A young                    d 4.6
-S11   14.09  1.16  escaped the                d 6.0  snap
-S12   15.25  0.98  Prescott galloped          d 5.0
-S13   16.23  1.24  and warned                 d 5.8
-S14   17.47  1.61  Revere never finished      d 5.4
-S15   19.08  1.38  Then in                    d 6.6
-S16   20.46  1.54  poem made                  d 5.9  snap
-S17   22.00  1.32  The doctor faded           d 5.2
-S18   23.32  1.84  Send this                  d 6.3
-S19   25.16  1.41  Because the                d 5.4
+S00    0.00  2.50  0                          d 6.4
+S01    2.50  1.36  In 1775                    d 6.4  snap
+S02    3.86  1.60  almost everyone            d 6.7
+S03    5.46  1.56  still called               d 6.1
+S04    7.02  1.62  His real                   d 4.2
+S05    8.64  1.44  The Regulars               d 4.8  snap
+S06   10.08  1.76  not even                   d 6.6
+S07   11.84  1.32  You see                    d 5.6
+S08   13.16  1.32  captured Revere            d 5.5  snap
+S09   14.48  1.12  ever reached               d 5.0
+S10   15.60  1.96  A young                    d 4.6
+S11   17.56  1.32  escaped the                d 6.0  snap
+S12   18.88  1.22  Prescott galloped          d 5.0
+S13   20.10  1.40  and warned                 d 5.8
+S14   21.50  1.82  Revere never finished      d 5.4
+S15   23.32  1.60  Then in                    d 6.6
+S16   24.92  1.82  poem made                  d 6.2  snap
+S17   26.74  1.66  The doctor faded           d 5.2
+S18   28.40  2.20  Send this                  d 6.3
+S19   30.60  1.62  Because the                d 5.2
 snaps 5, comic fx 2
 frame check: 0 CUT flags
-wrote short.json: 20 shots, 26 characters, 17 props, voice 26.57 s
+wrote short.json: 20 shots, 26 characters, 17 props, voice 32.22 s
