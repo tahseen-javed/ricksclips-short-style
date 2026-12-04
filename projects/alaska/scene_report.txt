@@ -1,0 +1,30 @@
+music: 32.6 s, 1867 balalaika folk 132 + gold-rush adventure 128 + treasure triumph 120
+   autofit S03 distance 4.8 -> 6.1
+   autofit S14 distance 4.4 -> 4.7
+   autofit S17 distance 4.4 -> 5.2
+shot  start   dur  phrase
+S00    0.00  1.28  0                          d 5.6
+S01    1.28  1.24  about two                  d 4.8  snap
+S02    2.52  1.20  In 1867                    d 6.4
+S03    3.72  1.18  the United                 d 6.1
+S04    4.90  1.94  Russia                     d 4.2
+S05    6.84  1.22  for the whole              d 6.0
+S06    8.06  1.42  Newspapers mocked          d 5.0
+S07    9.48  0.82  Seward's Folly             d 4.2  snap
+S08   10.30  1.26  and Seward's               d 6.0
+S09   11.56  1.82  Critics called             d 4.6
+S10   13.38  1.60  fit only                   d 6.0
+S11   14.98  1.48  You see                    d 6.8
+S12   16.46  1.54  twice the                  d 6.6  snap
+S13   18.00  1.30  Then prospectors           d 4.6
+S14   19.30  1.58  gold in                    d 4.7
+S15   20.88  1.50  Later oil                  d 6.6  snap
+S16   22.38  1.48  The icebox                 d 5.0
+S17   23.86  1.64  became a                   d 5.2
+S18   25.50  1.86  it is the                  d 6.6  snap
+S19   27.36  1.04  Send this                  d 4.2
+S20   28.40  1.83  who thinks                 d 5.6
+S21   30.23  1.95  Remember                   d 4.4
+snaps 5, comic fx 2
+frame check: 0 CUT flags
+wrote short.json: 22 shots, 22 characters, 19 props, voice 32.18 s
