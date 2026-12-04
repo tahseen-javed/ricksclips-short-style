@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Normal, clear American male voiceover with Kokoro TTS (free, runs on the runner).
-Renders every line with am_michael and am_fenrir at three speeds, scores each take with Whisper
-against the script (numbers stay digits on both sides, so only real mishearings count) and keeps the
-fastest take that is still understood almost perfectly (>= 0.965). Pauses inside a line are squeezed
+Channel speed (user, 2026-12-04): 3.2 script words per second. am_fenrir is rendered, the Kokoro speed is
+searched until the take lands on words/3.2 seconds, a gentle atempo (0.96-1.04) closes the rest, and the
+take is scored with Whisper against the script (numbers stay digits on both sides). Pauses inside a line are squeezed
 to <= 0.16 s; a line starting with "~" is followed by a short dramatic pause (0.45 s in total).
 Light presence EQ, gentle compression, -15 LUFS.
 usage: make_voice.py <audio folder> <target seconds>"""
@@ -13,7 +13,7 @@ from kokoro import KPipeline
 d = sys.argv[1].rstrip("/") + "/"; target = float(sys.argv[2]); SR = 24000
 LINES = [l.strip() for l in open(d + "tts.txt", encoding="utf-8") if l.strip()]
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
-VOICES, SPEEDS = ["am_fenrir"], [1.28, 1.32, 1.36]       # the channel voice, energetic
+VOICE, WPS = "am_fenrir", 3.2       # the channel voice and its fixed speed (script words per second)
 
 
 def squeeze(a, keep=0.14, thr=0.012):
@@ -51,18 +51,16 @@ def understood(a):
     return difflib.SequenceMatcher(None, ref, hyp, autojunk=False).ratio()
 
 
-rows = []
-for v in VOICES:
-    for sp in SPEEDS:
-        try: a = gen(v, sp)
-        except Exception as e: print("skip %s: %s" % (v, e)); break
-        rows.append(("%s @%.2f" % (v, sp), a, understood(a)))
-        print("%-18s %5.1f s  understood %.3f" % (rows[-1][0], len(a) / SR, rows[-1][2]))
+nw = len(open(d + "script.txt", encoding="utf-8").read().split()); target = nw / WPS
+sp = 1.0; a = gen(VOICE, sp)
+for _ in range(4):                                   # secant-like search: duration ~ 1/speed for the spoken part
+    dur = len(a) / SR; print("%s @%.3f  %5.2f s  (target %.2f s for %d words)" % (VOICE, sp, dur, target, nw))
+    if abs(dur / target - 1) < 0.012: break
+    sp = max(0.6, min(1.6, sp * dur / target)); a = gen(VOICE, sp)
 if os.path.exists(d + "_cand.wav"): os.remove(d + "_cand.wav")
-good = [r for r in rows if r[2] >= 0.975]
-name, a, sco = min(good, key=lambda r: len(r[1])) if good else max(rows, key=lambda r: r[2])
-dur = len(a) / SR; tempo = min(1.05, max(1.0, dur / target))
-print("chose %s (understood %.3f): tempo %.3f -> about %.1f s" % (name, sco, tempo, dur / tempo))
+sco = understood(a); os.remove(d + "_cand.wav")
+dur = len(a) / SR; tempo = min(1.04, max(0.96, dur / target))
+print("chose %s @%.3f (understood %.3f): tempo %.3f -> about %.2f s = %.2f words/s" % (VOICE, sp, sco, tempo, dur / tempo, nw * tempo / dur))
 sf.write(d + "voice_raw.wav", a / max(1e-6, np.abs(a).max()) * 0.9, SR)
 af = ("atempo=%.4f,highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=3,treble=g=2:f=8000,"
       "acompressor=threshold=0.1:ratio=3:attack=5:release=90:makeup=1.6,loudnorm=I=-15:TP=-1.5:LRA=9,apad=pad_dur=0.5") % tempo
