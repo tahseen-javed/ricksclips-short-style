@@ -125,7 +125,7 @@ s = S("still called", "MA", (0.0, 0.8, -2.9), 4.8, 6, pitch=14, pitchTo=4); c = 
 # ---- His real warning was quieter. The Regulars are coming out. He was not even the only rider that night.
 s = S("His real", "WN", (-1.3, 0.85, -2.4), 4.2, 10, pitch=6, zoom=10, dof=dict(focus="revW", blur=0.4)); ft(s, "revW", ["shocked", "happy", "smug"])
 s = S("The Regulars", "WN", (1.6, 0.7, -2.9), 4.8, -6, pitch=6, zoom=8, type="macro", dof=dict(focus="doorW", blur=0.5)); act(s, 0.0, "doorW", pop=1.2, shake=0.6); snap(s, rel(s, "Regulars"), 10)
-s = crane("He was not", "RD", (0.0, 0.6, -2.9), 6.6, -22, 2, 50, 10); T(s, "notonly", at=rel(s, "only"), dy=0.38, wf=0.62); act(s, rel(s, "rider"), "ridR", shake=0.4)
+s = crane("not even", "RD", (0.0, 0.6, -2.9), 6.6, -22, 2, 50, 10); T(s, "notonly", at=rel(s, "only"), dy=0.38, wf=0.62); act(s, rel(s, "rider"), "ridR", shake=0.4)
 # ---- You see, a British patrol captured Revere before he ever reached Concord. A young doctor named Samuel Prescott escaped the same patrol.
 s = S("You see", "PT", (0.0, 0.6, -2.9), 5.6, -14, pitch=6, yawTo=-4); act(s, rel(s, "patrol"), "patT", shake=0.4)
 s = S("captured Revere", "PT", (0.0, 0.6, -2.9), 4.6, 8, pitch=8, zoom=12); act(s, 0.0, "patT", face="caught", pop=1.2, shake=0.6); T(s, "capt", at=0.15, dy=0.38, wf=0.5); snap(s, 0.05, 9)
