@@ -113,7 +113,8 @@ function resolveTimeline(s) {
     const per = (cap && cap.wordsPer) || s.words_per_caption || 1, W = words.words;
     for (let i = 0; i < W.length; i += per) {
       const g = W.slice(i, i + per), nxt = W[i + per], lastEnd = g[g.length - 1].t1;
-      s._captions.push({ t0: g[0].t0, t1: nxt ? Math.min(nxt.t0, lastEnd + 0.6) : lastEnd + 0.4, text: g.map(w => clean(w.w)).join(' ') });
+      const txt = g.map(w => clean(w.w)).join(' '), acc = cap && cap.accent, accOn = acc && ((cap.accentFrom != null && g[0].t0 >= cap.accentFrom - 1e-3) || (cap.accentWords || []).includes(txt.toLowerCase()));
+      s._captions.push({ t0: g[0].t0, t1: nxt ? Math.min(nxt.t0, lastEnd + 0.6) : (cap && cap.holdLast ? Math.max(end, lastEnd + 0.4) : lastEnd + 0.4), text: txt, color: accOn ? acc : null });   // accent: share line + keywords; holdLast: last word to the final frame
     }
   } else if (cap !== false && (typeof cap === 'string' || (cap && cap.text))) {
     const text = typeof cap === 'string' ? cap : cap.text, per = (cap && cap.wordsPer) || s.words_per_caption || 1, every = ((cap && cap.framesPer) || s.frames_per_caption || 10) / fps, ws = text.split(/\s+/).filter(Boolean);

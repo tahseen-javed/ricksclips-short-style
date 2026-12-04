@@ -449,14 +449,14 @@ function drawScene() {
   renderer.render(scene, camera); setRoot.visible = true; renderer.autoClear = true;
 }
 function drawCaption(t) {
-  const caps = S._captions || []; let text = null;
-  for (const c of caps) { if (t >= c.t0 && t < c.t1) { text = c.text; break; } }
+  const caps = S._captions || []; let text = null, col = null;
+  for (const c of caps) { if (t >= c.t0 && t < c.t1) { text = c.text; col = c.color; break; } }
   if (!text) return;
   octx.save(); octx.scale(SCALE, SCALE);
   octx.font = `800 ${CAPTION_PX}px ShortCaption, "Montserrat ExtraBold", Montserrat, "Arial Black", "Helvetica Neue", "DejaVu Sans", sans-serif`;
   octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.lineJoin = 'round';
   octx.strokeStyle = LINE; octx.lineWidth = 16; octx.strokeText(text, W / 2, CAPTION_Y);
-  octx.fillStyle = '#ffffff'; octx.fillText(text, W / 2, CAPTION_Y);
+  octx.fillStyle = col || '#ffffff'; octx.fillText(text, W / 2, CAPTION_Y);
   octx.restore();
 }
 function compose(i, withCaption = true) {
