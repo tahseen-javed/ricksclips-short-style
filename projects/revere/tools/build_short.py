@@ -295,7 +295,7 @@ spec = {
               "library": {"sun": {"azimuth": 180, "elevation": 40, "color": "#fff0c8", "intensity": 2.7}, "sky": {"top": "#5a2850", "horizon": "#c88c78"}, "fill": {"sky": "#fff4e6", "ground": "#4a2a3a", "intensity": 2.3}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
-    "fxLook": {"ink": "#271925", "accent": "#ff2d55", "paper": ["#fff0dc", "#f4dcc0"], "dofPx": 8, "particle": "#fff4e6", "bokehColor": "#ffd27a", "ray": "#fff2e0", "raySide": -1},
+    "fxLook": {"ink": "#271925", "accent": "#ff2d55", "paper": ["#e8a890", "#d89480"], "dofPx": 8, "particle": "#fff4e6", "bokehColor": "#ffd27a", "ray": "#fff2e0", "raySide": -1},
     "fx": FX, "characters": chars, "props": props, "shots": shots, "end": DURATION,
 }
 
