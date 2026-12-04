@@ -144,7 +144,7 @@ s = S("The savings", "GR", (2.0, 0.75, -2.8), 3.8, -12, pitch=6, zoom=12, type="
 s = crane("and shoppers", "SQ", (0.0, 0.8, -2.6), 6.2, -22, 2, 38, 8); act(s, rel(s, "furious"), "mobS", hop=0.2, shake=0.6); T(s, "furious", at=rel(s, "furious"), dy=0.38, wf=0.56)
 # ---- The ban collapsed after just seven weeks. The government quietly gave up and let bakers slice again.
 s = S("The ban collapsed", "SQ", (3.8, 0.75, -2.8), 4.6, 8, pitch=6, zoom=12); act(s, rel(s, "collapsed"), "banS", face="fall", shake=0.8); snap(s, rel(s, "collapsed"), 9)
-s = S("after just", "SQ", (0.0, 1.8, -2.4), 6.6, 0, zoom=13, pan=(-6, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="JUST SEVEN", items=["WEEKS"]))
+s = S("seven weeks", "SQ", (0.0, 1.8, -2.4), 6.6, 0, zoom=13, pan=(-6, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="JUST SEVEN", items=["WEEKS"]))
 s = S("The government quietly", "DC", (3.4, 0.8, -2.8), 4.4, -8, pitch=5, zoom=-10, pan=(6, 0)); act(s, rel(s, "gave"), "wflagD", shake=0.4); T(s, "gaveup", at=rel(s, "gave"), dy=0.38, wf=0.6)
 s = crane("let bakers", "BK", (-0.3, 0.9, -2.6), 7.0, 22, 2, 36, 8); act(s, rel(s, "slice"), "slicerB", face="go", shake=0.6); T(s, "again", at=rel(s, "slice"), dy=0.38, wf=0.46); ft(s, "gusB", ["happy", "smug"]); snap(s, rel(s, "slice"), 8)
 # ---- Send this to anyone who says best thing since sliced bread. Because for seven weeks,
