@@ -5,11 +5,12 @@ music: 33.9 s, 1940s big-band swing 138 + wartime march 116 + bakery boogie-woog
    autofit S08 distance 6.8 -> 8.6
    autofit S09 distance 3.6 -> 4.0
    autofit S10 distance 5.4 -> 5.7
-   autofit S11 distance 3.8 -> 4.3
-   autofit S14 distance 4.4 -> 4.7
-   autofit S15 distance 3.8 -> 4.5
-   autofit S17 distance 4.6 -> 5.8
-   autofit S20 distance 7.0 -> 9.4
+   autofit S11 distance 4.8 -> 6.4
+   autofit S12 distance 3.8 -> 4.3
+   autofit S15 distance 4.4 -> 4.7
+   autofit S16 distance 3.8 -> 4.5
+   autofit S18 distance 4.6 -> 5.8
+   autofit S21 distance 7.0 -> 9.4
 shot  start   dur  phrase
 S00    0.00  1.60  0                          d 5.4  snap
 S01    1.60  1.46  in America                 d 9.3
@@ -21,20 +22,21 @@ S06    8.24  0.94  to stop                    d 3.8  snap
 S07    9.18  1.26  or face                    d 5.5
 S08   10.44  1.05  Families went              d 8.6
 S09   11.49  1.58  sawing every               d 4.0
-S10   13.07  2.06  You see                    d 5.7  snap
-S11   15.13  1.50  Sliced loaves needed       d 4.3
-S12   16.63  1.58  wax paper                  d 4.6
-S13   18.21  1.58  Officials also             d 4.4
-S14   19.79  1.42  hold down                  d 4.7  snap
-S15   21.21  1.38  The savings                d 4.5
-S16   22.59  1.48  and shoppers               d 6.2
-S17   24.07  0.96  The ban collapsed          d 5.8  snap
-S18   25.03  1.34  after just                 d 6.6
-S19   26.37  1.50  The government quietly     d 4.4
-S20   27.87  1.38  let bakers                 d 9.4  snap
-S21   29.25  1.36  Send this                  d 3.9
-S22   30.61  1.50  best thing                 d 4.8
-S23   32.11  1.36  Because for                d 4.6
+S10   13.07  1.08  You see                    d 5.7
+S11   14.15  0.98  eating everything          d 6.4  snap
+S12   15.13  1.50  Sliced loaves needed       d 4.3
+S13   16.63  1.58  wax paper                  d 4.6
+S14   18.21  1.58  Officials also             d 4.4
+S15   19.79  1.42  hold down                  d 4.7  snap
+S16   21.21  1.38  The savings                d 4.5
+S17   22.59  1.48  and shoppers               d 6.2
+S18   24.07  0.96  The ban collapsed          d 5.8  snap
+S19   25.03  1.34  after just                 d 6.6
+S20   26.37  1.50  The government quietly     d 4.4
+S21   27.87  1.38  let bakers                 d 9.4  snap
+S22   29.25  1.36  Send this                  d 3.9
+S23   30.61  1.50  best thing                 d 4.8
+S24   32.11  1.36  Because for                d 4.6
 snaps 6, comic fx 1
 frame check: 0 CUT flags
-wrote short.json: 24 shots, 36 characters, 25 props, voice 33.47 s
+wrote short.json: 25 shots, 36 characters, 25 props, voice 33.47 s

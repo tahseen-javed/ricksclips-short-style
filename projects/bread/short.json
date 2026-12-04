@@ -595,7 +595,7 @@
     -60,
     0
    ],
-   "height": 0.708,
+   "height": 0.623,
    "face": "default"
   },
   {
@@ -1765,13 +1765,47 @@
    ],
    "actions": [
     {
-     "at": 1.08,
+     "at": 0.62,
+     "who": "warW",
+     "shake": 0.4
+    }
+   ],
+   "out": "glide",
+   "outDur": 0.5,
+   "glide": "dolly",
+   "frameY": 0.0,
+   "atmos": {
+    "bokeh": {
+     "count": 12,
+     "size": 1.0,
+     "alpha": 0.55
+    }
+   }
+  },
+  {
+   "start": 14.15,
+   "anchor": [
+    280.0,
+    1.0,
+    -3.0
+   ],
+   "distance": 6.424,
+   "yaw": -8,
+   "pitch": 6,
+   "zoom": 12,
+   "pan": [
+    0,
+    0
+   ],
+   "actions": [
+    {
+     "at": 0.0,
      "who": "warW",
      "face": "eat",
      "shake": 0.7
     },
     {
-     "at": 2.02,
+     "at": 0.94,
      "who": "eats_8",
      "to": [
       0,
@@ -1782,19 +1816,19 @@
      "walk": false
     },
     {
-     "at": 0.62,
+     "at": 0.05,
      "who": "eats_8",
      "to": [
-      280.052,
-      2.229,
-      -2.705
+      279.958,
+      2.081,
+      -2.703
      ],
      "over": 0.02,
      "walk": false,
      "hop": 0.12
     },
     {
-     "at": 0.62,
+     "at": 0.05,
      "who": "eats_8",
      "pop": 1
     }
@@ -1804,7 +1838,7 @@
    "glide": "dolly",
    "frameY": 0.0,
    "snap": {
-    "t": 1.08,
+    "t": 0.05,
     "zoom": 9,
     "dur": 0.28
    },
