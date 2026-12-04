@@ -44,9 +44,9 @@ shot 13 c  t= 17.23s  luma 157.4  contrast 49.2  ok
 shot 14 a  t= 17.80s  luma 159.9  contrast 29.7  ok
 shot 14 b  t= 18.27s  luma 152.7  contrast   41  ok
 shot 14 c  t= 18.77s  luma 153.4  contrast 41.5  ok
-shot 15 a  t= 19.37s  luma 221.1  contrast   30  TOO_BRIGHT
-shot 15 b  t= 19.77s  luma 225.6  contrast 32.9  TOO_BRIGHT
-shot 15 c  t= 20.20s  luma 210.5  contrast 28.7  ok
+shot 15 a  t= 19.37s  luma 164.5  contrast 22.1  ok
+shot 15 b  t= 19.77s  luma 167.2  contrast 24.9  ok
+shot 15 c  t= 20.20s  luma 159.9  contrast 22.9  ok
 shot 16 a  t= 20.77s  luma 121.5  contrast 48.5  ok
 shot 16 b  t= 21.23s  luma   124  contrast 51.8  ok
 shot 16 c  t= 21.70s  luma 120.9  contrast 59.6  ok
@@ -60,4 +60,4 @@ shot 19 a  t= 25.43s  luma 165.2  contrast 60.9  ok
 shot 19 b  t= 25.87s  luma 170.2  contrast 58.4  ok
 shot 19 c  t= 26.30s  luma 170.5  contrast 57.6  ok
 60 stills -> /home/runner/work/ricksclips-short-style/ricksclips-short-style/projects/revere/render_stills/sheet.jpg
-2 still(s) flagged: fix them in short.json and run --stills again before the full render
+no problems found: safe to run the full render
