@@ -135,7 +135,7 @@ s = S("Critics called", "WS", (-3.0, 1.0, -2.4), 4.6, 8, pitch=14, pitchTo=4); f
 s = S("fit only", "WS", (0.8, 0.6, -2.8), 6.0, -8, pitch=6, zoom=12); act(s, rel(s, "polar"), "bearsW", hop=0.15, shake=0.4)
 # ---- You see, the land was more than twice the size of Texas. Then prospectors found gold in the frozen ground. Later, oil turned up too.
 s = crane("You see", "TX", (0.0, 0.7, -2.9), 6.8, -22, 2, 56, 12)
-s = S("twice the", "TX", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="MORE THAN TWICE", items=["2X TEXAS"])); snap(s, 0.05, 8)
+s = S("twice the", "TX", (0.0, 1.8, -2.4), 6.6, 0, zoom=13, pan=(-6, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="MORE THAN TWICE", items=["2X TEXAS"])); snap(s, 0.05, 8)
 s = S("Then prospectors", "GD", (-1.4, 1.0, -2.4), 4.6, 8, pitch=6, zoom=-10, pan=(-6, 0)); ft(s, "minG", ["shocked", "happy"])
 s = S("gold in", "GD", (1.2, 0.55, -2.8), 4.4, -10, pitch=8, zoom=12, type="macro", dof=dict(focus="panG", blur=0.5)); act(s, 0.05, "panG", shake=0.6); T(s, "goldc", at=0.1, dy=0.38, wf=0.62); cfx(s, 0.5, "glint", "panG", 0.5)
 s = crane("Later oil", "OL", (0.0, 1.0, -2.9), 6.6, 22, 2, 36, 8); act(s, rel(s, "oil"), "derO", face="gush", shake=0.7); snap(s, rel(s, "oil"), 9)
