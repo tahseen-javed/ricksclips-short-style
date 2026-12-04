@@ -204,3 +204,9 @@ frame width in close-ups, cute characters (big round heads, shiny eyes, blush).
 - camcheck DIAGRAM_MISSING: every video needs one cutaway diagram before the last shot (counter with a number in items, or timeline with years).
 - Never `git add projects/<name>` after a local asset build (it commits bg/props/puppets/textures/short.json); add only projects/<name>/tools.
 - Phrases: "7.2" -> say("72"); a repeated opener ("Revere never" = word 2 and word 60) needs a longer unique phrase ("Revere never finished").
+
+## 3.2 words/s re-voice of videos 37-40 (2026-12-04)
+- make_voice.py now holds a FIXED 3.2 script words/s (Kokoro speed search, ~1.21-1.28); voice_target is ignored. 105 words = ~33 s.
+- At 3.2 wps word-anchored shots grow ~22 %: split any shot that was > 1.6 s at 4 wps; check the first snap stays in 0.8-2.5 s.
+- Cutaway diagrams are flat overlays (camera zoom does not move them): once the counter stops they freeze (freezedetect). Keep a cutaway <= ~0.85 s or cut back to a 3D shot.
+- render.yml save step: `git pull --rebase --autostash` + 6 retries (parallel runs lost their audio commits twice).
