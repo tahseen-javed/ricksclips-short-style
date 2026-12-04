@@ -117,17 +117,17 @@
    "sun": {
     "azimuth": 80,
     "elevation": 42,
-    "color": "#fbfcff",
-    "intensity": 2.4
+    "color": "#fbf6ec",
+    "intensity": 2.0
    },
    "sky": {
-    "top": "#96d2ff",
-    "horizon": "#e6f5ff"
+    "top": "#7cc4ff",
+    "horizon": "#cfeaff"
    },
    "fill": {
-    "sky": "#fafcff",
-    "ground": "#6a7a8a",
-    "intensity": 1.5
+    "sky": "#e8f2ff",
+    "ground": "#5a6a7a",
+    "intensity": 1.2
    }
   },
   "fair": {

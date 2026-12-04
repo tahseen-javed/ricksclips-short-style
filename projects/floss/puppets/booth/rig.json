@@ -1,0 +1,84 @@
+{
+ "version": 2,
+ "name": "booth",
+ "size": [
+  1400,
+  1500
+ ],
+ "feetY": 1500,
+ "head": {
+  "center": [
+   700.0,
+   750.0
+  ],
+  "diameter": 1400
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    698,
+    1496,
+    4,
+    4
+   ],
+   "pivot": [
+    700.0,
+    1498
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1400,
+    1500
+   ],
+   "pivot": [
+    700.0,
+    750.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "xname": {
+   "file": "faces/xname.png",
+   "size": [
+    1400,
+    1500
+   ],
+   "pivot": [
+    700.0,
+    750.0
+   ],
+   "center": [
+    700.0,
+    750.0
+   ],
+   "diameter": 1400
+  },
+  "cotton": {
+   "file": "faces/cotton.png",
+   "size": [
+    1400,
+    1500
+   ],
+   "pivot": [
+    700.0,
+    750.0
+   ],
+   "center": [
+    700.0,
+    750.0
+   ],
+   "diameter": 1400
+  }
+ }
+}

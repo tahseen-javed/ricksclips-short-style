@@ -1,0 +1,100 @@
+{
+ "version": 2,
+ "name": "floss",
+ "size": [
+  1100,
+  1400
+ ],
+ "feetY": 1400,
+ "head": {
+  "center": [
+   550.0,
+   700.0
+  ],
+  "diameter": 1100
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    548,
+    1396,
+    4,
+    4
+   ],
+   "pivot": [
+    550.0,
+    1398
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1100,
+    1400
+   ],
+   "pivot": [
+    550.0,
+    700.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "mirror": {
+   "file": "faces/mirror.png",
+   "size": [
+    1100,
+    1400
+   ],
+   "pivot": [
+    550.0,
+    700.0
+   ],
+   "center": [
+    550.0,
+    700.0
+   ],
+   "diameter": 1100
+  },
+  "quiz": {
+   "file": "faces/quiz.png",
+   "size": [
+    1100,
+    1400
+   ],
+   "pivot": [
+    550.0,
+    700.0
+   ],
+   "center": [
+    550.0,
+    700.0
+   ],
+   "diameter": 1100
+  },
+  "wink": {
+   "file": "faces/wink.png",
+   "size": [
+    1100,
+    1400
+   ],
+   "pivot": [
+    550.0,
+    700.0
+   ],
+   "center": [
+    550.0,
+    700.0
+   ],
+   "diameter": 1100
+  }
+ }
+}

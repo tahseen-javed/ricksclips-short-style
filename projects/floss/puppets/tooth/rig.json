@@ -1,0 +1,84 @@
+{
+ "version": 2,
+ "name": "tooth",
+ "size": [
+  1100,
+  1200
+ ],
+ "feetY": 1200,
+ "head": {
+  "center": [
+   550.0,
+   600.0
+  ],
+  "diameter": 1100
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    548,
+    1196,
+    4,
+    4
+   ],
+   "pivot": [
+    550.0,
+    1198
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1100,
+    1200
+   ],
+   "pivot": [
+    550.0,
+    600.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "happy": {
+   "file": "faces/happy.png",
+   "size": [
+    1100,
+    1200
+   ],
+   "pivot": [
+    550.0,
+    600.0
+   ],
+   "center": [
+    550.0,
+    600.0
+   ],
+   "diameter": 1100
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    1100,
+    1200
+   ],
+   "pivot": [
+    550.0,
+    600.0
+   ],
+   "center": [
+    550.0,
+    600.0
+   ],
+   "diameter": 1100
+  }
+ }
+}

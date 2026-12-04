@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "decades",
+ "size": [
+  832,
+  294
+ ],
+ "feetY": 294,
+ "head": {
+  "center": [
+   416.0,
+   147.0
+  ],
+  "diameter": 832
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    414,
+    290,
+    4,
+    4
+   ],
+   "pivot": [
+    416.0,
+    292
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    832,
+    294
+   ],
+   "pivot": [
+    416.0,
+    147.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}
