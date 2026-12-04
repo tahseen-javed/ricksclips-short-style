@@ -126,7 +126,7 @@ s = S("about two", "HK", (0.0, 0.85, -3.0), 4.8, -6, pitch=14, pitchTo=4); c = S
 s = crane("In 1867", "DL", (0.0, 1.0, -2.4), 6.4, 22, 2, 36, 8); c = STOP(s, "default"); act(s, rel(s, "1867"), c, face="esc", pop=1.3, shake=0.4); ft(s, "sewD", ["happy", "smug"]); ft(s, "envD", ["shocked", "happy"])
 s = S("the United", "DL", (0.0, 1.0, -2.4), 4.8, -8, pitch=6, zoom=12, dof=dict(focus="sewD", blur=0.4)); STOP(s, "esc"); ft(s, "sewD", ["smug", "happy"]); ft(s, "envD", ["happy", "smug"])
 s = S("Russia", "DL", (3.6, 0.8, -2.8), 4.2, 10, pitch=6, zoom=-10, pan=(4, 0), dof=dict(focus="checkD", blur=0.4)); c = STOP(s, "wait", 0.05, k=1.3, shake=0.4); act(s, rel(s, "72"), "checkD", shake=0.6)
-s = crane("for the whole", "HK", (0.0, 0.7, -3.0), 6.0, -24, 4, 62, 14); act(s, 0.1, "alaskaH", shake=0.3)
+s = crane("for the whole", "HK", (0.0, 0.7, -3.0), 6.0, -24, 4, 34, 8); act(s, 0.1, "alaskaH", shake=0.3)
 # ---- Newspapers mocked the deal as Seward's Folly and Seward's Icebox. Critics called it a frozen wasteland fit only for polar bears.
 s = S("Newspapers mocked", "NP", (0.0, 0.85, -2.9), 5.0, 8, pitch=6, zoom=-10, pan=(-4, 0)); act(s, 0.1, "paperN", shake=0.3)
 s = S("Seward's Folly", "NP", (0.0, 0.85, -2.9), 4.2, -6, pitch=6, zoom=12, type="macro", dof=dict(focus="paperN", blur=0.5)); act(s, 0.0, "paperN", pop=1.2, shake=0.8); snap(s, 0.05, 10)
@@ -289,7 +289,7 @@ for k, s in enumerate(shots):
 spec = {
     "fps": 30, "audio": {"voice": "audio/voice.mp3", "music": "audio/music.mp3", "musicDb": -11},
     "words": "audio/words.json", "captions": CAPX, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
-    "moods": {"aurora": {"sun": {"azimuth": 160, "elevation": 36, "color": "#eefcff", "intensity": 2.7}, "sky": {"top": "#283c8c", "horizon": "#5ac8c8"}, "fill": {"sky": "#f0faff", "ground": "#5a6a8a", "intensity": 2.5}},
+    "moods": {"aurora": {"sun": {"azimuth": 160, "elevation": 36, "color": "#eefcff", "intensity": 2.7}, "sky": {"top": "#283c8c", "horizon": "#5ac8c8"}, "fill": {"sky": "#e6f4ff", "ground": "#4a5a7a", "intensity": 2.2}},
               "treaty": {"sun": {"azimuth": 150, "elevation": 36, "color": "#fff6e4", "intensity": 2.6}, "sky": {"top": "#146e5a", "horizon": "#5ab496"}, "fill": {"sky": "#f6fff8", "ground": "#5a3a30", "intensity": 2.2}},
               "dusk": {"sun": {"azimuth": 240, "elevation": 22, "color": "#ffe4e8", "intensity": 2.6}, "sky": {"top": "#966ec8", "horizon": "#ffaab4"}, "fill": {"sky": "#fff4f8", "ground": "#6a5a6a", "intensity": 2.0}},
               "icehouse": {"sun": {"azimuth": 80, "elevation": 40, "color": "#f4fcff", "intensity": 2.5}, "sky": {"top": "#78d2f0", "horizon": "#dcf5ff"}, "fill": {"sky": "#f8fdff", "ground": "#6a6a6a", "intensity": 1.7}},

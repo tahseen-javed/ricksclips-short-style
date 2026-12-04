@@ -42,9 +42,9 @@
     "horizon": "#5ac8c8"
    },
    "fill": {
-    "sky": "#f0faff",
-    "ground": "#5a6a8a",
-    "intensity": 2.5
+    "sky": "#e6f4ff",
+    "ground": "#4a5a7a",
+    "intensity": 2.2
    }
   },
   "treaty": {
@@ -1268,7 +1268,7 @@
    ],
    "distance": 6.0,
    "yaw": -24,
-   "pitch": 62,
+   "pitch": 34,
    "zoom": 8,
    "pan": [
     0,
@@ -1285,7 +1285,7 @@
    "outDur": 0.4,
    "glide": "dolly",
    "yawTo": 4,
-   "pitchTo": 14,
+   "pitchTo": 8,
    "frameY": 0.0,
    "atmos": {
     "bokeh": {
