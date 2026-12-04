@@ -128,8 +128,8 @@ s = crane("teamed up", "CS", (0.0, 1.0, -2.4), 6.2, -22, 2, 38, 8); c = STOP(s, 
 s = S("John Wharton", "CS", (0.0, 1.0, -2.4), 4.8, 8, pitch=14, pitchTo=4, dof=dict(focus="whaC", blur=0.4)); STOP(s, "wait"); ft(s, "whaC", ["smug", "happy"])
 # ---- In 1897, they built an electric machine that spun sugar into fluff. Your dentist's least favorite snack was a dentist's idea.
 s = S("In 1897", "LB", (0.0, 0.95, -2.8), 5.2, 10, pitch=6, zoom=-12); T(s, "y1897", at=0.1, dx=-0.24, dy=0.25, wf=0.26, hf=0.26); act(s, 0.1, "machL", shake=0.4)
-s = S("built an", "LB", (0.0, 0.85, -2.8), 4.0, 14, pitch=6, yawTo=-4, type="macro", dof=dict(focus="machL", blur=0.5)); act(s, rel(s, "electric"), "machL", shake=0.6); cfx(s, 0.3, "glint", "machL", 0.5)
-s = S("spun sugar", "MF", (0.0, 0.8, -2.8), 4.2, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="sugarM", blur=0.5)); act(s, 0.05, "sugarM", shake=0.5); T(s, "fluffc", at=rel(s, "fluff"), dy=0.38, wf=0.62); snap(s, 0.08, 9)
+s = S("built an", "LB", (0.0, 0.55, -2.8), 4.0, 14, pitch=6, yawTo=-4, type="macro", dof=dict(focus="machL", blur=0.5)); act(s, rel(s, "electric"), "machL", shake=0.6); cfx(s, 0.3, "glint", "machL", 0.5)
+s = S("spun sugar", "MF", (0.0, 0.62, -2.8), 6.4, -4, pitch=4, zoom=8, type="macro", dof=dict(focus="sugarM", blur=0.5)); act(s, 0.05, "sugarM", shake=0.5); T(s, "fluffc", at=rel(s, "fluff"), dy=0.38, wf=0.62); snap(s, 0.08, 9)
 s = crane("Your dentist's", "TC", (-1.05, 0.7, -2.75), 6.0, 22, 2, 36, 8); act(s, 0.1, "toothT", face="default", shake=0.3)
 s = S("was a", "TC", (-1.05, 0.7, -2.75), 5.8, -6, pitch=14, pitchTo=4, dof=dict(focus="toothT", blur=0.4)); act(s, 0.05, "toothT", face="shocked", shake=0.5); T(s, "idea", at=rel(s, "idea"), dy=0.38, wf=0.5)
 # ---- You see, nobody called it cotton candy back then. At the World's Fair in Saint Louis, they sold it as Fairy Floss.
