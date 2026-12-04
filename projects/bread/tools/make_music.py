@@ -145,10 +145,9 @@ XPROG = dict(charleston=[(36, (64, 67, 72)), (45, (64, 67, 73)), (38, (65, 69, 7
              nightjazz=[(38, (65, 69, 72)), (43, (65, 71, 74)), (36, (64, 67, 71)), (45, (64, 67, 72))],    # Dm7 G7 Cmaj7 Am7
              dustwaltz=[(45, (64, 69, 72)), (40, (64, 68, 71)), (45, (64, 69, 72)), (38, (65, 69, 74))],    # Am E Am Dm
              bigband=[(41, (65, 69, 72)), (38, (65, 69, 74)), (36, (64, 67, 72)), (43, (67, 71, 74))])      # F Dm C G
-XPROG = dict(yachtpop=[(41, (65, 69, 72)), (40, (64, 67, 71)), (38, (62, 65, 69)), (43, (62, 67, 71))],       # Fmaj7 Em7 Dm7 G
-             noirwalk=[(38, (62, 65, 69)), (40, (64, 67, 70)), (45, (64, 67, 73)), (38, (62, 65, 69))],      # Dm Em7b5 A7 Dm
-             glitchnet=[(45, (64, 69, 72)), (41, (65, 69, 72)), (36, (64, 67, 72)), (43, (62, 67, 71))],     # Am F C G
-             lofi=[(41, (64, 69, 72)), (40, (62, 67, 71)), (38, (60, 65, 69)), (36, (59, 64, 67))])          # Fmaj7 Em7 Dm7 Cmaj7
+XPROG = dict(swing40=[(43, (62, 65, 71)), (36, (64, 67, 70)), (41, (64, 69, 72)), (43, (62, 65, 71))],       # G7 C7 F G7
+             march43=[(36, (60, 64, 67)), (43, (59, 62, 67)), (41, (60, 65, 69)), (43, (62, 67, 71))],       # C G F G
+             boogie=[(36, (64, 67, 70)), (41, (63, 65, 69)), (36, (64, 67, 70)), (43, (62, 65, 71))])        # C7 F7 C7 G7
 CAJ = [(43, (67, 71, 74)), (48, (67, 72, 76)), (50, (66, 69, 74)), (43, (67, 71, 74))]          # G C D G
 STORM = [(38, (62, 65, 69)), (34, (62, 65, 70)), (36, (60, 64, 67)), (33, (61, 64, 69))]        # Dm Bb C A
 MINE = [(45, (69, 72, 76)), (41, (69, 72, 77)), (38, (65, 69, 74)), (40, (68, 71, 76))]         # Am F Dm E
@@ -337,28 +336,23 @@ def section(t0, t1, kind, bpm):
                 if e % 2 == 0: put(bed, hat(), u, 0.03)
                 if e in (3, 7, 14): [put(bed, pluck(midi(n_ + 12), bt * 0.35), u, 0.05) for n_ in ch]
                 if e == 0: put(bed, pluck(midi(root - 12), bt * 1.5), u, 0.3)
-            elif kind == 'yachtpop':                          # Malibu yacht pop: soft four-floor kick, smooth bass, rhodes-like bell chords, shaker
-                if e % 4 == 0: put(bed, kick(), u, 0.34)
-                if e in (0, 7, 10): put(bed, pluck(midi(root - 12), bt * 0.6), u, 0.28)
-                if e in (2, 10): [put(bed, bell(midi(n_ + 12), 0.4), u, 0.02) for n_ in ch]
-                if e % 2 == 1: put(bed, hat(), u, 0.02)
-                if e in (4, 12): put(bed, clap(), u, 0.1)
-            elif kind == 'noirwalk':                          # legal noir: walking bass, brushed snare, minor bells
-                if e % 4 == 0: put(bed, pluck(midi(root - 12 + [0, 3, 7, 10][e // 4]), bt * 0.9), u, 0.28)
-                if e % 4 == 2: put(bed, hat(), u, 0.03)
+            elif kind == 'swing40':                           # 1940s big-band swing: walking bass, ride hats, brass stabs, light snare backbeat
+                if e % 4 == 0: put(bed, pluck(midi(root - 12 + [0, 4, 7, 9][e // 4]), bt * 0.9), u, 0.3); put(bed, kick(), u, 0.16)
+                if e % 4 in (0, 3): put(bed, hat(), u, 0.035)
                 if e in (4, 12): put(bed, snare(), u, 0.06)
-                if e == 6 and bar % 2 == 0: put(bed, bell(midi(ch[2] + 12), 0.7), u, 0.035)
-            elif kind == 'glitchnet':                         # internet glitch electro: punchy kick, stuttered hats, arpeggio plucks
-                if e in (0, 6, 8, 11): put(bed, kick(), u, 0.42)
-                if e in (4, 12): put(bed, clap(), u, 0.14)
-                put(bed, hat(), u, 0.02 if e % 2 else 0.035)
-                put(bed, pluck(midi(ch[e % 3] + 12 + (12 if e % 8 == 7 else 0)), bt * 0.2), u, 0.03)
-            elif kind == 'lofi':                              # blogger lo-fi: lazy kick-snare, soft chord pad, vinyl ticks
-                if e in (0, 10): put(bed, kick(), u, 0.34)
-                if e in (4, 12): put(bed, snare(), u, 0.07)
-                if e == 0: put(bed, pad(midi(ch[0]), bt * 4), u, 0.06)
-                if e in (3, 9): put(bed, bell(midi(ch[(e + bar) % 3] + 12), 0.5), u, 0.03)
-                if e % 2 == 0: put(bed, tick(), u, 0.02)
+                if e in (6, 14) and bar % 2 == 0: [put(bed, brass(midi(n_), bt * 0.5), u, 0.05) for n_ in ch]
+            elif kind == 'march43':                           # wartime march: snare rolls, boom kick, bell melody, brass on the one
+                if e in (0, 8): put(bed, kick(), u, 0.38)
+                if e % 2 == 0: put(bed, snare(), u, 0.035 if e % 4 else 0.08)
+                if e == 0: put(bed, brass(midi(ch[0] + 12), bt * 1.5), u, 0.05)
+                if e in (4, 12): put(bed, bell(midi(ch[(e // 4 + bar) % 3] + 12), 0.4), u, 0.03)
+                put(bed, pluck(midi(root - 12), bt * 0.4), u, 0.2) if e in (0, 6, 8, 14) else None
+            elif kind == 'boogie':                            # bakery boogie-woogie: rolling piano bass, chord stabs, claps
+                put(bed, piano(midi(root - 12 + [0, 4, 7, 9, 10, 9, 7, 4][(e // 2) % 8]), bt * 0.5), u, 0.18) if e % 2 == 0 else None
+                if e in (2, 10): [put(bed, piano(midi(n_ + 12), bt * 0.4), u, 0.05) for n_ in ch]
+                if e % 4 == 0: put(bed, kick(), u, 0.3)
+                if e in (4, 12): put(bed, clap(), u, 0.12)
+                if e % 2 == 1: put(bed, hat(), u, 0.02)
             else:                                             # funk reveal: slap bass, clav chords, 16th hats, kick/snare
                 if e in (0, 7, 8): put(bed, kick(), u, 0.65)
                 if e in (4, 12): put(bed, snare(), u, 0.4)
@@ -369,26 +363,21 @@ def section(t0, t1, kind, bpm):
 
 
 # ---------------------------------------------------------------- the score
-section(0, C['y2003'], 'glitchnet', 124)
-section(C['y2003'], C['her'], 'yachtpop', 112)
-section(C['her'], C['yousee'], 'noirwalk', 104)
-section(C['yousee'], C['twoyears'], 'glitchnet', 128)
-section(C['twoyears'], C['end'], 'lofi', 90)
+section(0, C['yousee'], 'swing40', 138)
+section(C['yousee'], C['theban'], 'march43', 116)
+section(C['theban'], C['end'], 'boogie', 144)
 
 # ---------------------------------------------------------------- effects: a light whoosh on every scene change, hits on the words
 for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, stampfx(), C[k] + 0.12, 0.16)
-put(fx, boom(), 0.0, 0.4); put(fx, stampfx(), 0.02, 0.3); [put(fx, flip(), t_, 0.3) for t_ in (0.13, 0.26, 0.38)]; put(fx, crash(), C['famous'], 0.18); put(fx, gavel(), C['barbra'] + 0.9, 0.2)
-put(fx, flip(), C['bury'], 0.2); put(fx, boom(), C['dug'], 0.18); put(fx, flip(), C['y2003'], 0.24); put(fx, stampfx(), C['photographer'], 0.16); put(fx, bell(midi(88), 0.5), C['kenneth'], 0.12)
-put(fx, whoosh(0.9, 300, 1400), C['california'], 0.16); put(fx, riser(0.6), C['twelve'] - 0.3, 0.12); put(fx, stampfx(), C['erosion'], 0.16); put(fx, stampfx(), C['i3850'], 0.26); put(fx, bell(midi(91), 0.6), C['mansion'], 0.12)
-put(fx, kaching(), C['malibu'], 0.12); put(fx, crash(), C['streis'], 0.2); put(fx, gavel(), C['her'] + 0.4, 0.22); put(fx, kaching(), C['fifty'], 0.2); put(fx, stampfx(), C['privacy'], 0.2); put(fx, boing(), C['absurd'], 0.16)
-put(fx, stampfx(), C['six'], 0.26); put(fx, boing(), C['lawyers3'], 0.2); put(fx, bell(midi(84), 0.6), C['public'], 0.12); put(fx, stampfx(), C['news'], 0.24); [put(fx, flip(), C['reporters'] + d_, 0.16) for d_ in (0, 0.1, 0.2)]
-put(fx, whoosh(0.7, 300, 1800), C['readers'], 0.16); put(fx, riser(0.8), C['four'] - 0.4, 0.14); put(fx, kaching(), C['four'] + 0.7, 0.18); put(fx, boom(), C['everyone'], 0.18); put(fx, gavel(), C['threw'], 0.28)
-put(fx, kaching(), C['fees'], 0.16); [put(fx, stampfx(), C['lost'] + d_, 0.18) for d_ in (0.5, 1.0, 1.6)]; put(fx, riser(0.8), C['blogger'], 0.12); put(fx, boing(), C['mistake'], 0.14); put(fx, boom(), C['explode'], 0.3); put(fx, crash(), C['explode'], 0.2)
-put(fx, stampfx(), C['effect'], 0.28); fanfare(C['effect'] + 0.2); put(fx, stampfx(), C['warning'], 0.24); put(fx, bell(midi(96), 0.6), C['six2'], 0.12); put(fx, bell(midi(91), 0.7), C['picturing'], 0.12)
-put(fx, crash(), C['famous2'], 0.2); put(fx, riser(1.0), C['end'] - 1.1, 0.2); put(fx, boom(), C['end'] - 0.12, 0.3)
+put(fx, boom(), 0.0, 0.4); [put(fx, stampfx(), t_, 0.3) for t_ in (0.0, 0.12, 0.24, 0.36)]; put(fx, crash(), C['illegal'], 0.22); put(fx, stampfx(), C['y1943'], 0.26); put(fx, gavel(), C['banned'], 0.28)
+put(fx, whoosh(0.9, 300, 1400), C['shops'], 0.16); put(fx, boing(), C['stop'], 0.2); [put(fx, scratch(), C['sawing'] + d_, 0.08) for d_ in (0, 0.45)]; put(fx, stampfx(), C['hand'], 0.22)
+put(fx, gobble(), C['eating'], 0.16); put(fx, boom(), C['eating'], 0.2); put(fx, flip(), C['wax'], 0.2); put(fx, jingle(), C['fresh'], 0.2); put(fx, bell(midi(88), 0.5), C['officials'], 0.12)
+put(fx, kaching(), C['hold'], 0.18); put(fx, boing(), C['tiny'], 0.2); put(fx, cheer(1.2), C['furious'], 0.1); put(fx, crash(), C['furious'], 0.16); put(fx, crash(), C['collapsed'], 0.26)
+put(fx, riser(0.6), C['seven'] - 0.5, 0.12); [put(fx, tick(), C['seven'] - 0.4 + 0.08 * k, 0.12) for k in range(6)]; put(fx, stampfx(), C['seven'] + 0.1, 0.26); put(fx, flip(), C['gave'], 0.2)
+fanfare(C['slice']); put(fx, kaching(), C['slice'], 0.14); put(fx, bell(midi(91), 0.6), C['best'], 0.14); put(fx, stampfx(), C['because'], 0.24); put(fx, riser(1.0), C['end'] - 1.0, 0.2); put(fx, boom(), C['end'] - 0.1, 0.3)
 
 mix = bed * 1.35 + fx * 0.85
 mix = np.tanh(mix / max(1e-6, np.abs(mix).max()) * 2.2) * 0.89
 st = np.stack([mix, np.roll(mix, int(SR * 0.008)) * 0.96], 1)
 sf.write(OUT, st.astype(np.float32), SR)
-print("music: %.1f s, internet glitch electro 124 + Malibu yacht pop 112 + legal noir walk 104 + glitch 128 + blogger lo-fi 90" % LEN)
+print("music: %.1f s, 1940s big-band swing 138 + wartime march 116 + bakery boogie-woogie 144" % LEN)

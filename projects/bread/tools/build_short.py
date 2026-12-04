@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Generate short.json (and the word-cued music) for video 36: the Streisand Effect - hiding her house made it famous.
+"""Generate short.json (and the word-cued music) for video 37: sliced bread was once illegal in America.
 usage: build_short.py <project folder>
-Nine Malibu-sunset + internet-neon sets 70 units apart: HK coral-teal sunset cliff with the mansion (hook + loop: curtain over the house,
-StopperText TOP SECRET bar peels away), PL sky-blue aerial coast (plane + photographer), CL teal photo lab, LW burgundy law office, DL violet
-pixel computer room, NW halftone newsroom, WB neon web world, CT oak courtroom, BL amber-lilac blogger loft. Shots 0.7-2 s, every neighbour a
-different move; the celebrity is never drawn, the mansion with a face is the star. Open loop: WHAT WENT WRONG?! -> it got a name."""
+Nine bakery-breakfast-pop sets 70 units apart: HK butter-yellow checker kitchen with the sliced loaf (hook + loop: ILLEGAL tape, StopperText
+words fall and stack), DC navy-red 1943 government office, NY teal-pink dawn bakery street, HM lilac evening home, WF steel-blue war factory,
+PT mint pantry, GR cream-cherry grocery, SQ coral-sunset town square, BK golden brick-oven bakery. Shots 0.8-1.8 s, every neighbour a different
+move; the loaf and props are the stars, people small companions. Open loop: FOR HOW LONG?! -> just seven weeks."""
 import json, os, sys, subprocess, math
 import scene_base as base
 from scene_base import *
 
-base.X.clear(); base.X.update(HK=0, PL=70, CL=140, LW=210, DL=280, NW=350, WB=420, CT=490, BL=560)
+base.X.clear(); base.X.update(HK=0, DC=70, NY=140, HM=210, WF=280, PT=350, GR=420, SQ=490, BK=560)
+DURATION = round(WORDS["words"][-1]["t1"] + 0.25, 2)       # the video ends 0.25 s after the last spoken word (loop)
 HERE = os.path.dirname(os.path.abspath(__file__)); PARK = base.PARK
 ASP = json.load(open(os.path.join(P, "aspect.json")))
 
@@ -45,26 +46,26 @@ def yard(loc, img, floor, w=16, rep=(8, 8)):
     plane(loc, img, 0, -0.2, -6.5, w, round(w * 1100 / 2400, 3)); box(loc, 0, 0, -1, [w, 0.04, 12], texture=floor, repeat=list(rep))
 
 
-yard("HK", "malibu.png", "sandfl.jpg"); tree("HK", -4.2, -4.4, 0.9, "#3a8a6a")
-yard("PL", "aerial.png", "cloudfl.jpg")
-yard("CL", "lab.png", "labfl.jpg"); box("CL", 2.8, 0.04, -2.8, [1.2, 0.3, 0.8], color="#2a7a80")
-yard("LW", "office.png", "burgfl.jpg")
-yard("DL", "pixel.png", "pixfl.jpg"); box("DL", 0.0, 0.04, -2.8, [1.5, 0.3, 0.9], color="#5a3a9a")
-yard("NW", "newsroom.png", "newsfl.jpg")
-yard("WB", "web.png", "webfl.jpg"); box("WB", 3.2, 0.04, -2.8, [1.5, 0.3, 0.9], color="#5a2a8a")
-yard("CT", "court.png", "oakfl.jpg"); box("CT", 0.9, 0.04, -2.8, [1.1, 0.3, 0.8], color="#8a5a30")
-yard("BL", "loft.png", "loftfl.jpg"); box("BL", 1.0, 0.04, -2.8, [1.2, 0.3, 0.8], color="#7a5a6a")
+yard("HK", "kitchen.png", "kitfl.jpg"); box("HK", 0.0, 0.04, -3.0, [2.6, 0.3, 1.1], color="#c88a50")
+yard("DC", "capitol.png", "capfl.jpg"); box("DC", 0.0, 0.04, -2.8, [1.6, 0.3, 0.9], color="#2a3a7a")
+yard("NY", "nystreet.png", "nyfl.jpg"); box("NY", 3.4, 0.04, -2.8, [1.3, 0.3, 0.8], color="#2a9a90")
+yard("HM", "home.png", "homefl.jpg"); box("HM", 0.0, 0.04, -2.6, [1.7, 0.3, 0.9], color="#8a5a9a"); box("HM", 4.2, 0.04, -2.6, [1.7, 0.3, 0.9], color="#8a5a9a")
+yard("WF", "factory.png", "facfl.jpg")
+yard("PT", "pantry.png", "panfl.jpg"); box("PT", 0.0, 0.04, -2.8, [1.8, 0.3, 0.9], color="#5aaa8a")
+yard("GR", "grocery.png", "grofl.jpg")
+yard("SQ", "square.png", "sqfl.jpg"); tree("SQ", -4.6, -4.4, 0.9, "#4a9a6a")
+yard("BK", "bakery.png", "bakfl.jpg")
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
-put("mansH", "mansion", pos("HK", 0.0, 0.04, -3.0), 1.6, face="hide"); put("crowdH", "crowd", pos("HK", 3.8, 0.04, -2.6), 0.8)
-put("planeP", "plane", pos("PL", 0.8, 1.0, -3.0), 0.9); human("ken", "kenneth", pos("PL", -1.4, 0.04, -2.4), face="happy", h=1.5)
-put("photosC", "photos", pos("CL", 0.0, 0.04, -2.8), 1.1); put("p38C", "p3850", pos("CL", 2.8, 0.34, -2.8), 1.1)
-human("lawa", "lawa", pos("LW", -0.5, 0.04, -2.4), face="happy", h=1.55); human("lawb", "lawb", pos("LW", 0.5, 0.04, -2.4), face="happy", h=1.5); put("scrollL", "scroll", pos("LW", 3.0, 0.04, -2.8), 1.5); put("shovL", "shovel", pos("LW", -3.2, 0.04, -2.8), 1.0)
-put("scrD", "screen", pos("DL", 0.0, 0.34, -2.8), 1.2)
-put("paperN", "paper", pos("NW", 0.0, 0.04, -2.8), 1.5)
-put("crowdW", "crowd", pos("WB", 0.0, 0.04, -2.6), 0.9); put("scrW", "screen", pos("WB", 3.2, 0.34, -2.8), 1.2, face="big")
-human("judge2", "judge2", pos("CT", -0.6, 0.04, -2.4), face="happy", h=1.6); put("caseC", "casef", pos("CT", 0.9, 0.34, -2.8), 0.9); put("feesC", "fees", pos("CT", 3.6, 0.04, -2.8), 1.4); put("lostC", "lost", pos("CT", -3.8, 0.04, -2.8), 1.3)
-human("mike", "mike", pos("BL", -0.7, 0.04, -2.4), face="happy", h=1.5); put("lapB", "laptop", pos("BL", 1.0, 0.34, -2.8), 0.9); put("warnB", "warn", pos("BL", 3.8, 0.04, -2.8), 1.4)
+put("loafH", "loaf", pos("HK", 0.0, 0.34, -3.0), 1.1, face="illegal")
+put("orderD", "order", pos("DC", 0.0, 0.34, -2.8), 1.2); human("otisD", "otis", pos("DC", -1.9, 0.04, -2.4), face="happy", h=1.5); put("wflagD", "wflag", pos("DC", 3.4, 0.04, -2.8), 1.4)
+put("shopN", "shop", pos("NY", 0.0, 0.04, -3.0), 1.7); put("letterN", "letter", pos("NY", 3.4, 0.34, -2.8), 1.1); human("gusN", "gus", pos("NY", -3.0, 0.04, -2.4), face="happy", h=1.5); human("otisN", "otis", pos("NY", -4.1, 0.04, -2.4), face="happy", h=1.5)
+put("sawH", "saw", pos("HM", 0.0, 0.34, -2.6), 0.8); put("saw2H", "saw", pos("HM", 4.2, 0.34, -2.6), 0.8); human("maeH", "mae", pos("HM", -1.0, 0.04, -2.3), face="happy", h=1.5); human("pipH", "pip", pos("HM", 1.0, 0.04, -2.3), face="happy", h=1.2)
+put("warW", "war", pos("WF", 0.0, 0.04, -3.0), 1.8)
+put("waxP", "wax", pos("PT", 0.0, 0.34, -2.8), 0.9)
+put("tagG", "ptag", pos("GR", -1.6, 0.04, -2.8), 1.3); put("tinyG", "tiny", pos("GR", 2.0, 0.04, -2.8), 1.3)
+put("mobS", "mob", pos("SQ", 0.0, 0.04, -2.6), 1.1); put("banS", "ban", pos("SQ", 3.8, 0.04, -2.8), 1.2)
+put("slicerB", "slicer", pos("BK", 0.0, 0.04, -2.8), 1.3); human("gusB", "gus", pos("BK", -1.4, 0.04, -2.4), face="happy", h=1.5); put("trophyB", "trophy", pos("BK", 3.6, 0.04, -2.8), 1.4)
 # ================================================================== SHOTS
 SH = {c["id"]: c["height"] for c in chars}
 N_ = [0]; REQ = []; SNAPC = []; FXC = []; LOC = {}
@@ -110,64 +111,45 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 1.05, -3.0), dist=6.4, yaw=8, pitch=6)
-def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: one redacted card, re-placed in every hook shot (no re-pop), escalates by face
+HOOK = dict(anchor=(0.0, 0.95, -3.0), dist=5.4, yaw=8, pitch=6)
+CAPX = dict(wordsPer=1, accent="#2f8bff", accentFrom=say("Send"), holdLast=True, accentWords=["illegal", "1943", "banned", "stop", "seven", "weeks", "furious", "tiny", "collapsed"])
+def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: words fall and stack, re-placed in every hook shot (no re-pop), escalates by face
     cid = T(s, "stop", at=at, dy=0.31, wf=0.62, hf=0.24); act(s, at, cid, face=face)
     if k: act(s, at, cid, pop=k)
     if shake: act(s, at, cid, shake=shake)
     return cid
-# ---- Hiding her house made it famous. Barbra Streisand paid lawyers to bury one photo, and the whole internet dug it up.
-s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "p0", 0.0, k=1.3, shake=0.2)
-for t_, f_ in ((0.13, "p1"), (0.26, "p2"), (0.38, "default")): act(s, t_, c, face=f_)
-act(s, 0.0, "mansH", face="hide", shake=0.3); act(s, rel(s, "famous"), "mansH", face="famous", shake=0.5)
-s = crane("Barbra Streisand", "LW", (0.0, 1.0, -2.4), 5.4, 22, 2, 34, 8); c = STOP(s, "default"); act(s, 0.9, c, face="esc", pop=1.3, shake=0.3); ft(s, "lawa", ["smug", "happy"]); ft(s, "lawb", ["happy", "smug"])
-s = S("to bury one", "LW", (-3.2, 0.6, -2.8), 3.9, 12, pitch=6, yawTo=-2, type="macro", dof=dict(focus="shovL", blur=0.5)); STOP(s, "esc"); act(s, rel(s, "bury"), "shovL", shake=0.5)
-s = crane("and the whole", "WB", (0.0, 0.6, -2.6), 5.4, -22, 4, 44, 12); c = STOP(s, "esc"); act(s, 0.1, c, face="wait", pop=1.3, shake=0.4); act(s, rel(s, "dug"), "crowdW", hop=0.15, shake=0.4)
-s = crane("2003", "PL", (0.8, 1.3, -3.0), 5.4, 24, 6, 30, 6); c = STOP(s, "wait"); hide(s, 0.0, "ken"); hide(s, 0.3, c); T(s, "y2003", at=0.35, dx=-0.24, dy=0.25, wf=0.26, hf=0.26)
-# ---- 2003. A photographer named Kenneth Adelman is flying the California coast. He shoots over twelve thousand aerial photos to track cliff erosion.
-s = S("A photographer named", "PL", (-1.4, 1.05, -2.4), 4.4, -8, pitch=6, zoom=12, dof=dict(focus="ken", blur=0.4)); show(s, 0.0, "ken", pos("PL", -1.4, 0.04, -2.4), hop=0); ft(s, "ken", ["happy", "smug"]); T(s, "kenc", at=rel(s, "Kenneth"), dy=0.38, wf=0.66)
-s = S("is flying the", "PL", (0.8, 1.35, -3.0), 5.6, 6, pitch=4, zoom=3, pan=(-6, 0)); hide(s, 0.0, "ken"); act(s, 0.05, "planeP", hop=0.12, shake=0.3); T(s, "coast", at=rel(s, "California"), dy=0.38, wf=0.62)
-s = S("He shoots over", "PL", (0.0, 1.8, -2.4), 6.6, 0, zoom=6, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="OVER TWELVE THOUSAND", items=["AERIAL PHOTOS"]))
-s = crane("aerial photos to", "CL", (0.0, 0.7, -2.8), 5.0, 22, -2, 40, 8); act(s, rel(s, "erosion"), "photosC", shake=0.4)
-s = S("One of them", "CL", (2.8, 0.9, -2.8), 3.8, -12, pitch=6, yawTo=4, type="macro", dof=dict(focus="p38C", blur=0.5)); act(s, rel(s, "3850"), "p38C", shake=0.5); snap(s, rel(s, "3850"), 9)
-# ---- One of them, image 3850, happens to catch a clifftop mansion in Malibu. Streisand's.
-s = crane("happens to catch", "HK", (0.0, 0.9, -3.0), 5.6, -20, 4, 52, 16); act(s, 0.0, "mansH", face="default")
-s = S("in Malibu", "HK", (0.0, 1.0, -3.0), 4.8, 10, pitch=6, zoom=12); act(s, 0.0, "mansH", face="default"); T(s, "malibu", at=0.05, dy=0.38, wf=0.62); act(s, rel(s, "Streisand's"), "mansH", face="shocked", shake=0.5); snap(s, rel(s, "Streisand's"), 9)
-# ---- Her lawyers sue. Fifty million dollars, for invasion of privacy.
-s = S("Her lawyers sue", "LW", (0.0, 1.0, -2.4), 4.6, -6, pitch=14, pitchTo=4); ft(s, "lawa", ["shouting", "smug"]); ft(s, "lawb", ["smug", "shouting"]); T(s, "sue", at=0.05, dy=0.38, wf=0.56)
-s = S("Fifty million", "LW", (3.0, 1.05, -2.8), 3.9, 12, pitch=6, yawTo=-4, type="macro", dof=dict(focus="scrollL", blur=0.5)); act(s, 0.05, "scrollL", shake=0.5); snap(s, 0.2, 9)
-s = S("invasion of privacy", "LW", (3.0, 0.95, -2.8), 4.6, -4, pitch=-2, pitchTo=10); T(s, "privacy", at=0.05, dy=0.38, wf=0.62)
-# ---- Here's the absurd part. Before the lawsuit, that photo had been downloaded six times. Two of those downloads were her own lawyers.
-s = crane("Here's the absurd", "DL", (0.0, 0.95, -2.8), 5.4, 22, 2, 34, 8); T(s, "absurd", at=0.05, dy=0.38, wf=0.56); cfx(s, 0.3, "question", "scrD", 0.7)
-s = S("Before the lawsuit", "DL", (0.0, 0.95, -2.8), 5.0, -10, pitch=6, zoom=11)
-s = S("downloaded six times", "DL", (0.0, 1.0, -2.8), 3.8, 12, pitch=6, zoom=-9, type="macro", dof=dict(focus="scrD", blur=0.5)); act(s, rel(s, "six"), "scrD", shake=0.6); T(s, "six", at=rel(s, "six"), dy=0.38, wf=0.5); snap(s, rel(s, "six"), 9)
-s = S("Two of those", "LW", (0.0, 1.0, -2.4), 4.4, 8, pitch=5, zoom=-10, pan=(6, 0)); ft(s, "lawa", ["nervous", "shocked"]); ft(s, "lawb", ["shocked", "nervous"]); T(s, "twolaw", at=rel(s, "lawyers"), dy=0.38, wf=0.62)
-# ---- You see, a lawsuit is public. And a superstar suing over a secret photo is news. Reporters wrote about it. Readers went looking for it.
-s = crane("You see a", "CT", (0.0, 1.0, -2.6), 6.0, -22, 4, 36, 8); T(s, "public", at=rel(s, "public"), dy=0.38, wf=0.62); ft(s, "judge2", ["happy", "smug"])
-s = S("And a superstar", "NW", (0.0, 1.0, -2.8), 3.9, -12, pitch=6, yawTo=4, type="macro", dof=dict(focus="paperN", blur=0.5)); act(s, rel(s, "secret"), "paperN", shake=0.4)
-s = crane("news Reporters", "NW", (0.0, 0.9, -2.8), 5.6, 22, 4, 42, 10); T(s, "news", at=0.05, dy=0.38, wf=0.5); act(s, 0.1, "paperN", shake=0.5); snap(s, 0.1, 8)
-s = S("Readers went looking", "WB", (0.0, 0.6, -2.6), 4.2, 6, pitch=6, zoom=3, pan=(-14, 0)); act(s, 0.05, "crowdW", hop=0.2, shake=0.3)
-# ---- In the month after the filing, more than four hundred thousand people visited the site. The photo she wanted gone was suddenly the one everyone wanted to see.
-s = crane("In the month", "WB", (3.2, 0.9, -2.8), 5.0, -22, 2, 38, 8)
-s = S("more than four", "WB", (3.2, 1.0, -2.8), 3.9, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="scrW", blur=0.5)); act(s, rel(s, "visited"), "scrW", shake=0.6); T(s, "visits", at=rel(s, "four"), dy=0.38, wf=0.56); snap(s, rel(s, "people"), 9)
-s = S("The photo she", "CL", (2.8, 0.9, -2.8), 4.4, -6, pitch=14, pitchTo=3); act(s, 0.05, "p38C", face="shocked", shake=0.4)
-s = S("suddenly the one", "HK", (3.8, 0.55, -2.6), 4.2, 6, pitch=6, zoom=4, pan=(14, 0)); act(s, 0.05, "crowdH", hop=0.2, shake=0.4); T(s, "everyone", at=rel(s, "everyone"), dy=0.38, wf=0.66)
-# ---- Then the judge threw the case out, and ordered Streisand to pay the photographer's legal fees. She lost the lawsuit, the privacy, and the money.
-s = S("Then the judge", "CT", (0.15, 1.0, -2.6), 6.8, 12, pitch=6, zoom=7, dof=dict(focus="caseC", blur=0.4)); ft(s, "judge2", ["shouting", "smug"]); act(s, rel(s, "threw"), "caseC", shake=0.7); T(s, "thrown", at=rel(s, "threw"), dy=0.38, wf=0.56); snap(s, rel(s, "threw"), 9)
-s = S("ordered Streisand to", "CT", (3.6, 0.85, -2.8), 4.6, -8, pitch=-2, pitchTo=10); act(s, rel(s, "pay"), "feesC", shake=0.5)
-s = S("legal fees She", "CT", (3.6, 0.85, -2.8), 3.9, 10, pitch=6, yawTo=-4, type="macro", dof=dict(focus="feesC", blur=0.5)); act(s, 0.05, "feesC", shake=0.5)
-s = S("lawsuit the privacy", "CT", (-3.8, 0.8, -2.8), 4.4, -6, pitch=6, zoom=-10, pan=(-6, 0)); act(s, rel(s, "money"), "lostC", shake=0.6)
-# ---- Two years later, a blogger named Mike Masnick needed a name for this exact mistake. Trying to hide something, and making it explode.
-s = crane("Two years later", "BL", (0.3, 1.0, -2.6), 7.4, -22, 2, 36, 8); T(s, "y2later", at=0.05, dy=0.38, wf=0.56); ft(s, "mike", ["happy", "smug"])
-s = S("Mike Masnick needed", "BL", (-0.7, 1.05, -2.4), 4.4, 8, pitch=6, zoom=12, dof=dict(focus="mike", blur=0.4)); ft(s, "mike", ["smug", "happy"]); T(s, "blogger", at=0.05, dy=0.38, wf=0.6)
-s = S("mistake Trying", "HK", (0.0, 1.0, -3.0), 5.2, -10, pitch=14, pitchTo=4); act(s, rel(s, "hide"), "mansH", face="hide", shake=0.4)
-s = S("making it explode", "HK", (0.0, 1.0, -3.0), 5.8, 12, pitch=6, zoom=11); act(s, rel(s, "explode"), "mansH", face="famous", shake=0.8); T(s, "explode", at=rel(s, "explode"), dy=0.38, wf=0.66); snap(s, rel(s, "explode"), 10)
-# ---- He called it the Streisand Effect. Her name became the warning label. Six people had seen that house. Now you're picturing it too. Because hiding her house made it famous.
-s = S("He called it", "BL", (1.0, 0.85, -2.8), 3.7, -12, pitch=6, yawTo=4, type="macro", dof=dict(focus="lapB", blur=0.5)); act(s, rel(s, "Streisand"), "lapB", face="name", shake=0.5); snap(s, rel(s, "Effect"), 8)
-s = S("Her name became", "BL", (3.8, 0.85, -2.8), 4.6, 8, pitch=6, zoom=12); act(s, rel(s, "warning"), "warnB", shake=0.6); T(s, "label", at=rel(s, "warning"), dy=0.38, wf=0.5)
-s = S("Six people had", "DL", (0.0, 0.95, -2.8), 4.2, -8, pitch=5, zoom=-10, pan=(6, 0)); act(s, 0.05, "scrD", shake=0.4); T(s, "sixppl", at=0.1, dy=0.38, wf=0.66)
-s = crane("Now you're picturing", "HK", (0.0, 1.0, -3.0), 6.0, 24, 6, 38, 8); act(s, 0.0, "mansH", face="famous"); T(s, "picture", at=0.05, dy=0.38, wf=0.66)
-s = S("hiding her#2", "HK", zoom=-5, pan=(0, 0), **HOOK); s.pop("out"); s.pop("outDur"); act(s, 0.0, "mansH", face="hide"); act(s, rel(s, "famous"), "mansH", face="famous", shake=0.5); c = STOP(s, "default", 0.05, k=1)
+# ---- Sliced bread was once illegal in America. In January 1943, the government banned bakeries from selling sliced loaves.
+s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "w1", 0.0, k=1.4, shake=0.2)
+for t_, f_, k_ in ((0.12, "w2", 1.3), (0.24, "w3", 1.3), (0.36, "default", 1.2)): act(s, t_, c, face=f_, pop=k_)
+act(s, 0.0, "loafH", face="illegal", shake=0.3); act(s, rel(s, "illegal"), "loafH", shake=0.6); act(s, rel(s, "illegal"), c, pop=1.25, shake=0.4); snap(s, rel(s, "illegal"), 9)
+s = crane("in America", "DC", (-0.75, 1.0, -2.6), 7.4, 22, 2, 36, 8); STOP(s, "default"); ft(s, "otisD", ["shocked", "nervous"])
+s = S("1943", "DC", (0.0, 0.95, -2.8), 4.0, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="orderD", blur=0.5)); c = STOP(s, "esc", 0.0, k=1.3, shake=0.4); act(s, 0.05, "orderD", shake=0.4)
+s = S("banned", "DC", (0.0, 0.95, -2.8), 4.2, 10, pitch=6, zoom=-10, pan=(4, 0)); STOP(s, "esc"); act(s, 0.0, "orderD", face="stamped", shake=0.7)
+s = crane("from selling", "NY", (0.0, 1.0, -3.0), 6.6, -22, 4, 40, 8); c = STOP(s, "wait", 0.05, k=1.3, shake=0.4); act(s, rel(s, "sliced"), "shopN", shake=0.4)
+# ---- Shops in New York were warned to stop slicing or face stern measures. Families went back to sawing every loaf by hand.
+s = S("Shops in", "NY", (0.0, 0.95, -3.0), 6.0, 6, pitch=6, zoom=3, pan=(-12, 0)); T(s, "nyc", at=0.1, dy=0.38, wf=0.6)
+s = S("to stop", "NY", (3.4, 0.9, -2.8), 3.8, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="letterN", blur=0.5)); act(s, rel(s, "stop"), "letterN", shake=0.6); snap(s, rel(s, "stop"), 9)
+s = S("or face", "NY", (-3.55, 1.0, -2.4), 4.6, 8, pitch=14, pitchTo=4); ft(s, "otisN", ["shouting", "smug"]); ft(s, "gusN", ["nervous", "shocked"])
+s = crane("Families went", "HM", (0.0, 0.9, -2.5), 6.8, 22, 2, 38, 8); ft(s, "maeH", ["happy", "nervous"]); ft(s, "pipH", ["shocked", "happy"])
+s = S("sawing every", "HM", (4.2, 0.75, -2.6), 3.6, -6, pitch=8, zoom=12, type="macro", dof=dict(focus="saw2H", blur=0.5)); act(s, 0.05, "saw2H", shake=0.6); T(s, "byhand", at=rel(s, "hand"), dy=0.38, wf=0.5)
+# ---- You see, the war was eating everything. Sliced loaves needed extra wax paper to stay fresh.
+s = S("You see", "WF", (0.0, 1.0, -3.0), 5.4, 10, pitch=6, zoom=-12); act(s, rel(s, "eating"), "warW", face="eat", shake=0.7); T(s, "eats", at=rel(s, "war"), dy=0.38, wf=0.66); snap(s, rel(s, "eating"), 9)
+s = S("Sliced loaves needed", "PT", (0.0, 0.8, -2.8), 3.8, 14, pitch=6, yawTo=-4, type="macro", dof=dict(focus="waxP", blur=0.5)); act(s, 0.1, "waxP", shake=0.4)
+s = S("wax paper", "PT", (0.0, 0.8, -2.8), 4.6, -4, pitch=14, pitchTo=3); T(s, "waxc", at=0.05, dy=0.38, wf=0.56); act(s, rel(s, "fresh"), "waxP", face="fresh", shake=0.5)
+# ---- Officials also hoped the ban would hold down bread prices. The savings turned out tiny, and shoppers were furious.
+s = S("Officials also", "DC", (-1.9, 1.05, -2.4), 4.4, 8, pitch=6, zoom=12, dof=dict(focus="otisD", blur=0.4)); ft(s, "otisD", ["happy", "smug"]); cfx(s, 0.4, "glint", "otisD", 0.5)
+s = S("hold down", "GR", (-1.6, 0.75, -2.8), 4.4, 6, pitch=6, zoom=3, pan=(-10, 0)); T(s, "prices", at=0.05, dy=0.38, wf=0.62); act(s, 0.1, "tagG", shake=0.5); snap(s, 0.08, 8)
+s = S("The savings", "GR", (2.0, 0.75, -2.8), 3.8, -12, pitch=6, zoom=12, type="macro", dof=dict(focus="tinyG", blur=0.5)); act(s, rel(s, "tiny"), "tinyG", shake=0.5); T(s, "tinyc", at=rel(s, "tiny"), dy=0.38, wf=0.42)
+s = crane("and shoppers", "SQ", (0.0, 0.8, -2.6), 6.2, -22, 2, 38, 8); act(s, rel(s, "furious"), "mobS", hop=0.2, shake=0.6); T(s, "furious", at=rel(s, "furious"), dy=0.38, wf=0.56)
+# ---- The ban collapsed after just seven weeks. The government quietly gave up and let bakers slice again.
+s = S("The ban collapsed", "SQ", (3.8, 0.75, -2.8), 4.6, 8, pitch=6, zoom=12); act(s, rel(s, "collapsed"), "banS", face="fall", shake=0.8); snap(s, rel(s, "collapsed"), 9)
+s = S("after just", "SQ", (0.0, 1.8, -2.4), 6.6, 0, zoom=6, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="JUST SEVEN", items=["WEEKS"]))
+s = S("The government quietly", "DC", (3.4, 0.8, -2.8), 4.4, -8, pitch=5, zoom=-10, pan=(6, 0)); act(s, rel(s, "gave"), "wflagD", shake=0.4); T(s, "gaveup", at=rel(s, "gave"), dy=0.38, wf=0.6)
+s = crane("let bakers", "BK", (-0.3, 0.9, -2.6), 7.0, 22, 2, 36, 8); act(s, rel(s, "slice"), "slicerB", face="go", shake=0.6); T(s, "again", at=rel(s, "slice"), dy=0.38, wf=0.46); ft(s, "gusB", ["happy", "smug"]); snap(s, rel(s, "slice"), 8)
+# ---- Send this to anyone who says best thing since sliced bread. Because for seven weeks,
+s = S("Send this", "BK", (3.6, 0.85, -2.8), 3.9, 12, pitch=6, yawTo=-4, type="macro", dof=dict(focus="trophyB", blur=0.5)); act(s, 0.05, "trophyB", shake=0.5)
+s = S("best thing", "HK", (0.0, 0.95, -3.0), 4.8, -6, pitch=14, pitchTo=4); act(s, 0.0, "loafH", face="crown", shake=0.5); T(s, "bestc", at=0.05, dy=0.38, wf=0.66)
+s = S("Because for", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "loafH", face="illegal", shake=0.6)
 for s in shots: s.setdefault("frameY", 0.0)
 
 starts = [0.0 if s["start"] == 0 else say(s["_phrase"]) for s in shots]
@@ -215,8 +197,8 @@ for s in shots:
             prev = seq[j % len(seq)]; j += 1; act(s, round(i * 0.55, 3), who, face=prev)
 # ---- atmosphere by set: dust + rays by day, bokeh by night / dawn
 D_ = lambda c=22: dict(count=c, size=1.0, drift=1.0); BK = lambda a=0.3: dict(count=12, size=1.0, alpha=a)
-ATM = dict(HK=dict(dust=D_(24), rays=dict(angle=14, intensity=0.8)), PL=dict(dust=D_(16), rays=dict(angle=30, intensity=0.6)), CL=dict(bokeh=BK(0.45)), LW=dict(dust=D_(22), rays=dict(angle=22, intensity=0.5)),
-           DL=dict(bokeh=BK(0.5)), NW=dict(dust=D_(26), rays=dict(angle=26, intensity=0.6)), WB=dict(bokeh=BK(0.55)), CT=dict(dust=D_(26), rays=dict(angle=18, intensity=0.8)), BL=dict(bokeh=BK(0.5)))
+ATM = dict(HK=dict(dust=D_(24), rays=dict(angle=16, intensity=0.8)), DC=dict(dust=D_(18), rays=dict(angle=24, intensity=0.5)), NY=dict(dust=D_(20), rays=dict(angle=30, intensity=0.6)), HM=dict(bokeh=BK(0.5)),
+           WF=dict(bokeh=BK(0.55)), PT=dict(dust=D_(22), rays=dict(angle=20, intensity=0.5)), GR=dict(dust=D_(20), rays=dict(angle=26, intensity=0.5)), SQ=dict(dust=D_(26), rays=dict(angle=14, intensity=0.8)), BK=dict(dust=D_(28), rays=dict(angle=18, intensity=0.8)))
 for s in shots:
     if s.get("type") != "cutaway": s["atmos"] = ATM[LOC[id(s)]]
 
@@ -302,35 +284,33 @@ for (s, at, cid, name, dy, dx, dz, wf, hf, c) in REQ:
     c["height"] = round(h, 3); SH[cid] = c["height"]; card(s, at, cid, dy, dx, dz); RECT[cid] = (s, at, 0.5 + dx - wfr / 2, 0.5 - dy - hfr / 2, 0.5 + dx + wfr / 2, 0.5 - dy + hfr / 2)
 
 # ================================================================== SPEC
-MOOD = dict(HK="malibu", PL="aerial", CL="lab", LW="office", DL="pixel", NW="news", WB="web", CT="court", BL="loft")
-light, cur = [{"t": 0, "mood": "malibu"}], "malibu"
+MOOD = dict(HK="kitchen", DC="capitol", NY="nydawn", HM="homeeve", WF="factory", PT="pantry", GR="grocery", SQ="square", BK="bakery")
+light, cur = [{"t": 0, "mood": "kitchen"}], "kitchen"
 for k, s in enumerate(shots):
     m = MOOD[LOC[id(s)]]
     if m != cur and s.get("type") != "cutaway": light.append({"t": round(max(0.0, starts[k] - 0.2), 3), "mood": m, "fade": 0.4}); cur = m
 spec = {
     "fps": 30, "audio": {"voice": "audio/voice.mp3", "music": "audio/music.mp3", "musicDb": -11},
-    "words": "audio/words.json", "captions": {"wordsPer": 1}, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
-    "moods": {"malibu": {"sun": {"azimuth": 240, "elevation": 18, "color": "#ffdcc0", "intensity": 2.7}, "sky": {"top": "#2896aa", "horizon": "#ff9678"}, "fill": {"sky": "#fff2ee", "ground": "#7a5a50", "intensity": 1.9}},
-              "aerial": {"sun": {"azimuth": 60, "elevation": 44, "color": "#fffcf6", "intensity": 2.4}, "sky": {"top": "#64b4fa", "horizon": "#dcf0ff"}, "fill": {"sky": "#f8fcff", "ground": "#6a7a8a", "intensity": 1.6}},
-              "lab": {"sun": {"azimuth": 140, "elevation": 36, "color": "#eefcff", "intensity": 2.6}, "sky": {"top": "#146e78", "horizon": "#3caaaa"}, "fill": {"sky": "#f0fffc", "ground": "#2a5a60", "intensity": 2.3}},
-              "office": {"sun": {"azimuth": 160, "elevation": 36, "color": "#fff0e4", "intensity": 2.6}, "sky": {"top": "#781e3c", "horizon": "#c85a64"}, "fill": {"sky": "#fff4f2", "ground": "#6a3a40", "intensity": 2.2}},
-              "pixel": {"sun": {"azimuth": 150, "elevation": 38, "color": "#f4eeff", "intensity": 2.6}, "sky": {"top": "#46288c", "horizon": "#965ad2"}, "fill": {"sky": "#f6f2ff", "ground": "#4a3a70", "intensity": 2.3}},
-              "news": {"sun": {"azimuth": 80, "elevation": 40, "color": "#fffcec", "intensity": 2.4}, "sky": {"top": "#ffd23c", "horizon": "#fff0aa"}, "fill": {"sky": "#fffcf0", "ground": "#8a7a50", "intensity": 1.5}},
-              "web": {"sun": {"azimuth": 170, "elevation": 36, "color": "#f8eeff", "intensity": 2.7}, "sky": {"top": "#28145a", "horizon": "#c832a0"}, "fill": {"sky": "#fbf2ff", "ground": "#4a2a6a", "intensity": 2.4}},
-              "court": {"sun": {"azimuth": 210, "elevation": 26, "color": "#ffe8cc", "intensity": 2.6}, "sky": {"top": "#b47846", "horizon": "#f0c896"}, "fill": {"sky": "#fff6ee", "ground": "#7a5a3a", "intensity": 1.8}},
-              "loft": {"sun": {"azimuth": 130, "elevation": 34, "color": "#fff0e8", "intensity": 2.6}, "sky": {"top": "#5a3c8c", "horizon": "#dc96a0"}, "fill": {"sky": "#fff4f6", "ground": "#5a4a5a", "intensity": 2.2}}},
+    "words": "audio/words.json", "captions": CAPX, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
+    "moods": {"kitchen": {"sun": {"azimuth": 230, "elevation": 30, "color": "#fff0d8", "intensity": 2.6}, "sky": {"top": "#ffd65a", "horizon": "#fff0be"}, "fill": {"sky": "#fffaf0", "ground": "#8a6a4a", "intensity": 1.8}},
+              "capitol": {"sun": {"azimuth": 150, "elevation": 36, "color": "#fff4ec", "intensity": 2.6}, "sky": {"top": "#1e326e", "horizon": "#506ebe"}, "fill": {"sky": "#f4f6ff", "ground": "#5a3a40", "intensity": 2.3}},
+              "nydawn": {"sun": {"azimuth": 70, "elevation": 22, "color": "#ffe4e4", "intensity": 2.6}, "sky": {"top": "#28aaaa", "horizon": "#ff96b4"}, "fill": {"sky": "#fff4f6", "ground": "#6a6070", "intensity": 2.0}},
+              "homeeve": {"sun": {"azimuth": 130, "elevation": 34, "color": "#fff0e8", "intensity": 2.6}, "sky": {"top": "#5a3c8c", "horizon": "#c896dc"}, "fill": {"sky": "#fff4fa", "ground": "#5a4a5a", "intensity": 2.2}},
+              "factory": {"sun": {"azimuth": 200, "elevation": 30, "color": "#ffe8d0", "intensity": 2.7}, "sky": {"top": "#283c64", "horizon": "#648cbe"}, "fill": {"sky": "#f4f8ff", "ground": "#3a4050", "intensity": 2.4}},
+              "pantry": {"sun": {"azimuth": 60, "elevation": 42, "color": "#fffcf6", "intensity": 2.4}, "sky": {"top": "#78dcbe", "horizon": "#dcfaeb"}, "fill": {"sky": "#f8fffc", "ground": "#6a8a7a", "intensity": 1.6}},
+              "grocery": {"sun": {"azimuth": 100, "elevation": 40, "color": "#fffaf4", "intensity": 2.4}, "sky": {"top": "#ffecdc", "horizon": "#ffd2c8"}, "fill": {"sky": "#fffaf6", "ground": "#8a6a6a", "intensity": 1.5}},
+              "square": {"sun": {"azimuth": 250, "elevation": 16, "color": "#ffd8b8", "intensity": 2.7}, "sky": {"top": "#ff7864", "horizon": "#ffc896"}, "fill": {"sky": "#fff2ec", "ground": "#7a5a50", "intensity": 1.9}},
+              "bakery": {"sun": {"azimuth": 210, "elevation": 28, "color": "#ffe4c0", "intensity": 2.6}, "sky": {"top": "#e6963c", "horizon": "#ffdc96"}, "fill": {"sky": "#fff6ec", "ground": "#7a5a3a", "intensity": 1.8}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
-    "fxLook": {"ink": "#271925", "accent": "#ffd000", "paper": ["#b89ae0", "#9a78cc"], "dofPx": 8, "particle": "#fff6e8", "bokehColor": "#ffb4dc", "ray": "#fff4e4", "raySide": -1},
-    "fx": FX, "characters": chars, "props": props, "shots": shots, "end": "audio",
+    "fxLook": {"ink": "#271925", "accent": "#2f8bff", "paper": ["#ffd27a", "#f0b860"], "dofPx": 8, "particle": "#fff8e8", "bokehColor": "#ffc890", "ray": "#fff4e0", "raySide": -1},
+    "fx": FX, "characters": chars, "props": props, "shots": shots, "end": DURATION,
 }
 
 # ---- music + effects synthesised to the word timings: full energy from frame 1
-CUE = dict(y2003="2003", her="Her lawyers sue", yousee="You see a", twoyears="Two years later",
-           famous="famous", barbra="Barbra", bury="bury", dug="dug", photographer="photographer", kenneth="Kenneth", california="California", twelve="twelve", erosion="erosion", i3850="3850",
-           mansion="mansion", malibu="Malibu", streis="Streisand's", fifty="Fifty", privacy="privacy", absurd="absurd", six="six", lawyers3="lawyers#3", public="public", news="news",
-           reporters="Reporters", readers="Readers", four="four", everyone="everyone", judge="judge", threw="threw", fees="fees", lost="lost", money="money", blogger="blogger",
-           mistake="mistake", explode="explode", effect="Effect", warning="warning", six2="Six#2", picturing="picturing", famous2="famous#2")
+CUE = dict(yousee="You see", theban="The ban collapsed", send="Send",
+           illegal="illegal", y1943="1943", banned="banned", shops="Shops", stop="stop", sawing="sawing", hand="hand", eating="eating", wax="wax", fresh="fresh", officials="Officials",
+           hold="hold", tiny="tiny", furious="furious", collapsed="collapsed", seven="seven", gave="gave", slice="slice", best="best", because="Because")
 CUE.update({"s%02d" % k: x["_phrase"] for k, x in enumerate(shots) if x["_phrase"] != "0"})
 cues = {k: say(v) for k, v in CUE.items()}; cues["end"] = DURATION
 cp, wav = os.path.join(P, "audio", "cues.json"), os.path.join(P, "audio", "music.wav")
