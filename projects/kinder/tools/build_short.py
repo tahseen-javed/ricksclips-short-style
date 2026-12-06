@@ -142,8 +142,8 @@ s = S("of a fine", "AP", (2.8, 0.8, -2.9), 5.2, 8, pitch=6, zoom=12, type="macro
 s = S("dollars per", "AP", (2.8, 0.85, -2.9), 6.0, -10, pitch=8, zoom=-10); act(s, rel(s, "egg"), "ticketA", shake=0.5); cfx(s, rel(s, "egg"), "sweat", "ticketA", 0.5)
 # ---- That is why American stores sell Kinder Joy, with the toy sealed separately.
 s = crane("That is why", "ST", (0.0, 0.8, -3.0), 6.8, 18, 0, 34, 8); T(s, "storec", at=rel(s, "American"), dy=0.37, wf=0.66); act(s, 0.0, "shelfS", shake=0.3)
-s = S("sell Kinder", "ST", (3.4, 0.85, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="joyS", blur=0.5)); act(s, rel(s, "Joy"), "joyS", pop=1.2, shake=0.5)
-s = S("with the toy", "ST", (3.4, 0.9, -2.9), 6.0, 12, pitch=8, zoom=-10); act(s, rel(s, "separately"), "joyS", face="split", pop=1.2, shake=0.6); snap(s, rel(s, "separately"), 9)
+s = S("sell Kinder", "ST", (3.4, 0.55, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="joyS", blur=0.5)); act(s, rel(s, "Joy"), "joyS", pop=1.2, shake=0.5)
+s = S("with the toy", "ST", (3.4, 0.6, -2.9), 6.0, 12, pitch=8, zoom=-10); act(s, rel(s, "separately"), "joyS", face="split", pop=1.2, shake=0.6); snap(s, rel(s, "separately"), 9)
 # ---- Subscribe for the next everyday treat that breaks a secret law.
 s = crane("Subscribe", "LW", (-3.6, 0.8, -2.9), 6.4, -18, 2, 34, 8); act(s, 0.0, "secretL", shake=0.3)
 s = S("everyday treat", "LW", (-3.6, 0.9, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="secretL", blur=0.5)); act(s, rel(s, "treat"), "secretL", pop=1.2, shake=0.5); cfx(s, rel(s, "treat"), "question", "secretL", 0.6)
