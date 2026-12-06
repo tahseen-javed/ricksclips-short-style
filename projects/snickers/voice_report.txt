@@ -1,0 +1,16 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 242.6 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  33.40 s  (target 31.56 s for 101 words)
+am_fenrir @1.058  32.31 s  (target 31.56 s for 101 words)
+am_fenrir @1.083  31.71 s  (target 31.56 s for 101 words)
+chose am_fenrir @1.083 (understood 1.000): tempo 1.005 -> about 31.56 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s]  5%|▌         | 18.9M/360M [00:00<00:01, 197MB/s] 11%|█         | 40.5M/360M [00:00<00:01, 214MB/s] 20%|█▉        | 72.0M/360M [00:00<00:01, 267MB/s] 32%|███▏      | 115M/360M [00:00<00:00, 338MB/s]  44%|████▍     | 159M/360M [00:00<00:00, 383MB/s] 58%|█████▊    | 210M/360M [00:00<00:00, 434MB/s] 71%|███████   | 255M/360M [00:00<00:00, 446MB/s] 83%|████████▎ | 299M/360M [00:00<00:00, 450MB/s] 95%|█████████▍| 342M/360M [00:00<00:00, 447MB/s]100%|██████████| 360M/360M [00:00<00:00, 399MB/s]
+aligned 101 words over 32.04 s, mean confidence 0.98, shortest word 0.04 s
+heard: Snickers began as the name of a horse, not a nickname, a real horse. Frank and Ethel Mars owned a horse farm in Tennessee. Their favorite horse was named Snickers. When it died, they named their new peanut bar after it in 1930. You see, even the farm shared a name with their candy. It was called Milky Way Farm, the first Snickers sold for one nickel in Chicago. Today it is widely called the best-selling candy bar on the planet. Subscribe because tomorrow's famous snack has an even stranger name story. Send this to a friend eating one because Snickers.
+intelligibility 1.000 (1.0 = every word understood)
