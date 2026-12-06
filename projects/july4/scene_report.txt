@@ -4,7 +4,7 @@ music: 33.0 s, liberty brass march 128 + quill minuet 120 + dusk hush 100 + fire
    autofit S14 distance 7.4 -> 8.3
    autofit S17 distance 5.8 -> 6.5
 shot  start   dur  phrase
-S00    0.00  1.60  0                          d 6.2  snap
+S00    0.00  1.60  0                          d 6.0  snap
 S01    1.60  1.26  birthday for               d 6.6
 S02    2.86  1.74  Congress voted             d 6.6
 S03    4.60  1.08  on July                    d 5.0  snap
@@ -27,7 +27,7 @@ S19   25.26  1.30  that very same             d 7.0  snap
 S20   26.56  1.46  Send this                  d 6.0
 S21   28.02  1.52  the fireworks              d 5.6
 S22   29.54  1.40  We celebrate               d 6.0  snap
-S23   30.94  1.69  that is why                d 5.0
+S23   30.94  1.69  that is why                d 4.9
 snaps 7, comic fx 1
 frame check: 0 CUT flags
-wrote short.json: 24 shots, 25 characters, 15 props, voice 32.63 s
+wrote short.json: 24 shots, 25 characters, 16 props, voice 32.63 s

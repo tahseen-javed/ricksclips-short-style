@@ -1,16 +1,16 @@
 {
  "frames": 979,
  "step": 1,
- "pan_speed_med_px_s": 12.8,
- "zoom_med_pct_s": 1.79,
- "static_frames_pct": 53.3,
- "pan_speed_ok": false,
+ "pan_speed_med_px_s": 13.6,
+ "zoom_med_pct_s": 1.75,
+ "static_frames_pct": 52.2,
+ "pan_speed_ok": true,
  "zoom_ok": true
 }
 width=1080
 height=1920
 r_frame_rate=30/1
-duration=32.633333
+duration=32.633008
 r_frame_rate=0/0
 duration=32.632993
   Integrated loudness:
@@ -25,5 +25,5 @@ duration=32.632993
 
   True peak:
     Peak:       -2.1 dBFS
-[out#0/null @ 0x5780f5992500] video:398KiB audio:5624KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=  979 fps=629 q=-0.0 Lsize=N/A time=00:00:32.63 bitrate=N/A speed=  21x elapsed=0:00:01.55    
+[out#0/null @ 0x561379dc4d80] video:398KiB audio:5624KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  979 fps=550 q=-0.0 Lsize=N/A time=00:00:32.63 bitrate=N/A speed=18.3x elapsed=0:00:01.77    

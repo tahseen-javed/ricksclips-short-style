@@ -1,7 +1,7 @@
 24 shots, 32.63 s, 979 frames at 540x960
-shot 00 a  t=  0.33s  luma  66.9  contrast 45.4  ok
-shot 00 b  t=  0.80s  luma  65.2  contrast   45  ok
-shot 00 c  t=  1.27s  luma  69.7  contrast 53.9  ok
+shot 00 a  t=  0.33s  luma    63  contrast 53.7  ok
+shot 00 b  t=  0.80s  luma  62.7  contrast 55.1  ok
+shot 00 c  t=  1.27s  luma  68.1  contrast   63  ok
 shot 01 a  t=  1.87s  luma  63.6  contrast 42.5  ok
 shot 01 b  t=  2.23s  luma  63.6  contrast 42.9  ok
 shot 01 c  t=  2.60s  luma  63.1  contrast 43.8  ok
@@ -67,9 +67,9 @@ shot 21 b  t= 28.77s  luma  71.4  contrast   48  ok
 shot 21 c  t= 29.23s  luma  71.1  contrast 48.6  ok
 shot 22 a  t= 29.83s  luma 141.7  contrast 47.1  ok
 shot 22 b  t= 30.23s  luma 141.5  contrast 46.1  ok
-shot 22 c  t= 30.67s  luma 131.7  contrast 51.8  ok
-shot 23 a  t= 31.27s  luma  67.6  contrast 46.2  ok
-shot 23 b  t= 31.80s  luma  64.1  contrast 40.8  ok
-shot 23 c  t= 32.30s  luma  64.9  contrast   41  ok
+shot 22 c  t= 30.67s  luma 128.3  contrast 53.7  ok
+shot 23 a  t= 31.27s  luma  63.6  contrast 54.6  ok
+shot 23 b  t= 31.80s  luma  60.1  contrast   49  ok
+shot 23 c  t= 32.30s  luma  60.6  contrast 48.4  ok
 72 stills -> /home/runner/work/ricksclips-short-style/ricksclips-short-style/projects/july4/render_stills/sheet.jpg
 no problems found: safe to run the full render
