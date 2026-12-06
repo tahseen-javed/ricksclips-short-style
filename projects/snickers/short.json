@@ -83,13 +83,13 @@
     "intensity": 2.6
    },
    "sky": {
-    "top": "#100c4a",
-    "horizon": "#6042a8"
+    "top": "#3a2c8a",
+    "horizon": "#8a6ad0"
    },
    "fill": {
-    "sky": "#e6ecff",
-    "ground": "#2a2060",
-    "intensity": 2.5
+    "sky": "#eef0ff",
+    "ground": "#4a3a90",
+    "intensity": 2.6
    }
   },
   "factory": {
