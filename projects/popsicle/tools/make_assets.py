@@ -142,7 +142,7 @@ def icecave(path):                                           # aqua-violet ice-c
 def kitchen(path):                                           # buttercup-mint 1905 kitchen: tiles, shelf of jars, iron stove, window
     im = M.sky((255, 226, 130), (255, 244, 200), 1.0); d = Draw(W2, H2); [d.rect(x, 600, x + 60, 660, ((160, 225, 200, 255), (250, 250, 240, 255))[(x // 60) % 2]) for x in range(0, W2, 60)]
     d.rect(200, 300, 900, 320, (150, 100, 60, 255)); [d.rrect(220 + j * 110, 200, 300 + j * 110, 300, 16, fill=((255, 180, 200, 255), (160, 225, 200, 255), (255, 210, 120, 255))[j % 3], outline=LINE, width=6) for j in range(6)]
-    d.rrect(1600, 160, 2000, 520, 20, fill=(150, 220, 255, 255), outline=(150, 100, 60, 255), width=20); d.rect(1100, 600, 1450, 940, (60, 60, 70, 255)); d.rect(1250, 200, 1300, 600, (60, 60, 70, 255))
+    d.rrect(1600, 160, 2000, 520, 20, fill=(150, 220, 255, 255), outline=(150, 100, 60, 255), width=20); d.rrect(1100, 600, 1450, 940, 24, fill=(200, 70, 80, 255), outline=LINE, width=10); d.rect(1250, 200, 1300, 600, (150, 150, 165, 255)); [d.dot(x, 680, 26, (255, 210, 120, 255)) for x in (1180, 1370)]
     fl(d, (220, 190, 120, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
 
 
@@ -173,9 +173,9 @@ def parlor(path):                                            # teal-coral 1920s 
 
 
 def candy(path):                                             # mint-pink candy shop: striped awning, jars, freezer chest
-    im = M.sky((150, 230, 210), (255, 220, 230), 1.0); d = Draw(W2, H2); [d.rect(x, 0, x + 120, 220, (PINKP, WT)[(x // 120) % 2]) for x in range(0, W2, 120)]; [d.chord(x + 60, 220, 60, 40, 0, 180, fill=(PINKP, WT)[(x // 120) % 2]) for x in range(0, W2, 120)]
+    im = M.sky((70, 190, 170), (255, 150, 190), 1.0); d = Draw(W2, H2); [d.rect(x, 0, x + 120, 220, (PINKP, WT)[(x // 120) % 2]) for x in range(0, W2, 120)]; [d.chord(x + 60, 220, 60, 40, 0, 180, fill=(PINKP, WT)[(x // 120) % 2]) for x in range(0, W2, 120)]
     for x0 in (120, 1700): [d.rrect(x0 + j * 150, 420, x0 + j * 150 + 120, 600, 30, fill=((255, 200, 220, 220), (200, 240, 255, 220), (255, 240, 160, 220))[j % 3], outline=LINE, width=6) for j in range(4)]
-    d.rrect(800, 640, 1600, 940, 30, fill=(240, 250, 255, 255), outline=LINE, width=10)
+    d.rrect(800, 640, 1600, 940, 30, fill=(90, 200, 220, 255), outline=LINE, width=10); d.rect(820, 700, 1580, 730, (255, 120, 170, 255))
     fl(d, (200, 170, 190, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
 
 

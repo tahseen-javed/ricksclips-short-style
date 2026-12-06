@@ -59,9 +59,9 @@ put("popH", "pop", pos("HK", 0.0, 0.04, -3.0), 1.9); human("frankH", "frank", po
 put("sampK", "sampler", pos("KT", 2.6, 0.45, -3.2), 1.0); human("frankK", "frank", pos("KT", -1.2, 0.04, -2.4), face="happy", h=1.15); put("mixK", "mix", pos("KT", 0.6, 0.5, -2.75), 0.85); put("epsK", "epsicle", pos("KT", 5.2, 0.04, -2.9), 1.3)
 put("calC", "calmap", pos("CA", 0.0, 0.04, -2.9), 1.6)
 put("tumbP", "tumbler", pos("PO", 0.0, 0.55, -2.92), 0.9); put("bedP", "bed", pos("PO", 4.2, 0.04, -2.9), 1.1)
-put("tumbM", "tumbler", pos("MO", 0.0, 0.55, -2.92), 0.9, face="frozen"); human("frankM", "frank", pos("MO", -1.0, 0.04, -2.4), face="happy", h=1.15); put("pullM", "pull", pos("MO", 4.2, 0.04, -2.9), 1.5); put("messM", "mess", pos("MO", -4.4, 0.04, -2.9), 1.0)
+put("tumbM", "tumbler", pos("MO", 0.0, 0.55, -2.92), 0.9, face="frozen"); human("frankM", "frank", pos("MO", -1.0, 0.04, -2.4), face="happy", h=1.15); put("pullM", "pull", pos("MO", 4.2, 0.04, -2.9), 1.5); put("messM", "mess", pos("MO", -4.4, 0.04, -2.9), 1.3)
 human("popF", "pop", pos("FA", -0.9, 0.04, -2.4), face="happy", h=1.5); human("luluF", "lulu", pos("FA", 0.5, 0.04, -2.3), face="happy", h=1.05); human("tadF", "tad", pos("FA", 1.25, 0.04, -2.3), face="happy", h=1.05)
-put("boxS", "boxes", pos("SH", 0.0, 0.04, -2.9), 1.3)
+put("boxS", "boxes", pos("SH", 0.0, 0.04, -2.9), 1.5)
 # ================================================================== SHOTS
 SH = {c["id"]: c["height"] for c in chars}
 N_ = [0]; REQ = []; SNAPC = []; FXC = []; LOC = {}
@@ -118,7 +118,7 @@ def KNOCK(s, c, t, a, b, fin):                                 # the pop swings 
     act(s, t, c, face=a, shake=0.4); act(s, t + 0.12, c, face=b); act(s, t + 0.24, c, face=fin, pop=1.2, shake=0.3)
 # ---- The Popsicle was invented by an eleven-year-old boy, completely by accident.
 s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); act(s, 0.0, "popH", shake=0.4); act(s, rel(s, "invented"), "popH", pop=1.15, shake=0.5); snap(s, rel(s, "invented"), 10)
-s = S("an", "HK", (-4.2, 0.62, -2.4), 3.9, 14, pitch=6, yawTo=-2, zoom=4, dof=dict(focus="frankH", blur=0.4)); c = STOP(s, "default"); KNOCK(s, c, rel(s, "boy"), "k1", "k2", "esc"); ft(s, "frankH", ["happy", "smug", "shocked"])
+s = S("an", "HK", (-4.2, 0.95, -2.4), 4.2, 14, pitch=6, yawTo=-2, zoom=4, dof=dict(focus="frankH", blur=0.4)); c = STOP(s, "default"); KNOCK(s, c, rel(s, "boy"), "k1", "k2", "esc"); ft(s, "frankH", ["happy", "smug", "shocked"])
 s = crane("completely by", "HK", (0.0, 0.95, -3.0), 6.4, -20, 2, 36, 8); c = STOP(s, "esc"); KNOCK(s, c, rel(s, "by"), "e1", "e2", "wait"); act(s, rel(s, "accident"), "popH", face="oops", pop=1.15, shake=0.7)
 # ---- In 1905, Frank Epperson mixed soda powder and water in a cup in California.
 s = S("1905", "KT", (2.6, 0.95, -3.2), 4.0, 6, pitch=6, zoom=12, type="macro", dof=dict(focus="sampK", blur=0.5)); c = STOP(s, "wait"); hide(s, 0.34, c); act(s, 0.34, "sampK", pop=1.3, shake=0.7); snap(s, 0.34, 10)
@@ -142,10 +142,10 @@ s = S("after himself", "KT", (-1.2, 0.7, -2.4), 4.8, 12, pitch=6, yawTo=-4, zoom
 s = S("Years later", "FA", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="timeline", title="THE NAME", items=["1905", "YEARS LATER"]))
 s = crane("own kids", "FA", (0.1, 0.75, -2.4), 9.6, 14, 2, 32, 8); ft(s, "popF", ["happy", "shocked"]); ft(s, "luluF", ["happy", "smug"]); ft(s, "tadF", ["smug", "happy"])
 s = S("for Pop's", "FA", (0.88, 0.6, -2.3), 4.0, -6, pitch=6, zoom=10); T(s, "ask", at=rel(s, "Pop's"), dy=0.38, wf=0.56); ft(s, "luluF", ["shocked", "happy"]); ft(s, "tadF", ["happy", "shocked"])
-s = S("That name won", "SH", (0.0, 0.75, -2.9), 6.4, 14, pitch=8, yawTo=-2, zoom=4); act(s, rel(s, "won"), "boxS", face="win", pop=1.2, shake=0.5); T(s, "won", at=rel(s, "won"), dy=0.38, wf=0.48)
-s = S("and it is", "SH", (0.0, 0.75, -2.9), 5.6, -6, pitch=6, zoom=-10); act(s, 0.0, "boxS", face="win"); act(s, rel(s, "every"), "boxS", hop=0.1, shake=0.5); snap(s, rel(s, "every"), 9)
+s = S("That name won", "SH", (0.0, 0.8, -2.9), 5.0, 14, pitch=8, yawTo=-2, zoom=4); act(s, rel(s, "won"), "boxS", face="win", pop=1.2, shake=0.5); T(s, "won", at=rel(s, "won"), dy=0.38, wf=0.48)
+s = S("and it is", "SH", (0.0, 0.8, -2.9), 4.6, -6, pitch=6, zoom=-10); act(s, 0.0, "boxS", face="win"); act(s, rel(s, "every"), "boxS", hop=0.1, shake=0.5); snap(s, rel(s, "every"), 9)
 # ---- Send this to any kid who leaves a mess outside, because the Popsicle
-s = crane("Send this", "MO", (-4.4, 0.6, -2.9), 6.0, 20, 2, 36, 8); act(s, rel(s, "kid"), "messM", shake=0.3)
+s = crane("Send this", "MO", (-4.4, 0.7, -2.9), 5.4, 20, 2, 36, 8); act(s, rel(s, "kid"), "messM", shake=0.3)
 s = S("who leaves", "MO", (-4.4, 0.55, -2.9), 4.6, -6, pitch=6, zoom=10); act(s, rel(s, "mess"), "messM", pop=1.15, shake=0.5); T(s, "mess_", at=rel(s, "mess"), dy=0.38, wf=0.6)
 s = S("because the", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "popH", face="oops", shake=0.3); act(s, rel(s, "Popsicle"), "popH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
@@ -296,7 +296,7 @@ spec = {
               "porchnight": {"sun": {"azimuth": 170, "elevation": 34, "color": "#eef0ff", "intensity": 2.7}, "sky": {"top": "#1e1e64", "horizon": "#505aaa"}, "fill": {"sky": "#f2f2ff", "ground": "#3a3a6a", "intensity": 2.5}},
               "porchdawn": {"sun": {"azimuth": 220, "elevation": 22, "color": "#ffe6dc", "intensity": 2.4}, "sky": {"top": "#ff96b4", "horizon": "#ffdcb4"}, "fill": {"sky": "#fff4f4", "ground": "#7a5a6a", "intensity": 1.7}},
               "parlor": {"sun": {"azimuth": 190, "elevation": 36, "color": "#fff0d8", "intensity": 2.6}, "sky": {"top": "#288c8c", "horizon": "#78c8be"}, "fill": {"sky": "#fff6ec", "ground": "#4a3a3a", "intensity": 2.2}},
-              "candy": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fffaf6", "intensity": 2.2}, "sky": {"top": "#96e6d2", "horizon": "#ffdce6"}, "fill": {"sky": "#fffaff", "ground": "#6a5a6a", "intensity": 1.6}}},
+              "candy": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fffaf6", "intensity": 2.2}, "sky": {"top": "#4ec8b0", "horizon": "#ff9cc0"}, "fill": {"sky": "#fff4fa", "ground": "#6a4a6a", "intensity": 1.7}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
     "fxLook": {"ink": "#271925", "accent": "#9bff2a", "paper": ["#b8a0e0", "#a088d0"], "dofPx": 8, "particle": "#f4fcff", "bokehColor": "#b4f0ff", "ray": "#fff2e0", "raySide": -1},
