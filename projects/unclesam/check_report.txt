@@ -1,0 +1,29 @@
+{
+ "frames": 920,
+ "step": 1,
+ "pan_speed_med_px_s": 16.4,
+ "zoom_med_pct_s": 1.91,
+ "static_frames_pct": 46.0,
+ "pan_speed_ok": true,
+ "zoom_ok": true
+}
+width=1080
+height=1920
+r_frame_rate=30/1
+duration=30.666016
+r_frame_rate=0/0
+duration=30.666009
+  Integrated loudness:
+    I:         -15.3 LUFS
+    Threshold: -25.3 LUFS
+
+  Loudness range:
+    LRA:         1.1 LU
+    Threshold: -35.2 LUFS
+    LRA low:   -15.9 LUFS
+    LRA high:  -14.8 LUFS
+
+  True peak:
+    Peak:       -2.2 dBFS
+[out#0/null @ 0x55e316f96080] video:374KiB audio:5284KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  920 fps=440 q=-0.0 Lsize=N/A time=00:00:30.66 bitrate=N/A speed=14.7x elapsed=0:00:02.09    

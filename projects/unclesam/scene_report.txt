@@ -1,0 +1,36 @@
+music: 31.1 s, barrel-maker stomp 120 + 1810s newsreel 132 + symbol anthem 104 + stomp reprise 120
+   autofit S01 distance 8.4 -> 10.0
+   autofit S05 distance 6.4 -> 7.6
+   autofit S10 distance 6.2 -> 7.4
+   autofit S11 distance 6.2 -> 7.4
+   autofit S20 distance 10.4 -> 12.4
+   autofit S23 distance 8.4 -> 9.4
+shot  start   dur  phrase
+S00    0.00  1.40  0                          d 6.4
+S01    1.40  1.44  real man                   d 10.0  snap
+S02    2.84  1.38  in New                     d 6.0
+S03    4.22  0.92  Samuel Wilson              d 4.6
+S04    5.14  1.24  and he lived               d 6.4
+S05    6.38  1.37  In the War                 d 7.6  snap
+S06    7.75  1.26  he shipped                 d 6.2
+S07    9.01  1.42  barrels stamped            d 4.6  snap
+S08   10.43  1.28  You see                    d 6.6
+S09   11.71  1.18  called him                 d 6.0
+S10   12.89  1.02  The story goes             d 7.4
+S11   13.91  1.26  workers joked              d 7.4
+S12   15.17  1.02  stood for                  d 4.6  snap
+S13   16.19  0.96  The joke spread            d 6.2
+S14   17.15  0.84  camp to camp               d 5.6
+S15   17.99  1.38  then into                  d 5.6
+S16   19.37  1.15  In 1961                    d 6.6
+S17   20.52  1.22  Congress named             d 5.2
+S18   21.74  0.82  the man behind             d 6.0
+S19   22.56  1.18  the national               d 5.6  snap
+S20   23.74  1.58  Send this                  d 12.4
+S21   25.32  1.34  that famous                d 6.0
+S22   26.66  1.32  America's most             d 4.6
+S23   27.98  1.52  face started               d 9.4  snap
+S24   29.50  1.15  because Uncle              d 5.6
+snaps 6, comic fx 0
+frame check: 0 CUT flags
+wrote short.json: 25 shots, 25 characters, 14 props, voice 30.65 s
