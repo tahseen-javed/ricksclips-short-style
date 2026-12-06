@@ -1,0 +1,22 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 72.7 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  36.00 s  (target 32.50 s for 104 words)
+am_fenrir @1.108  34.07 s  (target 32.50 s for 104 words)
+am_fenrir @1.161  33.07 s  (target 32.50 s for 104 words)
+am_fenrir @1.182  32.70 s  (target 32.50 s for 104 words)
+chose am_fenrir @1.182 (understood 0.952): tempo 1.006 -> about 32.50 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s]  3%|▎         | 9.38M/360M [00:00<00:03, 98.2MB/s] 16%|█▌        | 58.5M/360M [00:00<00:00, 343MB/s]  29%|██▉       | 105M/360M [00:00<00:00, 408MB/s]  43%|████▎     | 154M/360M [00:00<00:00, 450MB/s] 55%|█████▍    | 197M/360M [00:00<00:00, 432MB/s] 67%|██████▋   | 240M/360M [00:00<00:00, 436MB/s] 78%|███████▊  | 281M/360M [00:00<00:00, 394MB/s] 89%|████████▉ | 320M/360M [00:00<00:00, 386MB/s]100%|██████████| 360M/360M [00:00<00:00, 402MB/s]
+aligned 104 words over 32.98 s, mean confidence 0.98, shortest word 0.04 s
+heard: The 4th of July is the wrong birthday for America. Congress voted for independence on July 2nd, 1776. The next day John Adams wrote home that this date would be celebrated forever. He even predicted bonfires, bells, and parades. You see, the 4th was only the day Congress approved the written declaration. The vote had already happened. Then history played a joke on Adams. Fifty years later, he died on the 4th of July. Thomas Jefferson died that very same day. Send this to anyone who thinks the fireworks are on time. We celebrate the paperwork and that is why the 4th of July.
+intelligibility 0.952 (1.0 = every word understood)
+  replace: said ['fourth'] -> heard ['4th']
+  replace: said ['2'] -> heard ['2nd']
+  replace: said ['fourth'] -> heard ['4th']
+  replace: said ['fourth'] -> heard ['4th']
+  replace: said ['fourth'] -> heard ['4th']
