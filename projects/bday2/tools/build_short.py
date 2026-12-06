@@ -54,12 +54,12 @@ yard("PZ", "pizza.png", "pizzafl.jpg")
 yard("CT", "marble.png", "marblefl.jpg")
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
-put("heroH", "hero", pos("HK", 0.0, 0.44, -3.0), 1.3); put("reelH", "reel", pos("HK", -4.2, 0.04, -2.9), 1.3); put("catH", "cat", pos("HK", 4.2, 0.04, -2.9), 1.4)
+put("heroH", "hero", pos("HK", 0.0, 0.44, -3.0), 1.65); put("reelH", "reel", pos("HK", -4.2, 0.04, -2.9), 1.3); put("catH", "cat", pos("HK", 4.2, 0.04, -2.9), 1.4)
 human("juneL", "june", pos("LV", -1.5, 0.04, -2.4), face="happy", h=1.5); human("mayL", "may", pos("LV", -0.3, 0.04, -2.4), face="happy", h=1.5)
 put("lampL", "lamp", pos("LV", 3.0, 0.04, -2.9), 1.7); put("calL", "cal", pos("LV", -4.4, 0.04, -2.9), 1.3)
 put("bellC", "bell", pos("CL", 0.0, 0.04, -3.0), 1.4)
 human("vanceV", "vance", pos("VT", -0.9, 0.04, -2.4), face="happy", h=1.5); put("deedV", "deed", pos("VT", 2.8, 0.04, -2.9), 1.5); put("mbagV", "mbag", pos("VT", -4.0, 0.04, -2.9), 1.4)
-put("tillP", "till", pos("PR", 0.0, 0.04, -3.0), 1.4); put("crowdP", "crowd", pos("PR", 3.8, 0.04, -3.0), 1.2)
+put("tillP", "till", pos("PR", 0.0, 0.04, -3.0), 1.4); put("crowdP", "crowd", pos("PR", 4.2, 0.04, -3.0), 1.45)
 put("bandZ", "band", pos("PZ", 0.0, 0.04, -3.0), 1.3); put("tvZ", "tv", pos("PZ", 3.8, 0.04, -2.9), 1.3); put("piggyZ", "piggy", pos("PZ", -3.8, 0.04, -2.9), 1.2)
 human("roweT", "rowe", pos("CT", -0.9, 0.04, -2.4), face="happy", h=1.5); put("deedT", "deed", pos("CT", 2.8, 0.04, -2.9), 1.5)
 # ================================================================== SHOTS
@@ -107,7 +107,7 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 1.05, -3.0), dist=6.0, yaw=-8, pitch=6)
+HOOK = dict(anchor=(0.0, 1.2, -3.0), dist=6.0, yaw=-8, pitch=6)
 CAPX = dict(wordsPer=1, accent="#8f5bff", accentFrom=say("Send"), holdLast=True, accentWords=["happy", "birthday", "pay", "sing", "screen", "sisters", "louisville", "kentucky", "1893", "classroom", "good",
             "morning", "company", "owned", "lyrics", "film", "fees", "sitcoms", "strange", "paying", "federal", "judge", "not", "valid", "14", "million", "friend", "worst", "free", "loud"])
 def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a scratch-off ticket plate, re-placed in every hook shot, a gold coin scratches the new line free
@@ -119,8 +119,8 @@ def SCR(s, c, t0, pre):                                        # silver foil cov
     act(s, t0, c, face=pre + "0", shake=0.3); act(s, t0 + 0.1, c, face=pre + "1"); act(s, t0 + 0.2, c, face=pre + "2"); act(s, t0 + 0.32, c, face=pre, pop=1.15)
 # ---- Happy Birthday was once a song you had to pay to sing on screen.
 s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); act(s, 0.0, "heroH", shake=0.4)
-s = S("once a", "HK", (0.0, 1.05, -3.0), 5.6, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "default"); act(s, 0.05, "heroH", pop=1.15, shake=0.5); snap(s, 0.05, 10)
-s = S("pay to sing", "HK", (0.4, 0.8, -3.0), 5.2, -10, pitch=4, zoom=12, type="macro", dof=dict(focus="heroH", blur=0.5)); c = STOP(s, "default"); SCR(s, c, 0.1, "b"); act(s, rel(s, "sing"), "heroH", shake=0.6)
+s = S("once a", "HK", (0.0, 1.2, -3.0), 5.6, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "default"); act(s, 0.05, "heroH", pop=1.15, shake=0.5); snap(s, 0.05, 10)
+s = S("pay to sing", "HK", (0.15, 1.15, -3.0), 5.2, -10, pitch=4, zoom=12, type="macro", dof=dict(focus="heroH", blur=0.5)); c = STOP(s, "default"); SCR(s, c, 0.1, "b"); act(s, rel(s, "sing"), "heroH", shake=0.6)
 s = S("on screen", "HK", (-4.2, 0.85, -2.9), 5.6, 8, pitch=6, yawTo=-2, zoom=8); c = STOP(s, "b"); act(s, 0.05, "reelH", pop=1.2, shake=0.5)
 # ---- The tune came from two sisters in Louisville, Kentucky, back in 1893.
 s = crane("The tune", "LV", (-0.9, 0.8, -2.4), 6.8, -18, 2, 34, 8); c = STOP(s, "b"); SCR(s, c, 0.25, "c"); ft(s, "juneL", ["happy", "shocked", "happy"]); ft(s, "mayL", ["shocked", "happy", "happy"])
@@ -147,13 +147,13 @@ s = crane("Then a", "CT", (-0.5, 0.8, -2.4), 6.6, -18, 2, 34, 8); T(s, "judgec",
 s = S("ruled the", "CT", (2.8, 0.95, -2.9), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="deedT", blur=0.5)); act(s, rel(s, "not"), "deedT", face="void", pop=1.25, shake=0.7); snap(s, rel(s, "not"), 9)
 # ---- The company agreed to pay 14 million dollars.
 s = S("The company agreed", "VT", (-0.9, 0.85, -2.4), 6.0, -12, pitch=6, yawTo=-4, zoom=6); act(s, 0.0, "vanceV", face="shocked"); act(s, rel(s, "agreed"), "vanceV", pop=1.1, shake=0.4); cfx(s, rel(s, "agreed"), "sweat", "vanceV", 0.6)
-s = S("14 million", "VT", (-4.0, 0.95, -2.9), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="mbagV", blur=0.5)); act(s, 0.05, "mbagV", pop=1.25, shake=0.6)
+s = S("14 million", "VT", (-4.0, 0.6, -2.9), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="mbagV", blur=0.5)); act(s, 0.05, "mbagV", pop=1.25, shake=0.6)
 # ---- Send this to the friend who sings it worst.
 s = S("Send this", "HK", (4.2, 0.85, -2.9), 5.8, -14, pitch=6, yawTo=-4, zoom=10, dof=dict(focus="catH", blur=0.4)); act(s, rel(s, "friend"), "catH", pop=1.2, shake=0.5)
 s = S("who sings", "HK", (4.2, 0.95, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="catH", blur=0.5)); act(s, rel(s, "worst"), "catH", face="worst", pop=1.2, shake=0.6); snap(s, rel(s, "worst"), 9); T(s, "worstc", at=rel(s, "sings"), dy=0.37, wf=0.66)
 # ---- It is free now, so sing it loud, because Happy Birthday
-s = S("It is free", "HK", (0.0, 1.0, -3.0), 5.8, -10, pitch=6, yawTo=2, zoom=10); act(s, rel(s, "free"), "heroH", face="free", pop=1.25, shake=0.6); T(s, "freec", at=rel(s, "free"), dy=0.37, wf=0.5)
-s = crane("so sing", "PR", (3.8, 0.8, -3.0), 6.8, 18, 0, 30, 8); act(s, rel(s, "loud"), "crowdP", face="loud", pop=1.2, shake=0.5)
+s = S("It is free", "HK", (0.0, 1.15, -3.0), 5.8, -10, pitch=6, yawTo=2, zoom=10); act(s, rel(s, "free"), "heroH", face="free", pop=1.25, shake=0.6); T(s, "freec", at=rel(s, "free"), dy=0.3, wf=0.4)
+s = crane("so sing", "PR", (4.2, 0.9, -3.0), 6.8, 18, 0, 30, 8); act(s, rel(s, "loud"), "crowdP", face="loud", pop=1.2, shake=0.5)
 s = S("because Happy", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroH", face="happy", shake=0.3); act(s, rel(s, "Happy"), "heroH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 
