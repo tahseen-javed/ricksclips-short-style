@@ -1,0 +1,18 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 231.0 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  31.52 s  (target 30.31 s for 97 words)
+am_fenrir @1.040  30.92 s  (target 30.31 s for 97 words)
+am_fenrir @1.060  30.57 s  (target 30.31 s for 97 words)
+chose am_fenrir @1.060 (understood 0.975): tempo 1.009 -> about 30.31 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s] 10%|█         | 37.8M/360M [00:00<00:00, 396MB/s] 23%|██▎       | 81.2M/360M [00:00<00:00, 431MB/s] 38%|███▊      | 135M/360M [00:00<00:00, 493MB/s]  54%|█████▎    | 193M/360M [00:00<00:00, 537MB/s] 68%|██████▊   | 244M/360M [00:00<00:00, 520MB/s] 84%|████████▎ | 301M/360M [00:00<00:00, 544MB/s]100%|██████████| 360M/360M [00:00<00:00, 535MB/s]
+aligned 97 words over 30.79 s, mean confidence 0.96, shortest word 0.04 s
+heard: The popsicle was invented by an 11-year-old boy completely by accident. In 1905, Frank Epperson mixed soda powder and water in a cup in California. He left it outside overnight with the stirring stick still inside. By morning it had frozen solid. You see, he pulled the whole thing out by the stick and ate it. He named his treat the Epsicle after himself. Years later his own kids kept asking for popsicle. That name won and it is still on every box. Send this to any kid who leaves a mess outside because the popsicle.
+intelligibility 0.975 (1.0 = every word understood)
+  replace: said ['eleven'] -> heard ['11']
+  replace: said ["pop's", 'sicle'] -> heard ['popsicle']
