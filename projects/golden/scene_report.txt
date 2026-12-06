@@ -1,4 +1,4 @@
-music: 33.2 s, steamship shuffle 116 + military march 124 + lake folk 100 + swing 120
+music: 33.0 s, steamship shuffle 116 + military march 124 + lake folk 100 + swing 120
    autofit S17 distance 5.6 -> 5.9
    autofit S20 distance 5.2 -> 5.8
    autofit S22 distance 5.4 -> 6.8
@@ -8,29 +8,29 @@ S01    1.40  1.30  never meant                d 5.8
 S02    2.70  1.34  That color                 d 5.6
 S03    4.04  1.10  When the                   d 6.8
 S04    5.14  1.50  it was                     d 5.6  snap
-S05    6.64  1.18  redorange                  d 5.6
-S06    7.82  1.26  Architect                  d 6.6
-S07    9.08  1.08  loved                      d 5.6
-S08   10.16  0.84  to cover                   d 5.8  snap
-S09   11.00  1.14  You see                    d 7.2
-S10   12.14  1.08  had other                  d 5.2
-S11   13.22  0.80  The Navy                   d 5.0
-S12   14.02  0.90  black and                  d 5.8
-S13   14.92  1.04  bumblebee                  d 5.4  snap
-S14   15.96  0.98  The Army                   d 6.4
-S15   16.94  1.04  wanted red                 d 5.8
-S16   17.98  1.35  candy cane                 d 5.8
-S17   19.33  0.82  And the                    d 5.9
-S18   20.15  1.46  nothing to                 d 5.6
-S19   21.61  1.38  Explorer                   d 6.8
-S20   22.99  1.78  named it                   d 5.8  snap
-S21   24.77  0.88  two years                  d 6.6
-S22   25.65  0.96  the Gold                   d 6.8
-S23   26.61  1.10  Subscribe                  d 6.0
-S24   27.71  1.44  landmark                   d 5.2
-S25   29.15  0.88  in plain                   d 6.4  snap
-S26   30.03  1.12  Send this                  d 6.0
-S27   31.15  1.65  because                    d 4.9
+S05    6.64  1.16  redorange                  d 5.6
+S06    7.80  1.26  Architect                  d 6.6
+S07    9.06  1.08  loved                      d 5.6
+S08   10.14  0.80  to cover                   d 5.8  snap
+S09   10.94  1.14  You see                    d 7.2
+S10   12.08  1.08  had other                  d 5.2
+S11   13.16  0.80  The Navy                   d 5.0
+S12   13.96  0.90  black and                  d 5.8
+S13   14.86  1.04  bumblebee                  d 5.4  snap
+S14   15.90  0.98  The Army                   d 6.4
+S15   16.88  1.04  wanted red                 d 5.8
+S16   17.92  1.29  candy cane                 d 5.8
+S17   19.21  0.82  And the                    d 5.9
+S18   20.03  1.46  nothing to                 d 5.6
+S19   21.49  1.38  Explorer                   d 6.8
+S20   22.87  1.78  named it                   d 5.8  snap
+S21   24.65  0.88  two years                  d 6.6
+S22   25.53  0.86  the Gold                   d 6.8
+S23   26.39  1.10  Subscribe                  d 6.0
+S24   27.49  1.44  landmark                   d 5.2
+S25   28.93  0.88  in plain                   d 6.4  snap
+S26   29.81  1.12  Send this                  d 6.0
+S27   30.93  1.65  because                    d 4.9
 snaps 6, comic fx 2
 frame check: 0 CUT flags
-wrote short.json: 28 shots, 28 characters, 15 props, voice 32.80 s
+wrote short.json: 28 shots, 28 characters, 15 props, voice 32.58 s
