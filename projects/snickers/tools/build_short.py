@@ -147,9 +147,9 @@ s = S("Today it", "PL", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cut
 s = crane("called the", "PL", (0.0, 0.9, -3.0), 6.8, 18, 0, 34, 8); act(s, 0.0, "planetP", shake=0.3); act(s, rel(s, "bestselling"), "planetP", face="crown", pop=1.2, shake=0.6)
 s = S("candy bar", "PL", (-3.6, 0.8, -2.9), 5.8, 12, pitch=8, zoom=-10); act(s, rel(s, "planet"), "barcP", pop=1.2, shake=0.6); snap(s, rel(s, "planet"), 9)
 # ---- Subscribe, because tomorrow's famous snack has an even stranger name story.
-s = crane("Subscribe", "VM", (0.0, 0.9, -2.9), 7.0, -18, 2, 34, 8); act(s, 0.0, "mysteryV", shake=0.2)
-s = S("tomorrow's", "VM", (0.0, 0.9, -2.9), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="mysteryV", blur=0.5)); act(s, rel(s, "tomorrow's"), "mysteryV", pop=1.2, shake=0.5)
-s = S("snack has", "VM", (0.0, 0.9, -2.9), 5.8, -10, pitch=8, zoom=-10); act(s, rel(s, "stranger"), "mysteryV", pop=1.12, shake=0.5)
+s = crane("Subscribe", "VM", (0.0, 0.65, -2.9), 7.0, -18, 2, 34, 8); act(s, 0.0, "mysteryV", shake=0.2)
+s = S("tomorrow's", "VM", (0.0, 0.55, -2.9), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="mysteryV", blur=0.5)); act(s, rel(s, "tomorrow's"), "mysteryV", pop=1.2, shake=0.5)
+s = S("snack has", "VM", (0.0, 0.6, -2.9), 5.8, -10, pitch=8, zoom=-10); act(s, rel(s, "stranger"), "mysteryV", pop=1.12, shake=0.5)
 s = S("stranger name", "HK", (0.0, 1.1, -3.0), 6.2, 10, pitch=6, yawTo=2, zoom=4); act(s, rel(s, "story"), "heroH", face="default", pop=1.15, shake=0.5); snap(s, rel(s, "story"), 9)
 # ---- Send this to a friend eating one, because Snickers
 s = S("Send this", "HK", (-4.2, 0.8, -2.9), 5.6, 14, pitch=6, yawTo=-2, zoom=10, dof=dict(focus="friendH", blur=0.4)); act(s, rel(s, "friend"), "friendH", hop=0.15, shake=0.3); T(s, "friendc", at=rel(s, "friend"), dy=0.37, wf=0.6); act(s, rel(s, "eating"), "friendH", pop=1.2, shake=0.5)
