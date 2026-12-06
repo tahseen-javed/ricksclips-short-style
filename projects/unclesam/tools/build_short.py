@@ -116,7 +116,7 @@ def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a 
 def PRESS(s, c, t, a, b, fin):                                 # stamp hovers, slams (squash + ink), lifts away: three faces 0.12 s apart
     act(s, t, c, face=a); act(s, t + 0.12, c, face=b, pop=1.12, shake=0.5); act(s, t + 0.24, c, face=fin)
 # ---- Uncle Sam began as a real man who packed meat in New York. His name was Samuel Wilson, and he lived in Troy.
-s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "p0", 0.0, k=1.15); PRESS(s, c, 0.0, "p0", "p1", "default"); act(s, 0.0, "posterH", shake=0.4); act(s, rel(s, "began"), "posterH", face="meat", pop=1.15, shake=0.5)
+s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.3); act(s, 0.0, "posterH", shake=0.4); act(s, rel(s, "began"), "posterH", face="meat", pop=1.15, shake=0.5)
 s = crane("real man", "MP", (0.15, 0.75, -2.65), 8.4, 22, 4, 36, 8); c = STOP(s, "default"); PRESS(s, c, rel(s, "meat"), "q0", "q1", "esc"); ft(s, "wilsonM", ["happy", "smug", "happy"]); act(s, rel(s, "packed"), "barrelM", hop=0.15, shake=0.4); snap(s, rel(s, "packed"), 10)
 s = S("in New", "TR", (0.0, 0.75, -2.9), 6.0, -14, pitch=8, yawTo=4, zoom=4); STOP(s, "esc"); act(s, rel(s, "York"), "mapT", pop=1.15, shake=0.4)
 s = S("Samuel Wilson", "TR", (-4.0, 0.85, -2.4), 4.6, 8, pitch=-2, pitchTo=8, zoom=4, dof=dict(focus="wilsonT", blur=0.4)); c = STOP(s, "r0"); PRESS(s, c, 0.0, "r0", "r1", "wait"); ft(s, "wilsonT", ["happy", "smug"])
@@ -134,13 +134,13 @@ s = S("stood for", "DK", (-4.2, 0.65, -2.9), 4.6, 6, pitch=6, zoom=12, type="mac
 # ---- The joke spread from camp to camp, then into newspapers. In 1961, Congress named Wilson the man behind the national symbol.
 s = crane("The joke spread", "CP", (4.2, 0.6, -2.9), 6.2, -20, 2, 38, 8); act(s, rel(s, "spread"), "campC", shake=0.3)
 s = S("camp to camp", "CP", (4.2, 0.6, -2.9), 5.6, 6, pitch=6, zoom=8); act(s, 0.0, "campC", face="spread", pop=1.15, shake=0.5)
-s = S("then into", "NP", (0.0, 0.75, -2.9), 5.6, 10, pitch=6, zoom=-10); act(s, rel(s, "newspapers"), "pressN", face="print", pop=1.25, shake=0.6); snap(s, rel(s, "newspapers"), 9)
+s = S("then into", "NP", (0.0, 0.75, -2.9), 4.6, 10, pitch=6, zoom=-10, dof=dict(focus="pressN", blur=0.4)); act(s, rel(s, "newspapers"), "pressN", face="print", pop=1.25, shake=0.6); snap(s, rel(s, "newspapers"), 9)
 s = S("In 1961", "NP", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="timeline", title="UNCLE SAM", items=["1812", "1961"]))
 s = S("Congress named", "CG", (0.0, 0.75, -2.9), 5.2, -8, pitch=6, zoom=12); act(s, rel(s, "Wilson"), "decreeG", face="seal", pop=1.2, shake=0.5)
 s = S("the man behind", "CG", (4.2, 0.7, -2.9), 6.0, 14, pitch=8, yawTo=2, zoom=4)
 s = S("the national", "CG", (4.2, 0.7, -2.9), 5.6, -4, pitch=14, pitchTo=4, zoom=4); act(s, 0.0, "shadowG", face="sam", pop=1.15, shake=0.5); T(s, "symbol", at=rel(s, "symbol"), dy=0.38, wf=0.56); snap(s, rel(s, "symbol"), 8)
 # ---- Send this to anyone who salutes that famous poster. America's most serious face started as a meat joke, because Uncle Sam
-s = crane("Send this", "HK", (1.25, 0.8, -2.9), 10.4, 18, 4, 30, 8); act(s, rel(s, "salutes"), "localsH", face="salute", pop=1.1, shake=0.3)
+s = crane("Send this", "HK", (2.3, 0.7, -2.8), 6.6, 18, 4, 30, 8); act(s, rel(s, "salutes"), "localsH", face="salute", pop=1.1, shake=0.3)
 s = S("that famous", "HK", (0.0, 0.9, -3.0), 6.0, -14, pitch=6, yawTo=-2, zoom=4); act(s, rel(s, "poster"), "posterH", face="wink", pop=1.1, shake=0.4)
 s = S("America's most", "HK", (0.0, 1.2, -3.0), 4.6, 4, pitch=6, zoom=12, type="macro", dof=dict(focus="posterH", blur=0.5)); act(s, rel(s, "serious"), "posterH", face="serious", pop=1.15, shake=0.4)
 s = S("face started", "MP", (0.15, 0.75, -2.65), 8.4, -10, pitch=14, pitchTo=4, zoom=4); ft(s, "wilsonM", ["happy", "shocked", "happy"]); act(s, rel(s, "joke"), "barrelM", face="us", pop=1.15, shake=0.5); T(s, "joke", at=rel(s, "meat"), dy=0.38, wf=0.56); snap(s, rel(s, "meat"), 9)
@@ -292,7 +292,7 @@ spec = {
               "riverside": {"sun": {"azimuth": 230, "elevation": 22, "color": "#ffdcc8", "intensity": 2.5}, "sky": {"top": "#fa96a0", "horizon": "#ffd6aa"}, "fill": {"sky": "#fff2ea", "ground": "#7a5a5a", "intensity": 1.9}},
               "dock": {"sun": {"azimuth": 150, "elevation": 38, "color": "#f4fffa", "intensity": 2.4}, "sky": {"top": "#78c8d2", "horizon": "#dcf5f0"}, "fill": {"sky": "#f4fffc", "ground": "#4a6a6a", "intensity": 1.8}},
               "camp": {"sun": {"azimuth": 210, "elevation": 26, "color": "#ffe0c0", "intensity": 2.6}, "sky": {"top": "#5a6e82", "horizon": "#dcbe96"}, "fill": {"sky": "#fff4e8", "ground": "#4a5a40", "intensity": 2.3}},
-              "press": {"sun": {"azimuth": 180, "elevation": 40, "color": "#fff0d0", "intensity": 2.7}, "sky": {"top": "#283c6e", "horizon": "#5a78aa"}, "fill": {"sky": "#fff4e6", "ground": "#3a4060", "intensity": 2.5}},
+              "press": {"sun": {"azimuth": 180, "elevation": 40, "color": "#fff0d0", "intensity": 2.7}, "sky": {"top": "#3c64b4", "horizon": "#9cc0ec"}, "fill": {"sky": "#fff4e6", "ground": "#50608a", "intensity": 2.6}},
               "chamber": {"sun": {"azimuth": 160, "elevation": 40, "color": "#fffae6", "intensity": 2.3}, "sky": {"top": "#78beaa", "horizon": "#e6f0dc"}, "fill": {"sky": "#f6fff8", "ground": "#4a6a5a", "intensity": 1.7}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
