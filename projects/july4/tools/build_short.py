@@ -45,7 +45,7 @@ def yard(loc, img, floor, w=16, rep=(8, 8)):
     plane(loc, img, 0, -0.2, -6.5, w, round(w * 1100 / 2400, 3)); box(loc, 0, 0, -1, [w, 0.04, 12], texture=floor, repeat=list(rep))
 
 
-yard("HK", "fwnight.png", "fwfl.jpg")
+yard("HK", "fwnight.png", "fwfl.jpg"); box("HK", 0.0, 0.0, -3.0, [1.9, 0.42, 1.1], color="#3c2e78")
 yard("HL", "hall.png", "hallfl.jpg")
 yard("ST", "study.png", "studyfl.jpg"); box("ST", 1.6, 0.04, -3.3, [2.2, 0.06, 0.8], color="#5a3a28")
 yard("PD", "parade.png", "pavefl.jpg")
@@ -54,7 +54,7 @@ yard("JK", "stage.png", "stagefl.jpg")
 yard("SN", "dusk.png", "duskfl.jpg")
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
-put("cakeH", "cake", pos("HK", 0.0, 0.04, -3.0), 1.5); put("crowdH", "crowd", pos("HK", 4.2, 0.04, -2.9), 1.0); put("clockH", "clock", pos("HK", -4.2, 0.04, -2.9), 1.3)
+put("cakeH", "cake", pos("HK", 0.0, 0.44, -3.0), 1.75); put("crowdH", "crowd", pos("HK", 4.2, 0.04, -2.9), 1.0); put("clockH", "clock", pos("HK", -4.2, 0.04, -2.9), 1.3)
 put("dele", "dele", pos("HL", 0.0, 0.04, -2.9), 1.1); put("calH", "bigcal", pos("HL", 4.0, 0.04, -2.8), 1.3)
 human("adamsS", "adams", pos("ST", -1.0, 0.04, -2.4), face="happy", h=1.5); put("letS", "letter", pos("ST", 1.6, 0.04, -2.9), 1.2)
 human("adamsP", "adams", pos("PD", -0.6, 0.04, -2.4), face="happy", h=1.5); put("predP", "predict", pos("PD", 0.5, 1.5, -3.0), 1.2, face="b1")
@@ -106,7 +106,7 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 0.85, -3.0), dist=6.2, yaw=8, pitch=6)
+HOOK = dict(anchor=(0.0, 1.32, -3.0), dist=6.0, yaw=8, pitch=6)
 CAPX = dict(wordsPer=1, accent="#ff7a1a", accentFrom=say("Send"), holdLast=True, accentWords=["wrong", "2", "1776", "forever", "bonfires", "bells", "parades", "only", "approved", "declaration", "already", "joke", "fifty", "jefferson", "same", "paperwork"])
 def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a split-flap board, re-placed in every hook shot, letters flip by face
     cid = T(s, "stop", at=at, dy=0.35, wf=0.62, hf=0.24); act(s, at, cid, face=face)
@@ -116,7 +116,7 @@ def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a 
 def FLIP(s, c, t, a, b, fin):                                  # three flap frames 0.12 s apart, the last one slams
     act(s, t, c, face=a); act(s, t + 0.12, c, face=b); act(s, t + 0.24, c, face=fin, pop=1.15, shake=0.3)
 # ---- The Fourth of July is the wrong birthday for America.
-s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "f0", 0.0, k=1.2, shake=0.2); act(s, 0.12, c, face="f1"); act(s, 0.24, c, face="default")
+s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2)
 act(s, 0.0, "cakeH", shake=0.4); act(s, rel(s, "wrong"), "cakeH", face="x", pop=1.2, shake=0.7); snap(s, rel(s, "wrong"), 10)
 s = S("birthday for", "HK", (4.2, 0.6, -2.9), 6.6, 14, pitch=10, yawTo=-4); c = STOP(s, "default"); act(s, rel(s, "America"), "crowdH", face="cheer", hop=0.15, shake=0.3); FLIP(s, c, rel(s, "America"), "e0", "e1", "esc")
 # ---- Congress voted for independence on July 2, 1776.
@@ -145,7 +145,7 @@ s = crane("that very same", "SN", (0.0, 0.8, -2.9), 7.0, -18, 2, 34, 8); act(s, 
 # ---- Send this to anyone who thinks the fireworks are on time. We celebrate the paperwork, and that is why the Fourth of July
 s = S("Send this", "HK", (-4.2, 0.7, -2.9), 6.0, 10, pitch=6, zoom=-10); act(s, rel(s, "anyone"), "clockH", shake=0.4)
 s = S("the fireworks", "HK", (-4.2, 0.7, -2.9), 5.6, -10, pitch=6, yawTo=4, zoom=4); act(s, rel(s, "fireworks"), "clockH", face="late", pop=1.2, shake=0.6); cfx(s, rel(s, "fireworks"), "bang", "clockH", 0.5)
-s = S("We celebrate", "PA", (-4.2, 0.8, -2.9), 6.0, 6, pitch=-2, pitchTo=10, zoom=4); act(s, 0.0, "declF", pop=1.2, shake=0.6); T(s, "paper", at=rel(s, "paperwork"), dy=0.38, wf=0.66); snap(s, rel(s, "paperwork"), 9)
+s = S("We celebrate", "PA", (-4.2, 0.8, -2.9), 6.0, 6, pitch=-2, pitchTo=10, zoom=4); act(s, 0.0, "declF", pop=1.2, shake=0.6); T(s, "paper", at=rel(s, "paperwork"), dy=0.31, wf=0.62); snap(s, rel(s, "paperwork"), 9)
 s = S("that is why", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "cakeH", face="boom", shake=0.3); act(s, rel(s, "Fourth"), "cakeH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 
