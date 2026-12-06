@@ -131,13 +131,13 @@
     "intensity": 2.7
    },
    "sky": {
-    "top": "#283c6e",
-    "horizon": "#5a78aa"
+    "top": "#3c64b4",
+    "horizon": "#9cc0ec"
    },
    "fill": {
     "sky": "#fff4e6",
-    "ground": "#3a4060",
-    "intensity": 2.5
+    "ground": "#50608a",
+    "intensity": 2.6
    }
   },
   "chamber": {
@@ -774,29 +774,17 @@
     {
      "at": 0.0,
      "who": "stop_1",
-     "face": "p0"
-    },
-    {
-     "at": 0.0,
-     "who": "stop_1",
-     "pop": 1.15
-    },
-    {
-     "at": 0.0,
-     "who": "stop_1",
-     "face": "p0"
-    },
-    {
-     "at": 0.12,
-     "who": "stop_1",
-     "face": "p1",
-     "pop": 1.12,
-     "shake": 0.5
-    },
-    {
-     "at": 0.24,
-     "who": "stop_1",
      "face": "default"
+    },
+    {
+     "at": 0.0,
+     "who": "stop_1",
+     "pop": 1.2
+    },
+    {
+     "at": 0.0,
+     "who": "stop_1",
+     "shake": 0.3
     },
     {
      "at": 0.0,
@@ -1651,7 +1639,7 @@
     0.75,
     -2.9
    ],
-   "distance": 5.6,
+   "distance": 4.6,
    "yaw": 10,
    "pitch": 6,
    "zoom": -10,
@@ -1671,6 +1659,10 @@
    "out": "dissolve",
    "outDur": 0.4,
    "glide": "dolly",
+   "dof": {
+    "focus": "pressN",
+    "blur": 0.4
+   },
    "frameY": 0.0,
    "atmos": {
     "bokeh": {
@@ -1861,11 +1853,11 @@
   {
    "start": 23.74,
    "anchor": [
-    1.25,
-    0.8,
-    -2.9
+    2.3,
+    0.7,
+    -2.8
    ],
-   "distance": 12.386,
+   "distance": 6.6,
    "yaw": 18,
    "pitch": 30,
    "zoom": 8,
