@@ -1,9 +1,9 @@
 {
  "frames": 993,
  "step": 1,
- "pan_speed_med_px_s": 13.8,
- "zoom_med_pct_s": 3.36,
- "static_frames_pct": 51.9,
+ "pan_speed_med_px_s": 13.6,
+ "zoom_med_pct_s": 3.37,
+ "static_frames_pct": 53.2,
  "pan_speed_ok": true,
  "zoom_ok": true
 }
@@ -25,5 +25,5 @@ duration=33.100000
 
   True peak:
     Peak:       -2.8 dBFS
-[out#0/null @ 0x5d372bc36740] video:403KiB audio:5704KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=  993 fps=454 q=-0.0 Lsize=N/A time=00:00:33.10 bitrate=N/A speed=15.1x elapsed=0:00:02.18    
+[out#0/null @ 0x63bf4ebb1780] video:403KiB audio:5704KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  993 fps=543 q=-0.0 Lsize=N/A time=00:00:33.10 bitrate=N/A speed=18.1x elapsed=0:00:01.82    
