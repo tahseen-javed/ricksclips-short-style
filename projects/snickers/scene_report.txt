@@ -1,0 +1,37 @@
+music: 32.0 s, bluegrass 120 + candy polka 112 + charleston 124 + swing 120
+   autofit S05 distance 5.4 -> 6.1
+   autofit S08 distance 5.0 -> 5.3
+   autofit S10 distance 5.2 -> 6.6
+   autofit S15 distance 5.2 -> 6.2
+shot  start   dur  phrase
+S00    0.00  1.36  0                          d 6.0
+S01    1.36  0.96  name of                    d 5.8  snap
+S02    2.32  1.06  Not a                      d 6.0
+S03    3.38  0.96  a real                     d 5.2
+S04    4.34  1.16  Frank and                  d 6.4
+S05    5.50  0.86  owned a                    d 6.1
+S06    6.36  0.90  in Tennessee               d 6.2
+S07    7.26  0.93  Their favorite             d 5.6
+S08    8.19  1.28  was named                  d 5.3  snap
+S09    9.47  1.12  When it                    d 6.4
+S10   10.59  1.24  their new                  d 6.6
+S11   11.83  1.52  after it                   d 6.8  snap
+S12   13.35  0.92  You see                    d 7.6
+S13   14.27  1.00  farm shared                d 5.6
+S14   15.27  0.92  with their                 d 5.4
+S15   16.19  1.80  It was                     d 6.2
+S16   17.99  0.92  The first                  d 6.6
+S17   18.91  1.06  sold for                   d 5.0  snap
+S18   19.97  0.84  in Chicago                 d 5.8
+S19   20.81  1.02  Today it                   d 6.6
+S20   21.83  1.09  called the                 d 6.8
+S21   22.92  1.56  candy bar                  d 5.8  snap
+S22   24.48  0.92  Subscribe                  d 7.0
+S23   25.40  1.02  tomorrow's                 d 5.0
+S24   26.42  1.04  snack has                  d 5.8
+S25   27.46  1.34  stranger name              d 6.2  snap
+S26   28.80  1.74  Send this                  d 5.6
+S27   30.54  1.03  because Snickers           d 5.3
+snaps 6, comic fx 1
+frame check: 0 CUT flags
+wrote short.json: 28 shots, 28 characters, 15 props, voice 31.57 s
