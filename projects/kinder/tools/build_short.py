@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate short.json (and the word-cued music) for video 44: Happy Birthday was once a song you had to pay to sing on screen.
+"""Generate short.json (and the word-cued music) for video 47: Kinder Surprise eggs are illegal in America.
 usage: build_short.py <project folder>
-Seven sets 70 units apart: HK magenta neon party stage (hook + loop: the golden birthday note chained to a PAY TO SING meter; news-ticker
-StopperText), SC sky-blue Louisville schoolhouse, CL warm-wood classroom, OF emerald-gold music-company office, FS cool-blue film soundstage,
-DN teal-cherry diner, CT mahogany-gold courtroom. Shots 0.7-1.9 s, every neighbour a different move. Open loop: WHO GOT PAID? -> 14 million."""
+Seven sets 70 units apart: HK deep-teal customs hall (hook + loop: the foil egg under an ILLEGAL stamp; stamp-press StopperText), LW 1938 law library,
+NR lilac toy nursery, BD desert border checkpoint, WH indigo seizure warehouse, AP periwinkle airport terminal, ST lime-teal store aisle.
+Shots 0.7-1.9 s, every neighbour a different move. Open loop: WHY THE TOY? -> the 1938 law, then the egg cracks open."""
 import json, os, sys, subprocess, math
 import scene_base as base
 from scene_base import *
 
-base.X.clear(); base.X.update(HK=0, SC=70, CL=140, OF=210, FS=280, DN=350, CT=420)
+base.X.clear(); base.X.update(HK=0, LW=70, NR=140, BD=210, WH=280, AP=350, ST=420)
 DURATION = round(WORDS["words"][-1]["t1"] + 0.25, 2)       # the video ends 0.25 s after the last spoken word (loop)
 HERE = os.path.dirname(os.path.abspath(__file__)); PARK = base.PARK
 ASP = json.load(open(os.path.join(P, "aspect.json")))
@@ -45,23 +45,22 @@ def yard(loc, img, floor, w=16, rep=(8, 8)):
     plane(loc, img, 0, -0.2, -6.5, w, round(w * 1100 / 2400, 3)); box(loc, 0, 0, -1, [w, 0.04, 12], texture=floor, repeat=list(rep))
 
 
-yard("HK", "neon.png", "neonfl.jpg"); box("HK", 0.0, 0.0, -3.0, [1.9, 0.42, 1.1], color="#5a1e78")
-yard("SC", "school.png", "schoolfl.jpg")
-yard("CL", "classroom.png", "classfl.jpg")
-yard("OF", "office.png", "officefl.jpg")
-yard("FS", "stagefs.png", "fsfl.jpg")
-yard("DN", "diner.png", "dinerfl.jpg")
-yard("CT", "court.png", "courtfl.jpg")
+yard("HK", "counter.png", "ctrfl.jpg"); box("HK", 0.0, 0.0, -3.0, [1.9, 0.42, 1.1], color="#e8742a")
+yard("LW", "library.png", "libfl.jpg")
+yard("NR", "nursery.png", "nurfl.jpg")
+yard("BD", "border.png", "borderfl.jpg")
+yard("WH", "warehouse.png", "whfl.jpg")
+yard("AP", "terminal.png", "termfl.jpg")
+yard("ST", "store.png", "storefl.jpg")
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
-put("heroH", "hero", pos("HK", 0.0, 0.44, -3.0), 1.75); put("singerH", "singer", pos("HK", -4.2, 0.04, -2.9), 1.5); put("crowdH", "crowd", pos("HK", 4.2, 0.04, -2.9), 1.1)
-human("mildredS", "mildred", pos("SC", -0.9, 0.04, -2.4), face="happy", h=1.5); human("pattyS", "patty", pos("SC", 0.3, 0.04, -2.4), face="happy", h=1.5)
-put("lsignS", "lsign", pos("SC", 3.8, 0.04, -2.9), 1.4); put("sheetS", "sheet", pos("SC", -4.0, 0.04, -2.9), 1.4)
-put("boardC", "board", pos("CL", 0.0, 0.04, -2.9), 1.5)
-human("grubbO", "grubb", pos("OF", -0.9, 0.04, -2.4), face="happy", h=1.5); put("safeO", "safe", pos("OF", 0.8, 0.04, -2.9), 1.5); put("checkO", "check", pos("OF", 4.4, 0.04, -2.9), 1.2)
-put("screenF", "screen", pos("FS", 0.0, 0.04, -3.0), 1.6); put("feesF", "fees", pos("FS", 4.2, 0.04, -2.9), 1.3)
-put("waitersD", "waiters", pos("DN", 0.0, 0.04, -2.9), 1.3); put("screenD", "screen", pos("DN", 4.2, 0.04, -2.9), 1.3, face="sitcom"); put("purseD", "purse", pos("DN", -4.2, 0.04, -2.9), 1.1)
-human("idaT", "ida", pos("CT", -1.0, 0.04, -2.4), face="happy", h=1.5); put("claimT", "claim", pos("CT", 0.9, 0.04, -2.9), 1.4)
+put("heroH", "hero", pos("HK", 0.0, 0.44, -3.0), 1.3); put("chocoH", "choco", pos("HK", 4.2, 0.04, -2.9), 1.2); put("toyH", "toy", pos("HK", -4.2, 0.04, -2.9), 1.3)
+put("lawL", "law", pos("LW", 0.0, 0.04, -3.0), 1.4); put("xrayL", "xray", pos("LW", 3.6, 0.04, -2.9), 1.4); put("secretL", "secret", pos("LW", -3.6, 0.04, -2.9), 1.4)
+human("ottN", "ott", pos("NR", -0.9, 0.04, -2.4), face="happy", h=1.5); put("warnN", "warn", pos("NR", 2.6, 0.04, -2.9), 1.4)
+human("pipB", "pip", pos("BD", -0.9, 0.04, -2.4), face="happy", h=1.5); put("scanB", "scan", pos("BD", 2.8, 0.04, -3.0), 1.3)
+put("pileW", "pile", pos("WH", 0.0, 0.04, -3.0), 1.4)
+human("tiaA", "tia", pos("AP", -0.9, 0.04, -2.4), face="happy", h=1.5); put("ticketA", "ticket", pos("AP", 2.8, 0.04, -2.9), 1.3); put("bagA", "bag", pos("AP", -3.8, 0.04, -2.9), 1.2)
+put("shelfS", "shelf", pos("ST", 0.0, 0.04, -3.0), 1.4); put("joyS", "joy", pos("ST", 3.4, 0.04, -2.9), 1.3)
 # ================================================================== SHOTS
 SH = {c["id"]: c["height"] for c in chars}
 N_ = [0]; REQ = []; SNAPC = []; FXC = []; LOC = {}
@@ -107,56 +106,51 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 1.32, -3.0), dist=6.0, yaw=-8, pitch=6)
-CAPX = dict(wordsPer=1, accent="#ff2bd6", accentFrom=say("Send"), holdLast=True, accentWords=["pay", "screen", "two", "sisters", "louisville", "kentucky", "1893", "good", "morning", "owned", "fees", "strange",
-            "avoid", "federal", "judge", "not", "valid", "14", "million", "worst", "free", "loud"])
-def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a BREAKING NEWS ticker, re-placed in every hook shot, the band scrolls
+HOOK = dict(anchor=(0.0, 1.1, -3.0), dist=6.0, yaw=-8, pitch=6)
+CAPX = dict(wordsPer=1, accent="#ff2e4d", accentFrom=say("Send"), holdLast=True, accentWords=["kinder", "surprise", "illegal", "america", "chocolate", "fine", "toy", "crime", "law", "1938", "bans", "hidden", "small",
+            "parts", "border", "agents", "contraband", "seized", "traveler", "dollars", "egg", "joy", "separately", "secret", "abroad"])
+def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a stamp-press plate, re-placed in every hook shot, stamped by face
     cid = T(s, "stop", at=at, dy=0.35, wf=0.62, hf=0.24); act(s, at, cid, face=face)
     if k: act(s, at, cid, pop=k)
     if shake: act(s, at, cid, shake=shake)
     return cid
-def TICK(s, c, t0, pre, k0=0, n=12):                           # the band crawls: offset frames 0.14 s apart
-    for k in range(n): act(s, t0 + k * 0.14, c, face="%s%d" % (pre, (k0 + k) % 6))
-def ESC(s, c, t, pre):                                         # the new headline slides in from the right and slams, then keeps crawling
-    act(s, t, c, face=pre + "s1", shake=0.3); act(s, t + 0.1, c, face=pre + "s2"); act(s, t + 0.2, c, face=pre + "0", pop=1.15, shake=0.4); TICK(s, c, t + 0.34, pre, 1, 3)
-# ---- Happy Birthday was once a song you had to pay to sing on screen.
-s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); TICK(s, c, 0.14, "a", 1, 8)
-act(s, 0.0, "heroH", shake=0.4); act(s, rel(s, "once"), "heroH", pop=1.15, shake=0.5); snap(s, rel(s, "once"), 10)
-s = S("a song", "HK", (0.05, 1.05, -3.0), 4.8, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "a3"); TICK(s, c, 0.0, "a", 3, 5)
-ESC(s, c, rel(s, "pay"), "b"); act(s, rel(s, "pay"), "heroH", face="coin", pop=1.2, shake=0.6)
-s = S("on screen", "FS", (0.0, 0.9, -3.0), 6.6, -10, pitch=6, zoom=12, dof=dict(focus="screenF", blur=0.4)); c = STOP(s, "b2"); TICK(s, c, 0.0, "b", 2, 6); act(s, 0.0, "screenF", pop=1.12, shake=0.4)
-# ---- The tune came from two sisters in Louisville, Kentucky, back in 1893.
-s = S("The tune", "SC", (-0.3, 0.8, -2.4), 6.4, 14, pitch=6, yawTo=4, zoom=4); c = STOP(s, "b4"); TICK(s, c, 0.0, "b", 4, 4); ESC(s, c, rel(s, "came"), "c")
-ft(s, "mildredS", ["happy", "smug", "happy"]); ft(s, "pattyS", ["smug", "happy", "happy"])
-s = S("sisters in", "SC", (-0.3, 0.8, -2.4), 5.2, -6, pitch=4, zoom=8, dof=dict(focus="mildredS", blur=0.4)); T(s, "sisters", at=0.05, dy=0.36, wf=0.66); act(s, 0.05, "mildredS", hop=0.12); act(s, 0.2, "pattyS", hop=0.12)
-s = S("Louisville", "SC", (3.8, 0.85, -2.9), 5.0, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="lsignS", blur=0.5)); act(s, 0.0, "lsignS", pop=1.15, shake=0.4); act(s, rel(s, "Kentucky"), "lsignS", shake=0.4)
-s = S("back in", "SC", (-4.0, 0.8, -2.9), 5.6, -12, pitch=6, yawTo=0, zoom=4); act(s, rel(s, "1893"), "sheetS", face="slam", pop=1.25, shake=0.7); snap(s, rel(s, "1893"), 9)
-# ---- It started as a classroom song called Good Morning to All.
-s = crane("It started", "CL", (0.0, 0.7, -2.9), 7.0, -20, 2, 36, 8); act(s, rel(s, "classroom"), "boardC", shake=0.3)
-s = S("song called", "CL", (0.0, 0.75, -2.9), 6.0, 6, pitch=6, zoom=10, type="macro", dof=dict(focus="boardC", blur=0.5)); act(s, rel(s, "Good"), "boardC", face="write", pop=1.15, shake=0.5)
-# ---- You see, a music company claimed it still owned the birthday lyrics.
-s = S("You see", "OF", (0.12, 0.8, -2.6), 7.2, 16, pitch=8, yawTo=4, zoom=4); ft(s, "grubbO", ["happy", "smug", "smug"]); act(s, rel(s, "company"), "safeO", shake=0.3)
-s = S("claimed it", "OF", (0.8, 0.8, -2.9), 4.8, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="safeO", blur=0.5)); act(s, rel(s, "owned"), "safeO", face="owned", pop=1.2, shake=0.6); snap(s, rel(s, "owned"), 9)
-s = S("the birthday lyrics", "OF", (0.8, 0.8, -2.9), 5.6, 12, pitch=8, zoom=-10); act(s, 0.0, "safeO", face="lock", pop=1.12, shake=0.5)
-# ---- Film studios paid fees just to use them. Restaurants and sitcoms invented strange new birthday songs to avoid paying.
-s = crane("Film studios", "FS", (0.0, 0.9, -3.0), 7.6, 18, 0, 34, 8); act(s, rel(s, "paid"), "screenF", shake=0.3)
-s = S("fees just", "FS", (4.2, 0.7, -2.9), 5.2, -6, pitch=6, zoom=12, type="macro", dof=dict(focus="feesF", blur=0.5)); act(s, 0.05, "feesF", face="paid", pop=1.2, shake=0.6); cfx(s, rel(s, "use"), "sweat", "feesF", 0.6)
-s = S("Restaurants", "DN", (0.0, 0.75, -2.9), 7.0, 14, pitch=8, yawTo=4, zoom=4); act(s, rel(s, "sitcoms"), "waitersD", hop=0.12, shake=0.3)
-s = S("invented strange", "DN", (4.2, 0.75, -2.9), 5.2, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="screenD", blur=0.5)); act(s, rel(s, "strange"), "screenD", pop=1.2, shake=0.5)
-s = S("new birthday", "DN", (0.0, 0.75, -2.9), 5.6, -14, pitch=6, yawTo=-4, zoom=8); act(s, 0.0, "waitersD", face="sing", pop=1.15, shake=0.5); snap(s, rel(s, "songs"), 9)
-s = S("avoid paying", "DN", (-4.2, 0.6, -2.9), 5.4, 10, pitch=6, zoom=-10); T(s, "avoid", at=0.08, dy=0.37, wf=0.66); act(s, rel(s, "paying"), "purseD", face="shut", pop=1.2, shake=0.5)
-# ---- Then a federal judge ruled the claim was not valid. The company agreed to pay 14 million dollars.
-s = S("Then a federal", "CT", (0.1, 0.8, -2.6), 7.4, -18, pitch=10, yawTo=-6, zoom=4); T(s, "judge", at=rel(s, "federal"), dy=0.37, wf=0.56); ft(s, "idaT", ["happy", "angry", "angry"])
-s = S("ruled the", "CT", (0.9, 0.75, -2.9), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="claimT", blur=0.5)); act(s, rel(s, "not"), "claimT", face="void", pop=1.25, shake=0.7); snap(s, rel(s, "not"), 9)
-s = S("The company agreed", "OF", (-1.4, 0.8, -2.4), 4.6, -12, pitch=4, zoom=8, dof=dict(focus="grubbO", blur=0.4)); ft(s, "grubbO", ["happy", "shocked", "shocked"]); cfx(s, rel(s, "agreed"), "sweat", "grubbO", 0.6)
-s = S("14", "OF", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="AGREED TO PAY", items=["14 MILLION"]))
-s = S("dollars", "OF", (4.4, 0.7, -2.9), 5.4, 8, pitch=6, zoom=-10); act(s, 0.0, "checkO", pop=1.2, shake=0.5)
-# ---- Send this to the friend who sings it worst. It is free now, so sing it loud, because Happy Birthday
-s = S("Send this", "HK", (-4.2, 0.8, -2.9), 6.2, 14, pitch=8, yawTo=4, zoom=4); act(s, rel(s, "friend"), "singerH", hop=0.12, shake=0.3)
-s = S("sings it", "HK", (-4.2, 0.8, -2.9), 5.2, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="singerH", blur=0.5)); act(s, rel(s, "worst"), "singerH", face="worst", pop=1.2, shake=0.6); T(s, "worst", at=rel(s, "worst"), dy=0.37, wf=0.66)
-s = S("It is free", "HK", (0.0, 1.1, -3.0), 5.6, -14, pitch=8, yawTo=-4, zoom=8); act(s, rel(s, "free"), "heroH", face="free", pop=1.25, shake=0.6); T(s, "free", at=rel(s, "free"), dy=0.31, wf=0.46); snap(s, rel(s, "now"), 9)
-s = S("sing it loud", "HK", (4.2, 0.6, -2.9), 6.0, 12, pitch=8, zoom=-8); act(s, 0.0, "crowdH", face="loud", pop=1.15, shake=0.5); act(s, rel(s, "loud"), "crowdH", hop=0.15)
-s = S("because Happy", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroH", face="free", shake=0.3); act(s, rel(s, "Birthday"), "heroH", face="default", pop=1.1, shake=0.5)
+def PRESS(s, c, t0, pre):                                      # the rubber stamp hovers, slams down (shake), lifts away leaving the new line
+    act(s, t0, c, face=pre + "0"); act(s, t0 + 0.1, c, face=pre + "1", shake=0.5); act(s, t0 + 0.22, c, face=pre + "2", pop=1.15)
+# ---- Kinder Surprise eggs are illegal in America.
+s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); act(s, 0.0, "heroH", shake=0.4)
+s = S("illegal in", "HK", (0.0, 1.1, -3.0), 5.8, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "default"); act(s, 0.05, "heroH", pop=1.15, shake=0.5); snap(s, 0.05, 10)
+# ---- The chocolate is fine. The toy is the crime.
+s = S("The chocolate", "HK", (4.2, 0.8, -2.9), 5.6, -10, pitch=6, yawTo=0, zoom=4); c = STOP(s, "default"); PRESS(s, c, 0.0, "b"); act(s, rel(s, "fine"), "chocoH", pop=1.15, shake=0.5)
+s = S("The toy is", "HK", (-4.2, 0.85, -2.9), 5.2, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="toyH", blur=0.5)); c = STOP(s, "b2"); PRESS(s, c, rel(s, "crime") - 0.3, "c"); act(s, rel(s, "crime"), "toyH", pop=1.2, shake=0.6)
+# ---- A law from 1938 bans candy with a non-food object hidden inside.
+s = crane("A law from", "LW", (0.0, 0.8, -3.0), 6.8, -20, 4, 36, 8); c = STOP(s, "c2"); hide(s, 0.25, c); act(s, rel(s, "1938"), "lawL", face="slam", pop=1.25, shake=0.7); snap(s, rel(s, "1938"), 9); T(s, "y1938", at=rel(s, "1938"), dy=0.37, wf=0.5)
+s = S("bans candy", "LW", (3.6, 0.85, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="xrayL", blur=0.5)); act(s, 0.0, "xrayL", pop=1.15, shake=0.5)
+s = S("nonfood object", "LW", (3.6, 0.9, -2.9), 6.0, -12, pitch=8, zoom=-10); act(s, rel(s, "hidden"), "xrayL", face="ban", pop=1.2, shake=0.6)
+# ---- Officials say the small parts can choke young children.
+s = S("Officials", "NR", (-0.6, 0.8, -2.4), 6.4, 14, pitch=6, yawTo=4, zoom=4); T(s, "offc", at=0.1, dy=0.37, wf=0.6); ft(s, "ottN", ["happy", "shocked", "shocked"])
+s = S("can choke", "NR", (2.6, 0.85, -2.9), 5.4, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="warnN", blur=0.5)); act(s, rel(s, "choke"), "warnN", pop=1.2, shake=0.5)
+# ---- You see, border agents treat these eggs like contraband.
+s = crane("You see", "BD", (-0.5, 0.8, -2.4), 6.6, 18, 0, 34, 8); T(s, "agentc", at=rel(s, "border"), dy=0.37, wf=0.6); ft(s, "pipB", ["happy", "shocked", "shocked"])
+s = S("treat these", "BD", (2.8, 0.9, -3.0), 5.8, -8, pitch=6, zoom=12, type="macro", dof=dict(focus="scanB", blur=0.5)); act(s, rel(s, "contraband"), "scanB", face="alarm", pop=1.2, shake=0.6); snap(s, rel(s, "contraband"), 9)
+# ---- In one year, officers seized more than 60,000 of them.
+s = crane("In one year", "WH", (0.0, 0.8, -3.0), 7.0, -18, 2, 36, 8); T(s, "yearc", at=0.1, dy=0.37, wf=0.56); act(s, rel(s, "officers"), "pileW", shake=0.3)
+s = S("seized more", "WH", (0.0, 0.9, -3.0), 5.8, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="pileW", blur=0.5)); act(s, 0.05, "pileW", pop=1.2, shake=0.5)
+s = S("60000", "WH", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="SEIZED IN ONE YEAR", items=["60,000"]))
+# ---- One traveler was warned of a fine of 2,500 dollars per egg.
+s = S("One traveler", "AP", (-0.5, 0.8, -2.4), 6.4, -14, pitch=6, yawTo=-4, zoom=4); T(s, "travc", at=0.1, dy=0.37, wf=0.6); ft(s, "tiaA", ["happy", "shocked", "shocked"])
+s = S("of a fine", "AP", (2.8, 0.8, -2.9), 5.2, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="ticketA", blur=0.5)); act(s, rel(s, "2500"), "ticketA", face="slam", pop=1.25, shake=0.7); snap(s, rel(s, "2500"), 9)
+s = S("dollars per", "AP", (2.8, 0.85, -2.9), 6.0, -10, pitch=8, zoom=-10); act(s, rel(s, "egg"), "ticketA", shake=0.5); cfx(s, rel(s, "egg"), "sweat", "ticketA", 0.5)
+# ---- That is why American stores sell Kinder Joy, with the toy sealed separately.
+s = crane("That is why", "ST", (0.0, 0.8, -3.0), 6.8, 18, 0, 34, 8); T(s, "storec", at=rel(s, "American"), dy=0.37, wf=0.66); act(s, 0.0, "shelfS", shake=0.3)
+s = S("sell Kinder", "ST", (3.4, 0.85, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="joyS", blur=0.5)); act(s, rel(s, "Joy"), "joyS", pop=1.2, shake=0.5)
+s = S("with the toy", "ST", (3.4, 0.9, -2.9), 6.0, 12, pitch=8, zoom=-10); act(s, rel(s, "separately"), "joyS", face="split", pop=1.2, shake=0.6); snap(s, rel(s, "separately"), 9)
+# ---- Subscribe for the next everyday treat that breaks a secret law.
+s = crane("Subscribe", "LW", (-3.6, 0.8, -2.9), 6.4, -18, 2, 34, 8); act(s, 0.0, "secretL", shake=0.3)
+s = S("everyday treat", "LW", (-3.6, 0.9, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="secretL", blur=0.5)); act(s, rel(s, "treat"), "secretL", pop=1.2, shake=0.5); cfx(s, rel(s, "treat"), "question", "secretL", 0.6)
+s = S("breaks a", "HK", (0.0, 1.1, -3.0), 6.2, 10, pitch=6, yawTo=2, zoom=8); act(s, rel(s, "secret"), "heroH", face="open", pop=1.2, shake=0.6); snap(s, rel(s, "secret"), 9)
+# ---- Send this to anyone heading abroad, because Kinder Surprise eggs
+s = S("Send this", "AP", (-3.8, 0.8, -2.9), 5.8, 14, pitch=6, yawTo=-2, zoom=10, dof=dict(focus="bagA", blur=0.4)); act(s, rel(s, "heading"), "bagA", pop=1.2, shake=0.5); T(s, "abroadc", at=rel(s, "abroad"), dy=0.37, wf=0.6)
+s = S("because Kinder", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroH", face="happy", shake=0.3); act(s, rel(s, "Kinder"), "heroH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 
 starts = [0.0 if s["start"] == 0 else say(s["_phrase"]) for s in shots]
@@ -204,8 +198,8 @@ for s in shots:
             prev = seq[j % len(seq)]; j += 1; act(s, round(i * 0.55, 3), who, face=prev)
 # ---- atmosphere by set: dust + rays by day, bokeh by night / dawn
 D_ = lambda c=22: dict(count=c, size=1.0, drift=1.0); BK = lambda a=0.3: dict(count=12, size=1.0, alpha=a)
-ATM = dict(HK=dict(bokeh=BK(0.6)), SC=dict(dust=D_(22), rays=dict(angle=16, intensity=0.6)), CL=dict(dust=D_(26), rays=dict(angle=24, intensity=0.7)), OF=dict(bokeh=BK(0.5)),
-           FS=dict(bokeh=BK(0.5), rays=dict(angle=10, intensity=0.6)), DN=dict(dust=D_(20), rays=dict(angle=18, intensity=0.5)), CT=dict(dust=D_(24), rays=dict(angle=20, intensity=0.7)))
+ATM = dict(HK=dict(bokeh=BK(0.55), rays=dict(angle=12, intensity=0.5)), LW=dict(dust=D_(24), rays=dict(angle=22, intensity=0.7)), NR=dict(dust=D_(20), rays=dict(angle=18, intensity=0.6)), BD=dict(dust=D_(26), rays=dict(angle=14, intensity=0.8)),
+           WH=dict(bokeh=BK(0.5), rays=dict(angle=20, intensity=0.5)), AP=dict(dust=D_(18), rays=dict(angle=24, intensity=0.6)), ST=dict(dust=D_(20), rays=dict(angle=16, intensity=0.5)))
 for s in shots:
     if s.get("type") != "cutaway": s["atmos"] = ATM[LOC[id(s)]]
 
@@ -291,30 +285,30 @@ for (s, at, cid, name, dy, dx, dz, wf, hf, c) in REQ:
     c["height"] = round(h, 3); SH[cid] = c["height"]; card(s, at, cid, dy, dx, dz); RECT[cid] = (s, at, 0.5 + dx - wfr / 2, 0.5 - dy - hfr / 2, 0.5 + dx + wfr / 2, 0.5 - dy + hfr / 2)
 
 # ================================================================== SPEC
-MOOD = dict(HK="neon", SC="school", CL="classroom", OF="office", FS="stagefs", DN="diner", CT="court")
-light, cur = [{"t": 0, "mood": "neon"}], "neon"
+MOOD = dict(HK="counter", LW="library", NR="nursery", BD="border", WH="warehouse", AP="terminal", ST="store")
+light, cur = [{"t": 0, "mood": "counter"}], "counter"
 for k, s in enumerate(shots):
     m = MOOD[LOC[id(s)]]
     if m != cur and s.get("type") != "cutaway": light.append({"t": round(max(0.0, starts[k] - 0.2), 3), "mood": m, "fade": 0.4}); cur = m
 spec = {
     "fps": 30, "audio": {"voice": "audio/voice.mp3", "music": "audio/music.mp3", "musicDb": -11},
     "words": "audio/words.json", "captions": CAPX, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
-    "moods": {"neon": {"sun": {"azimuth": 160, "elevation": 34, "color": "#fff0fa", "intensity": 2.6}, "sky": {"top": "#3a1460", "horizon": "#b03ca0"}, "fill": {"sky": "#fff0fa", "ground": "#4a2060", "intensity": 2.4}},
-              "school": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fffaea", "intensity": 2.4}, "sky": {"top": "#6eb4ff", "horizon": "#dcefff"}, "fill": {"sky": "#f6fbff", "ground": "#5a7a50", "intensity": 1.7}},
-              "classroom": {"sun": {"azimuth": 170, "elevation": 36, "color": "#ffe8c0", "intensity": 2.5}, "sky": {"top": "#a06a3a", "horizon": "#f0c890"}, "fill": {"sky": "#fff4e4", "ground": "#6a4a30", "intensity": 1.9}},
-              "office": {"sun": {"azimuth": 190, "elevation": 32, "color": "#e8ffe0", "intensity": 2.6}, "sky": {"top": "#0e3a2c", "horizon": "#3a8a6a"}, "fill": {"sky": "#f0fff4", "ground": "#2a4a3a", "intensity": 2.3}},
-              "stagefs": {"sun": {"azimuth": 200, "elevation": 38, "color": "#e6f0ff", "intensity": 2.7}, "sky": {"top": "#142450", "horizon": "#3a5aa0"}, "fill": {"sky": "#eef4ff", "ground": "#2a3450", "intensity": 2.4}},
-              "diner": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fff6f0", "intensity": 2.4}, "sky": {"top": "#3aa0a0", "horizon": "#c8f0e8"}, "fill": {"sky": "#fffaf6", "ground": "#6a4a50", "intensity": 1.8}},
-              "court": {"sun": {"azimuth": 170, "elevation": 34, "color": "#ffe0b0", "intensity": 2.5}, "sky": {"top": "#5a2418", "horizon": "#c8784a"}, "fill": {"sky": "#fff0e0", "ground": "#5a3020", "intensity": 2.0}}},
+    "moods": {"counter": {"sun": {"azimuth": 160, "elevation": 34, "color": "#fff0e0", "intensity": 2.5}, "sky": {"top": "#005a68", "horizon": "#20aaa0"}, "fill": {"sky": "#eefaf8", "ground": "#0e4a50", "intensity": 2.3}},
+              "library": {"sun": {"azimuth": 170, "elevation": 36, "color": "#fff0c8", "intensity": 2.5}, "sky": {"top": "#46582e", "horizon": "#96a064"}, "fill": {"sky": "#fff6e0", "ground": "#4a3a24", "intensity": 2.2}},
+              "nursery": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fff6ff", "intensity": 2.3}, "sky": {"top": "#a88ce6", "horizon": "#ece0ff"}, "fill": {"sky": "#fbf6ff", "ground": "#6a5090", "intensity": 1.8}},
+              "border": {"sun": {"azimuth": 200, "elevation": 24, "color": "#ffd8a8", "intensity": 2.5}, "sky": {"top": "#c83c8c", "horizon": "#ffaa5a"}, "fill": {"sky": "#fff0e4", "ground": "#6a3040", "intensity": 2.0}},
+              "warehouse": {"sun": {"azimuth": 180, "elevation": 38, "color": "#f0ecff", "intensity": 2.6}, "sky": {"top": "#28286e", "horizon": "#6e64be"}, "fill": {"sky": "#f0eeff", "ground": "#2a2a60", "intensity": 2.5}},
+              "terminal": {"sun": {"azimuth": 160, "elevation": 38, "color": "#f4f6ff", "intensity": 2.4}, "sky": {"top": "#6e82e6", "horizon": "#d2dcff"}, "fill": {"sky": "#f6f8ff", "ground": "#4a5090", "intensity": 1.9}},
+              "store": {"sun": {"azimuth": 150, "elevation": 40, "color": "#f6fff4", "intensity": 2.3}, "sky": {"top": "#28a096", "horizon": "#aae6aa"}, "fill": {"sky": "#f6fff8", "ground": "#2a6a5a", "intensity": 1.8}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
-    "fxLook": {"ink": "#271925", "accent": "#ff2bd6", "paper": ["#e8c0e0", "#d0a0d0"], "dofPx": 8, "particle": "#fff0fa", "bokehColor": "#ff8ae6", "ray": "#fff4f0", "raySide": 1},
+    "fxLook": {"ink": "#271925", "accent": "#ff2e4d", "paper": ["#f08a9a", "#e07080"], "dofPx": 8, "particle": "#fff4f0", "bokehColor": "#ff9a6a", "ray": "#fff4e8", "raySide": 1},
     "fx": FX, "characters": chars, "props": props, "shots": shots, "end": DURATION,
 }
 
 # ---- music + effects synthesised to the word timings: full energy from frame 1
-CUE = dict(yousee="You see", then="Then a", send="Send", once="once", pay="pay", screen="screen", sisters="sisters", louis="Louisville", y1893="1893", good="Good", owned="owned", fees="fees",
-           strange="strange", songs="songs", paying="paying", federal="federal", notv="not", fourteen="14", dollars="dollars", worst="worst", free="free", loud="loud", film="Film")
+CUE = dict(yousee="You see", thatis="That is why", subscribe="Subscribe", send="Send", illegal="illegal", fine="fine#1", crime="crime", y1938="1938", bans="bans", hidden="hidden", officials="Officials", choke="choke",
+           border="border", contraband="contraband", seized="seized", n60="60000", traveler="traveler", fine2="fine#2", n2500="2500", egg="egg", joy="Joy", separately="separately", secret="secret", abroad="abroad")
 CUE.update({"s%02d" % k: x["_phrase"] for k, x in enumerate(shots) if x["_phrase"] != "0"})
 cues = {k: say(v) for k, v in CUE.items()}; cues["end"] = DURATION
 cp, wav = os.path.join(P, "audio", "cues.json"), os.path.join(P, "audio", "music.wav")
