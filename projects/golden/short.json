@@ -231,8 +231,8 @@
   "ink": "#271925",
   "accent": "#19e6c1",
   "paper": [
-   "#d8f0ee",
-   "#b8e0dc"
+   "#8fcfc6",
+   "#6fb8b0"
   ],
   "dofPx": 8,
   "particle": "#fffaf0",

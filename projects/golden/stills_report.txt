@@ -62,9 +62,9 @@ shot 19 c  t= 22.70s  luma 168.6  contrast 44.2  ok
 shot 20 a  t= 23.33s  luma 168.4  contrast   36  ok
 shot 20 b  t= 23.87s  luma 166.1  contrast   38  ok
 shot 20 c  t= 24.40s  luma 164.5  contrast 38.3  ok
-shot 21 a  t= 24.93s  luma 201.6  contrast 23.3  ok
-shot 21 b  t= 25.20s  luma 218.7  contrast 30.9  TOO_BRIGHT
-shot 21 c  t= 25.47s  luma 203.5  contrast 25.4  ok
+shot 21 a  t= 24.93s  luma   178  contrast 22.3  ok
+shot 21 b  t= 25.20s  luma 176.2  contrast 24.9  ok
+shot 21 c  t= 25.47s  luma 177.4  contrast 23.5  ok
 shot 22 a  t= 25.83s  luma 123.9  contrast 44.4  ok
 shot 22 b  t= 26.13s  luma 119.9  contrast 47.1  ok
 shot 22 c  t= 26.43s  luma 119.7  contrast   45  ok
@@ -84,4 +84,4 @@ shot 27 a  t= 31.47s  luma 132.3  contrast 47.7  ok
 shot 27 b  t= 31.97s  luma 134.7  contrast 45.9  ok
 shot 27 c  t= 32.47s  luma 136.9  contrast 44.6  ok
 84 stills -> /home/runner/work/ricksclips-short-style/ricksclips-short-style/projects/golden/render_stills/sheet.jpg
-1 still(s) flagged: fix them in short.json and run --stills again before the full render
+no problems found: safe to run the full render
