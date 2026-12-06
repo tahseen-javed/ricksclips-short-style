@@ -1,0 +1,34 @@
+music: 30.8 s, frosty bells 120 + overnight lullaby 96 + pop-funk 118 + frosty reprise 120
+   autofit S11 distance 5.8 -> 7.3
+   autofit S24 distance 4.6 -> 4.9
+shot  start   dur  phrase
+S00    0.00  1.66  0                          d 6.4  snap
+S01    1.66  1.44  an                         d 3.9
+S02    3.10  1.56  completely by              d 6.4
+S03    4.66  1.04  1905                       d 4.0  snap
+S04    5.70  0.82  Frank Epperson             d 4.6
+S05    6.52  1.22  mixed soda                 d 3.8
+S06    7.74  0.84  water in a cup             d 4.4
+S07    8.58  0.96  in California              d 6.2
+S08    9.54  1.12  He left                    d 4.6
+S09   10.66  1.36  overnight with             d 3.6
+S10   12.02  0.96  still inside               d 5.6
+S11   12.98  0.70  By morning                 d 7.3
+   ! very short shot
+S12   13.68  1.31  had frozen                 d 3.8  snap
+S13   14.99  1.30  You see                    d 5.6
+S14   16.29  1.16  thing out                  d 5.2  snap
+S15   17.45  1.16  and ate                    d 5.4
+S16   18.61  1.06  treat the                  d 5.0
+S17   19.67  1.00  after himself              d 4.8
+S18   20.67  0.96  Years later                d 6.6
+S19   21.63  1.36  own kids                   d 9.6
+S20   22.99  1.06  for Pop's                  d 4.0
+S21   24.05  0.82  That name won              d 6.4
+S22   24.87  1.92  and it is                  d 5.6  snap
+S23   26.79  1.08  Send this                  d 6.0
+S24   27.87  1.34  who leaves                 d 4.9
+S25   29.21  1.17  because the                d 5.6
+snaps 5, comic fx 0
+frame check: 0 CUT flags
+wrote short.json: 26 shots, 27 characters, 17 props, voice 30.38 s
