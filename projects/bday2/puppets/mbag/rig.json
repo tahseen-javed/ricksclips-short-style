@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "mbag",
+ "size": [
+  1600,
+  1400
+ ],
+ "feetY": 1400,
+ "head": {
+  "center": [
+   800.0,
+   700.0
+  ],
+  "diameter": 1600
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    798,
+    1396,
+    4,
+    4
+   ],
+   "pivot": [
+    800.0,
+    1398
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1600,
+    1400
+   ],
+   "pivot": [
+    800.0,
+    700.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

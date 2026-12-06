@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "judgec",
+ "size": [
+  760,
+  420
+ ],
+ "feetY": 420,
+ "head": {
+  "center": [
+   380.0,
+   210.0
+  ],
+  "diameter": 760
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    378,
+    416,
+    4,
+    4
+   ],
+   "pivot": [
+    380.0,
+    418
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    760,
+    420
+   ],
+   "pivot": [
+    380.0,
+    210.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

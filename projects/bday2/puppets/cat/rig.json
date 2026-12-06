@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "name": "cat",
+ "size": [
+  1500,
+  1400
+ ],
+ "feetY": 1400,
+ "head": {
+  "center": [
+   750.0,
+   700.0
+  ],
+  "diameter": 1500
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    748,
+    1396,
+    4,
+    4
+   ],
+   "pivot": [
+    750.0,
+    1398
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1500,
+    1400
+   ],
+   "pivot": [
+    750.0,
+    700.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "worst": {
+   "file": "faces/worst.png",
+   "size": [
+    1500,
+    1400
+   ],
+   "pivot": [
+    750.0,
+    700.0
+   ],
+   "center": [
+    750.0,
+    700.0
+   ],
+   "diameter": 1500
+  }
+ }
+}

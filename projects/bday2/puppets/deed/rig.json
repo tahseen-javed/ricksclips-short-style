@@ -1,0 +1,84 @@
+{
+ "version": 2,
+ "name": "deed",
+ "size": [
+  1500,
+  1500
+ ],
+ "feetY": 1500,
+ "head": {
+  "center": [
+   750.0,
+   750.0
+  ],
+  "diameter": 1500
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    748,
+    1496,
+    4,
+    4
+   ],
+   "pivot": [
+    750.0,
+    1498
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1500,
+    1500
+   ],
+   "pivot": [
+    750.0,
+    750.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "owned": {
+   "file": "faces/owned.png",
+   "size": [
+    1500,
+    1500
+   ],
+   "pivot": [
+    750.0,
+    750.0
+   ],
+   "center": [
+    750.0,
+    750.0
+   ],
+   "diameter": 1500
+  },
+  "void": {
+   "file": "faces/void.png",
+   "size": [
+    1500,
+    1500
+   ],
+   "pivot": [
+    750.0,
+    750.0
+   ],
+   "center": [
+    750.0,
+    750.0
+   ],
+   "diameter": 1500
+  }
+ }
+}

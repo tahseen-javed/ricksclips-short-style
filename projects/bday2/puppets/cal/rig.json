@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "name": "cal",
+ "size": [
+  1300,
+  1400
+ ],
+ "feetY": 1400,
+ "head": {
+  "center": [
+   650.0,
+   700.0
+  ],
+  "diameter": 1300
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    648,
+    1396,
+    4,
+    4
+   ],
+   "pivot": [
+    650.0,
+    1398
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1300,
+    1400
+   ],
+   "pivot": [
+    650.0,
+    700.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "slam": {
+   "file": "faces/slam.png",
+   "size": [
+    1300,
+    1400
+   ],
+   "pivot": [
+    650.0,
+    700.0
+   ],
+   "center": [
+    650.0,
+    700.0
+   ],
+   "diameter": 1300
+  }
+ }
+}

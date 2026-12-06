@@ -1,0 +1,68 @@
+{
+ "version": 2,
+ "name": "band",
+ "size": [
+  1800,
+  1200
+ ],
+ "feetY": 1200,
+ "head": {
+  "center": [
+   900.0,
+   600.0
+  ],
+  "diameter": 1800
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    898,
+    1196,
+    4,
+    4
+   ],
+   "pivot": [
+    900.0,
+    1198
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1800,
+    1200
+   ],
+   "pivot": [
+    900.0,
+    600.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {
+  "sing": {
+   "file": "faces/sing.png",
+   "size": [
+    1800,
+    1200
+   ],
+   "pivot": [
+    900.0,
+    600.0
+   ],
+   "center": [
+    900.0,
+    600.0
+   ],
+   "diameter": 1800
+  }
+ }
+}

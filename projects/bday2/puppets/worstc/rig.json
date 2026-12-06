@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "worstc",
+ "size": [
+  912,
+  298
+ ],
+ "feetY": 298,
+ "head": {
+  "center": [
+   456.0,
+   149.0
+  ],
+  "diameter": 912
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    454,
+    294,
+    4,
+    4
+   ],
+   "pivot": [
+    456.0,
+    296
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    912,
+    298
+   ],
+   "pivot": [
+    456.0,
+    149.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

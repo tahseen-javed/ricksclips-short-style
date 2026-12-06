@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "freec",
+ "size": [
+  600,
+  460
+ ],
+ "feetY": 460,
+ "head": {
+  "center": [
+   300.0,
+   230.0
+  ],
+  "diameter": 600
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    298,
+    456,
+    4,
+    4
+   ],
+   "pivot": [
+    300.0,
+    458
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    600,
+    460
+   ],
+   "pivot": [
+    300.0,
+    230.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

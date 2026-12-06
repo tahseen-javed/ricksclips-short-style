@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "twoc",
+ "size": [
+  774,
+  290
+ ],
+ "feetY": 290,
+ "head": {
+  "center": [
+   387.0,
+   145.0
+  ],
+  "diameter": 774
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    385,
+    286,
+    4,
+    4
+   ],
+   "pivot": [
+    387.0,
+    288
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    774,
+    290
+   ],
+   "pivot": [
+    387.0,
+    145.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}

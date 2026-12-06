@@ -1,0 +1,51 @@
+{
+ "version": 2,
+ "name": "reel",
+ "size": [
+  1700,
+  1200
+ ],
+ "feetY": 1200,
+ "head": {
+  "center": [
+   850.0,
+   600.0
+  ],
+  "diameter": 1700
+ },
+ "skin": "#ffffff",
+ "layers": {
+  "body": {
+   "file": "body.png",
+   "box": [
+    848,
+    1196,
+    4,
+    4
+   ],
+   "pivot": [
+    850.0,
+    1198
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    0,
+    0,
+    1700,
+    1200
+   ],
+   "pivot": [
+    850.0,
+    600.0
+   ]
+  }
+ },
+ "order": [
+  "body",
+  "head"
+ ],
+ "eyes": [],
+ "faces": {}
+}
