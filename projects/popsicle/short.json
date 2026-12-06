@@ -148,13 +148,13 @@
     "intensity": 2.2
    },
    "sky": {
-    "top": "#96e6d2",
-    "horizon": "#ffdce6"
+    "top": "#4ec8b0",
+    "horizon": "#ff9cc0"
    },
    "fill": {
-    "sky": "#fffaff",
-    "ground": "#6a5a6a",
-    "intensity": 1.6
+    "sky": "#fff4fa",
+    "ground": "#6a4a6a",
+    "intensity": 1.7
    }
   }
  },
@@ -379,7 +379,7 @@
     0.04,
     -2.9
    ],
-   "height": 1.0,
+   "height": 1.3,
    "face": "default"
   },
   {
@@ -423,7 +423,7 @@
     0.04,
     -2.9
    ],
-   "height": 1.3,
+   "height": 1.5,
    "face": "default"
   },
   {
@@ -445,7 +445,7 @@
     -60,
     0
    ],
-   "height": 0.432,
+   "height": 0.465,
    "face": "default"
   },
   {
@@ -522,7 +522,7 @@
     -60,
     0
    ],
-   "height": 0.68,
+   "height": 0.671,
    "face": "default"
   },
   {
@@ -533,7 +533,7 @@
     -60,
     0
    ],
-   "height": 0.394,
+   "height": 0.527,
    "face": "default"
   }
  ],
@@ -886,10 +886,10 @@
    "start": 1.66,
    "anchor": [
     -4.2,
-    0.62,
+    0.95,
     -2.4
    ],
-   "distance": 3.9,
+   "distance": 4.2,
    "yaw": 14,
    "pitch": 6,
    "zoom": 4,
@@ -952,7 +952,7 @@
      "who": "stop_2",
      "to": [
       -4.127,
-      1.033,
+      1.395,
       -2.109
      ],
      "over": 0.02,
@@ -1991,10 +1991,10 @@
    "start": 24.05,
    "anchor": [
     420.0,
-    0.75,
+    0.8,
     -2.9
    ],
-   "distance": 6.4,
+   "distance": 6.312,
    "yaw": 14,
    "pitch": 8,
    "zoom": 4,
@@ -2026,7 +2026,7 @@
      "who": "won_9",
      "to": [
       420.001,
-      1.93,
+      1.964,
       -2.6
      ],
      "over": 0.02,
@@ -2060,10 +2060,10 @@
    "start": 24.87,
    "anchor": [
     420.0,
-    0.75,
+    0.8,
     -2.9
    ],
-   "distance": 5.6,
+   "distance": 5.808,
    "yaw": -6,
    "pitch": 6,
    "zoom": -10,
@@ -2109,10 +2109,10 @@
    "start": 26.79,
    "anchor": [
     275.6,
-    0.6,
+    0.7,
     -2.9
    ],
-   "distance": 6.0,
+   "distance": 6.067,
    "yaw": 20,
    "pitch": 36,
    "zoom": 8,
@@ -2152,7 +2152,7 @@
     0.55,
     -2.9
    ],
-   "distance": 4.876,
+   "distance": 6.525,
    "yaw": -6,
    "pitch": 6,
    "zoom": 10,
@@ -2183,7 +2183,7 @@
      "who": "mess__10",
      "to": [
       275.569,
-      1.234,
+      1.465,
       -2.602
      ],
      "over": 0.02,
