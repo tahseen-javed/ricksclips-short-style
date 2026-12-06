@@ -306,7 +306,7 @@ spec = {
               "gold": {"sun": {"azimuth": 200, "elevation": 24, "color": "#ffd890", "intensity": 2.5}, "sky": {"top": "#e06a10", "horizon": "#ffd080"}, "fill": {"sky": "#fff0d0", "ground": "#5a3a20", "intensity": 1.9}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
-    "fxLook": {"ink": "#271925", "accent": "#19e6c1", "paper": ["#d8f0ee", "#b8e0dc"], "dofPx": 8, "particle": "#fffaf0", "bokehColor": "#8cf0e0", "ray": "#fff4e0", "raySide": 1},
+    "fxLook": {"ink": "#271925", "accent": "#19e6c1", "paper": ["#8fcfc6", "#6fb8b0"], "dofPx": 8, "particle": "#fffaf0", "bokehColor": "#8cf0e0", "ray": "#fff4e0", "raySide": 1},
     "fx": FX, "characters": chars, "props": props, "shots": shots, "end": DURATION,
 }
 
