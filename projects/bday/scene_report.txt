@@ -5,7 +5,7 @@ music: 33.6 s, party pop 126 + sneaky pizzicato 112 + courtroom verdict 98 + sin
    autofit S09 distance 7.2 -> 8.6
    autofit S15 distance 5.2 -> 5.5
    autofit S16 distance 5.6 -> 6.3
-   autofit S18 distance 7.0 -> 7.9
+   autofit S18 distance 7.4 -> 8.8
 shot  start   dur  phrase
 S00    0.00  1.34  0                          d 6.0  snap
 S01    1.34  1.52  a song                     d 4.8
@@ -26,7 +26,7 @@ S14   17.66  1.36  Restaurants                d 7.0
 S15   19.02  1.06  invented strange           d 5.5
 S16   20.08  1.30  new birthday               d 6.3  snap
 S17   21.38  0.90  avoid paying               d 5.4
-S18   22.28  1.14  Then a federal             d 7.9
+S18   22.28  1.14  Then a federal             d 8.8
 S19   23.42  1.68  ruled the                  d 5.0  snap
 S20   25.10  1.12  The company agreed         d 4.6
 S21   26.22  0.92  14                         d 6.6
@@ -36,6 +36,6 @@ S24   29.02  1.04  sings it                   d 5.2
 S25   30.06  1.10  It is free                 d 5.6  snap
 S26   31.16  0.75  sing it loud               d 6.0
 S27   31.91  1.27  because Happy              d 5.1
-snaps 6, comic fx 3
+snaps 6, comic fx 2
 frame check: 0 CUT flags
 wrote short.json: 28 shots, 27 characters, 15 props, voice 33.18 s
