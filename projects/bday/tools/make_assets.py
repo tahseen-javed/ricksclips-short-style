@@ -214,7 +214,7 @@ if __name__ == '__main__':
                  waiters={'default': waiters(), 'sing': waiters('sing')}, purse={'default': purse(), 'shut': purse('shut')}, claim={'default': claim(), 'void': claim('void')}, check={'default': check()},
                  singer={'default': singer(), 'worst': singer('worst')}, crowd={'default': crowd(), 'loud': crowd('loud')})
     for nm, faces in multi.items(): G.build_card(nm, faces); items += [(nm + ' ' + k, im) for k, im in faces.items() if not (nm == 'stop' and k[1:].isdigit() and k[1] != '0')]
-    cards = dict(sisters=P_('TWO SISTERS', 'MILDRED + PATTY', MAG, 960, 110, 100, YEL), avoid=stamp('TO AVOID PAYING!', 900, VIOB, 100, -3), judge=P_('A FEDERAL', 'JUDGE', MAHO, 760, 120, 130, YEL),
+    cards = dict(sisters=stamp('TWO SISTERS!', 900, MAG, 110, -3), avoid=stamp('TO AVOID PAYING!', 900, VIOB, 100, -3), judge=P_('A FEDERAL', 'JUDGE', MAHO, 760, 120, 130, YEL),
                  free=M.bigneon('FREE', 'NOW!', 600, YEL, MAG), worst=stamp('SINGS IT WORST', 900, (90, 150, 60, 255), 100, 3))
     cards_out(ROOT, cards, multi, items)
     T = lambda n: os.path.join(ROOT, 'textures', n)

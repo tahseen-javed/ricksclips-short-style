@@ -61,7 +61,7 @@ put("boardC", "board", pos("CL", 0.0, 0.04, -2.9), 1.5)
 human("grubbO", "grubb", pos("OF", -0.9, 0.04, -2.4), face="happy", h=1.5); put("safeO", "safe", pos("OF", 0.8, 0.04, -2.9), 1.5); put("checkO", "check", pos("OF", 4.4, 0.04, -2.9), 1.2)
 put("screenF", "screen", pos("FS", 0.0, 0.04, -3.0), 1.6); put("feesF", "fees", pos("FS", 4.2, 0.04, -2.9), 1.3)
 put("waitersD", "waiters", pos("DN", 0.0, 0.04, -2.9), 1.3); put("screenD", "screen", pos("DN", 4.2, 0.04, -2.9), 1.3, face="sitcom"); put("purseD", "purse", pos("DN", -4.2, 0.04, -2.9), 1.1)
-human("idaT", "ida", pos("CT", -0.95, 0.04, -2.4), face="happy", h=1.5); put("claimT", "claim", pos("CT", 0.65, 0.04, -2.9), 1.4)
+human("idaT", "ida", pos("CT", -1.0, 0.04, -2.4), face="happy", h=1.5); put("claimT", "claim", pos("CT", 0.9, 0.04, -2.9), 1.4)
 # ================================================================== SHOTS
 SH = {c["id"]: c["height"] for c in chars}
 N_ = [0]; REQ = []; SNAPC = []; FXC = []; LOC = {}
@@ -123,7 +123,7 @@ def ESC(s, c, t, pre):                                         # the new headlin
 s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); TICK(s, c, 0.14, "a", 1, 8)
 act(s, 0.0, "heroH", shake=0.4); act(s, rel(s, "once"), "heroH", pop=1.15, shake=0.5); snap(s, rel(s, "once"), 10)
 s = S("a song", "HK", (0.05, 1.05, -3.0), 4.8, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "a3"); TICK(s, c, 0.0, "a", 3, 5)
-ESC(s, c, rel(s, "pay"), "b"); act(s, rel(s, "pay"), "heroH", face="coin", pop=1.2, shake=0.6); cfx(s, rel(s, "pay"), "sweat", "heroH", 0.6)
+ESC(s, c, rel(s, "pay"), "b"); act(s, rel(s, "pay"), "heroH", face="coin", pop=1.2, shake=0.6)
 s = S("on screen", "FS", (0.0, 0.9, -3.0), 6.6, -10, pitch=6, zoom=12, dof=dict(focus="screenF", blur=0.4)); c = STOP(s, "b2"); TICK(s, c, 0.0, "b", 2, 6); act(s, 0.0, "screenF", pop=1.12, shake=0.4)
 # ---- The tune came from two sisters in Louisville, Kentucky, back in 1893.
 s = S("The tune", "SC", (-0.3, 0.8, -2.4), 6.4, 14, pitch=6, yawTo=4, zoom=4); c = STOP(s, "b4"); TICK(s, c, 0.0, "b", 4, 4); ESC(s, c, rel(s, "came"), "c")
@@ -146,8 +146,8 @@ s = S("invented strange", "DN", (4.2, 0.75, -2.9), 5.2, -8, pitch=6, zoom=12, ty
 s = S("new birthday", "DN", (0.0, 0.75, -2.9), 5.6, -14, pitch=6, yawTo=-4, zoom=8); act(s, 0.0, "waitersD", face="sing", pop=1.15, shake=0.5); snap(s, rel(s, "songs"), 9)
 s = S("avoid paying", "DN", (-4.2, 0.6, -2.9), 5.4, 10, pitch=6, zoom=-10); T(s, "avoid", at=0.08, dy=0.37, wf=0.66); act(s, rel(s, "paying"), "purseD", face="shut", pop=1.2, shake=0.5)
 # ---- Then a federal judge ruled the claim was not valid. The company agreed to pay 14 million dollars.
-s = S("Then a federal", "CT", (0.0, 0.8, -2.6), 7.0, -18, pitch=10, yawTo=-6, zoom=4); T(s, "judge", at=rel(s, "federal"), dy=0.37, wf=0.56); ft(s, "idaT", ["happy", "angry", "angry"])
-s = S("ruled the", "CT", (0.65, 0.75, -2.9), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="claimT", blur=0.5)); act(s, rel(s, "not"), "claimT", face="void", pop=1.25, shake=0.7); snap(s, rel(s, "not"), 9)
+s = S("Then a federal", "CT", (0.1, 0.8, -2.6), 7.4, -18, pitch=10, yawTo=-6, zoom=4); T(s, "judge", at=rel(s, "federal"), dy=0.37, wf=0.56); ft(s, "idaT", ["happy", "angry", "angry"])
+s = S("ruled the", "CT", (0.9, 0.75, -2.9), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="claimT", blur=0.5)); act(s, rel(s, "not"), "claimT", face="void", pop=1.25, shake=0.7); snap(s, rel(s, "not"), 9)
 s = S("The company agreed", "OF", (-1.4, 0.8, -2.4), 4.6, -12, pitch=4, zoom=8, dof=dict(focus="grubbO", blur=0.4)); ft(s, "grubbO", ["happy", "shocked", "shocked"]); cfx(s, rel(s, "agreed"), "sweat", "grubbO", 0.6)
 s = S("14", "OF", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="AGREED TO PAY", items=["14 MILLION"]))
 s = S("dollars", "OF", (4.4, 0.7, -2.9), 5.4, 8, pitch=6, zoom=-10); act(s, 0.0, "checkO", pop=1.2, shake=0.5)
