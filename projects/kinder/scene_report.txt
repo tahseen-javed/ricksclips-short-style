@@ -1,0 +1,32 @@
+music: 32.3 s, smuggler tango 116 + border trap 128 + swing 120
+   autofit S10 distance 5.8 -> 6.9
+   autofit S12 distance 5.8 -> 6.5
+shot  start   dur  phrase
+S00    0.00  1.30  0                          d 6.0
+S01    1.30  1.10  illegal in                 d 5.8  snap
+S02    2.40  1.18  The chocolate              d 5.6
+S03    3.58  1.22  The toy is                 d 5.2
+S04    4.80  1.42  A law from                 d 6.8  snap
+S05    6.22  0.94  bans candy                 d 5.2
+S06    7.16  1.82  nonfood object             d 6.0
+S07    8.98  1.26  Officials                  d 6.4
+S08   10.24  1.33  can choke                  d 5.4
+S09   11.57  1.18  You see                    d 6.6
+S10   12.75  1.76  treat these                d 6.9  snap
+S11   14.51  1.08  In one year                d 7.0
+S12   15.59  0.82  seized more                d 6.5
+S13   16.41  1.24  60000                      d 6.6
+S14   17.65  1.14  One traveler               d 6.4
+S15   18.79  1.72  of a fine                  d 5.2  snap
+S16   20.51  0.96  dollars per                d 6.0
+S17   21.47  1.44  That is why                d 6.8
+S18   22.91  0.96  sell Kinder                d 5.4
+S19   23.87  1.60  with the toy               d 6.0  snap
+S20   25.47  1.16  Subscribe                  d 6.4
+S21   26.63  0.86  everyday treat             d 5.2
+S22   27.49  1.26  breaks a                   d 6.2  snap
+S23   28.75  1.56  Send this                  d 5.8
+S24   30.31  1.57  because Kinder             d 5.0
+snaps 6, comic fx 0
+frame check: 0 CUT flags
+wrote short.json: 25 shots, 28 characters, 15 props, voice 31.88 s
