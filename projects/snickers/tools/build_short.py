@@ -298,7 +298,7 @@ spec = {
     "words": "audio/words.json", "captions": CAPX, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
     "moods": {"stage": {"sun": {"azimuth": 160, "elevation": 34, "color": "#f4f6ff", "intensity": 2.6}, "sky": {"top": "#1432aa", "horizon": "#5a8cf0"}, "fill": {"sky": "#eef2ff", "ground": "#1a2a70", "intensity": 2.4}},
               "farm": {"sun": {"azimuth": 150, "elevation": 32, "color": "#ffe8c8", "intensity": 2.4}, "sky": {"top": "#ffb890", "horizon": "#fff0d0"}, "fill": {"sky": "#fff6ea", "ground": "#4a7a40", "intensity": 1.8}},
-              "night": {"sun": {"azimuth": 200, "elevation": 40, "color": "#d8e0ff", "intensity": 2.6}, "sky": {"top": "#100c4a", "horizon": "#6042a8"}, "fill": {"sky": "#e6ecff", "ground": "#2a2060", "intensity": 2.5}},
+              "night": {"sun": {"azimuth": 200, "elevation": 40, "color": "#d8e0ff", "intensity": 2.6}, "sky": {"top": "#3a2c8a", "horizon": "#8a6ad0"}, "fill": {"sky": "#eef0ff", "ground": "#4a3a90", "intensity": 2.6}},
               "factory": {"sun": {"azimuth": 170, "elevation": 36, "color": "#fff0d0", "intensity": 2.4}, "sky": {"top": "#ff9a30", "horizon": "#ffe090"}, "fill": {"sky": "#fff4e0", "ground": "#7a4a20", "intensity": 1.9}},
               "chicago": {"sun": {"azimuth": 160, "elevation": 38, "color": "#f0f8ff", "intensity": 2.4}, "sky": {"top": "#5a9cb0", "horizon": "#d6eae6"}, "fill": {"sky": "#f2fafa", "ground": "#3a5a64", "intensity": 1.9}},
               "space": {"sun": {"azimuth": 190, "elevation": 34, "color": "#fff0e0", "intensity": 2.7}, "sky": {"top": "#18083e", "horizon": "#6e3caa"}, "fill": {"sky": "#f4eaff", "ground": "#341a64", "intensity": 2.5}},

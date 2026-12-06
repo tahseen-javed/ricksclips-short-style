@@ -78,7 +78,7 @@ def barn(face='default'):                                    # the horse farm in
 
 
 def sign(face='default'):                                    # MILKY WAY FARM: a wooden farm sign with a galaxy swirl and stars (glow: glittering)
-    d = Draw(1700, 1300); d.rrect(780, 700, 920, 1260, 20, fill=BRN, outline=LINE, width=12); d.rrect(130, 140, 1570, 760, 60, fill=(36, 30, 100, 255), outline=LINE, width=18)
+    d = Draw(1700, 1300); d.rrect(780, 700, 920, 1260, 20, fill=BRN, outline=LINE, width=12); d.rrect(130, 140, 1570, 760, 60, fill=(110, 90, 220, 255), outline=LINE, width=18)
     [d.arc(850, 450, 120 + 70 * k, 60 + 36 * k, 200, 340, (200, 190, 255, 255), 10) for k in range(3)]; d.text(850, 260, 'MILKY WAY', 160, SUN, font=SFONT, stroke=6, stroke_fill=LINE); d.text(850, 620, 'FARM', 150, WT, font=SFONT, stroke=6, stroke_fill=LINE)
     r = np.random.RandomState(4); [d.dot(x, y, 7 if k % 3 else 12, (255, 246, 200, 255)) for k, (x, y) in enumerate(zip(r.randint(180, 1520, 26), r.randint(180, 720, 26)))]
     if face == 'glow': fburst(d, 850, 420, 560, SUN, 16, 12)
@@ -137,10 +137,10 @@ def farm(path):                                              # Tennessee morning
 
 
 def night(path):                                             # indigo milky-way night: a glowing star band, a barn silhouette, a crescent moon
-    im = M.sky((16, 14, 70), (96, 66, 170), 1.0); d = Draw(W2, H2); r = np.random.RandomState(3)
+    im = M.sky((60, 50, 150), (160, 120, 225), 1.0); d = Draw(W2, H2); r = np.random.RandomState(3)
     [d.dot(x, y, r_, (255, 246, 210, 255)) for x, y, r_ in zip(r.randint(0, W2, 160), r.randint(0, 760, 160), r.randint(2, 7, 160))]
     d.poly([(0, 560), (800, 220), (1600, 100), (2400, 60), (2400, 220), (1600, 300), (800, 520), (0, 760)], fill=(210, 190, 255, 70)); d.dot(2000, 260, 90, (255, 244, 200, 255)); d.dot(2040, 240, 82, (30, 24, 90, 255))
-    d.rect(300, 700, 700, 900, (24, 20, 56, 255)); d.poly([(280, 710), (500, 600), (720, 710)], fill=(24, 20, 56, 255)); fl(d, (30, 26, 80, 255)); im.alpha_composite(d.out()); CE.glow(im, 1200, 280, 400, (200, 180, 255, 70), 60); im.convert('RGB').save(path)
+    d.rect(300, 700, 700, 900, (24, 20, 56, 255)); d.poly([(280, 710), (500, 600), (720, 710)], fill=(24, 20, 56, 255)); fl(d, (80, 66, 156, 255)); im.alpha_composite(d.out()); CE.glow(im, 1200, 280, 400, (200, 180, 255, 70), 60); im.convert('RGB').save(path)
 
 
 def factory(path):                                           # caramel-orange candy factory: pipes, tall windows, a gear, a drizzle of caramel
@@ -186,7 +186,7 @@ if __name__ == '__main__':
                  firstc=stamp('THE FIRST SNICKERS', 900, (200, 120, 30, 255), 100, 3), chic=stamp('CHICAGO', 700, (30, 120, 130, 255), 130, -3), friendc=stamp('A FRIEND EATING ONE', 900, VIO, 90, 3))
     cards_out(ROOT, cards, multi, items)
     T = lambda n: os.path.join(ROOT, 'textures', n)
-    M.sandtex(T('stagefl.jpg'), (30, 70, 190), (24, 60, 176)); M.sandtex(T('farmfl.jpg'), (120, 190, 100), (108, 176, 90)); M.sandtex(T('nightfl.jpg'), (34, 30, 90), (28, 24, 80)); CE.tiles(T('factfl.jpg'), (220, 140, 60), (200, 120, 50))
+    M.sandtex(T('stagefl.jpg'), (30, 70, 190), (24, 60, 176)); M.sandtex(T('farmfl.jpg'), (120, 190, 100), (108, 176, 90)); M.sandtex(T('nightfl.jpg'), (90, 76, 170), (80, 66, 156)); CE.tiles(T('factfl.jpg'), (220, 140, 60), (200, 120, 50))
     CE.tiles(T('chifl.jpg'), (90, 130, 140), (78, 118, 128)); M.sandtex(T('spacefl.jpg'), (54, 28, 104), (46, 22, 92)); CE.tiles(T('shopfl.jpg'), (255, 244, 240), (240, 140, 180))
     B.tex_wood(T('wood.jpg')); CE.tiles(T('pave.jpg'), (200, 190, 180), (186, 176, 166)); G.sky(os.path.join(ROOT, 'bg', 'sky.jpg')); Pp = lambda n: os.path.join(ROOT, 'props', n)
     SETS = dict(stage=stage, farm=farm, night=night, factory=factory, chicago=chicago, space=space, shop=shop)
