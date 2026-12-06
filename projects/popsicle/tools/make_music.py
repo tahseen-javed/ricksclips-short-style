@@ -145,9 +145,9 @@ XPROG = dict(charleston=[(36, (64, 67, 72)), (45, (64, 67, 73)), (38, (65, 69, 7
              nightjazz=[(38, (65, 69, 72)), (43, (65, 71, 74)), (36, (64, 67, 71)), (45, (64, 67, 72))],    # Dm7 G7 Cmaj7 Am7
              dustwaltz=[(45, (64, 69, 72)), (40, (64, 68, 71)), (45, (64, 69, 72)), (38, (65, 69, 74))],    # Am E Am Dm
              bigband=[(41, (65, 69, 72)), (38, (65, 69, 74)), (36, (64, 67, 72)), (43, (67, 71, 74))])      # F Dm C G
-XPROG = dict(fife=[(43, (67, 71, 74)), (36, (64, 67, 72)), (38, (66, 69, 74)), (43, (67, 71, 74))],        # G C D G
-             gallop=[(45, (64, 69, 72)), (41, (65, 69, 72)), (43, (62, 67, 71)), (40, (64, 68, 71))],      # Am F G E
-             ballad=[(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (64, 69, 73)), (38, (62, 66, 69))])      # D G A D
+XPROG = dict(frosty=[(36, (64, 67, 72)), (45, (64, 69, 72)), (41, (65, 69, 72)), (43, (67, 71, 74))],      # C Am F G
+             nightchill=[(41, (65, 69, 72)), (40, (64, 67, 71)), (38, (62, 65, 69)), (43, (62, 67, 71))],  # F Em Dm G
+             popfunk=[(40, (64, 67, 71)), (45, (64, 69, 72)), (38, (62, 66, 69)), (47, (63, 66, 71))])     # Em Am D B
 CAJ = [(43, (67, 71, 74)), (48, (67, 72, 76)), (50, (66, 69, 74)), (43, (67, 71, 74))]          # G C D G
 STORM = [(38, (62, 65, 69)), (34, (62, 65, 70)), (36, (60, 64, 67)), (33, (61, 64, 69))]        # Dm Bb C A
 MINE = [(45, (69, 72, 76)), (41, (69, 72, 77)), (38, (65, 69, 74)), (40, (68, 71, 76))]         # Am F Dm E
@@ -336,24 +336,24 @@ def section(t0, t1, kind, bpm):
                 if e % 2 == 0: put(bed, hat(), u, 0.03)
                 if e in (3, 7, 14): [put(bed, pluck(midi(n_ + 12), bt * 0.35), u, 0.05) for n_ in ch]
                 if e == 0: put(bed, pluck(midi(root - 12), bt * 1.5), u, 0.3)
-            elif kind == 'fife':                              # 1775 fife-and-drum march: snare rolls, kick on the beat, bright fife melody
-                if e % 4 == 0: put(bed, kick(), u, 0.36)
-                if e in (2, 6, 10, 14): put(bed, snare(), u, 0.07)
-                if e in (13, 15): put(bed, rim(), u, 0.08)
-                if e % 2 == 0: put(bed, whis(midi(ch[(e // 2) % 3] + 12), bt * 0.45), u, 0.05)
-                if e in (0, 8): put(bed, pluck(midi(root - 12), bt * 0.8), u, 0.22)
-            elif kind == 'gallop':                            # midnight gallop: da-da-DUM bass, tom hoofbeats, fiddle stabs
-                if e % 4 == 0: put(bed, kick(), u, 0.38)
-                if e % 4 in (0, 1, 3): put(bed, tom(110 if e % 4 == 3 else 80), u, 0.1)
-                if e in (2, 3, 10, 11): put(bed, pluck(midi(root - 12), bt * 0.3), u, 0.22)
-                if e % 2 == 1: put(bed, hat(), u, 0.025)
-                if e in (0, 8): put(bed, fiddle(midi(ch[0] + 12), bt * 1.6), u, 0.03)
-            elif kind == 'ballad':                            # story-twist ballad: steady kick, clap, piano chords, bells
-                if e % 4 == 0: put(bed, kick(), u, 0.4)
-                if e in (4, 12): put(bed, clap(), u, 0.13)
-                if e in (0, 6, 10): [put(bed, piano(midi(n_ + 12), bt * 1.2), u, 0.05) for n_ in ch]
-                if e % 2 == 0: put(bed, bell(midi(ch[(e // 2) % 3] + 24), 0.3), u, 0.02)
-                if e in (2, 3, 10, 11): put(bed, pluck(midi(root - 12), bt * 0.3), u, 0.2)
+            elif kind == 'frosty':                            # frosty bells: celesta arpeggio, pizzicato, bouncy kick + clap, soft triangle bass
+                if e % 2 == 0: put(bed, bell(midi(ch[(e // 2) % 3] + 24), 0.3), u, 0.03)
+                if e in (0, 4, 8, 12): put(bed, pluck(midi(ch[(e // 4) % 3] + 12), bt * 0.3), u, 0.1)
+                if e in (0, 8, 10): put(bed, kick(), u, 0.34)
+                if e in (4, 12): put(bed, clap(), u, 0.12)
+                if e in (0, 8): put(bed, tri(midi(root - 12), bt * 0.8), u, 0.2)
+                if e % 4 == 2: put(bed, hat(), u, 0.025)
+            elif kind == 'nightchill':                        # overnight lullaby: music box, warm pad, a soft heartbeat kick
+                if e % 2 == 0: put(bed, bell(midi(ch[(e // 2) % 3] + (24 if e % 8 < 4 else 19)), 0.5), u, 0.026)
+                if e == 0: [put(bed, pad(midi(n_), bt * 4), u, 0.04) for n_ in ch]
+                if e in (0, 8): put(bed, kick(), u, 0.2)
+                if e in (0, 8): put(bed, pluck(midi(root - 12), bt * 1.5), u, 0.14)
+            elif kind == 'popfunk':                           # pop-funk: syncopated kick, slap bass, clav chops, claps
+                if e in (0, 6, 10): put(bed, kick(), u, 0.4)
+                if e in (4, 12): put(bed, clap(), u, 0.14)
+                if e % 2 == 1: put(bed, hat(), u, 0.03)
+                if e in (0, 3, 6, 10, 14): put(bed, slap(midi(root - 12 + (7 if e in (6, 14) else 0)), bt * 0.4), u, 0.2)
+                if e in (2, 7, 11): put(bed, clav(midi(ch[e % 3] + 12), bt * 0.2), u, 0.05)
             else:                                             # funk reveal: slap bass, clav chords, 16th hats, kick/snare
                 if e in (0, 7, 8): put(bed, kick(), u, 0.65)
                 if e in (4, 12): put(bed, snare(), u, 0.4)
@@ -364,21 +364,23 @@ def section(t0, t1, kind, bpm):
 
 
 # ---------------------------------------------------------------- the score
-section(0, C['yousee'], 'fife', 126)
-section(C['yousee'], C['then'], 'gallop', 140)
-section(C['then'], C['end'], 'ballad', 116)
+section(0, C['left'], 'frosty', 120)
+section(C['left'], C['yousee'], 'nightchill', 96)
+section(C['yousee'], C['send'], 'popfunk', 118)
+section(C['send'], C['end'], 'frosty', 120)
 
 # ---------------------------------------------------------------- effects: a light whoosh on every scene change, hits on the words
-for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, stampfx(), C[k] + 0.12, 0.16)
-put(fx, boom(), 0.0, 0.35); [put(fx, static(0.1), t_, 0.12) for t_ in (0.0, 0.12)]; put(fx, crash(), C['never'], 0.22); put(fx, buzzer(), C['never'], 0.1); put(fx, stampfx(), C['y1775'], 0.26); put(fx, static(0.12), C['called'], 0.12)
-put(fx, beep(990, 0.1), C['quieter'], 0.06); put(fx, whoosh(0.9, 300, 1400), C['regulars'] - 0.2, 0.16); put(fx, boom(), C['regulars'], 0.26); put(fx, stampfx(), C['only'], 0.22); put(fx, drum_roll(0.6), C['patrol'] - 0.3, 0.12)
-put(fx, crash(), C['captured'], 0.18); put(fx, gavel(), C['captured'], 0.2); put(fx, buzzer(), C['concord'], 0.1); put(fx, bell(midi(88), 0.5), C['samuel'], 0.1); put(fx, whip(), C['escaped'], 0.22); put(fx, boom(), C['escaped'], 0.24)
-put(fx, whoosh(0.8, 300, 2000), C['galloped'], 0.14); ring(C['warned']); put(fx, boing(), C['finished'], 0.18); put(fx, stampfx(), C['y1860'], 0.26); put(fx, riser(0.6), C['poem'] - 0.5, 0.12)
-put(fx, kaching(), C['poem'], 0.18); fanfare(C['lone']); put(fx, poof(), C['faded'], 0.22); put(fx, bell(midi(91), 0.5), C['send'], 0.12); put(fx, horn(), C['yells'], 0.16)
-put(fx, stampfx(), C['because'], 0.22); put(fx, riser(0.8), C['end'] - 0.9, 0.2); put(fx, boom(), C['end'] - 0.1, 0.3)
+for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, stampfx(), C[k] + 0.12, 0.14)
+put(fx, boom(), 0.0, 0.32); put(fx, jingle(), 0.05, 0.1); put(fx, boing(), C['invented'], 0.18); put(fx, crash(), C['boy'], 0.2); put(fx, thumps(0.4), C['boy'] + 0.1, 0.16); put(fx, crunch(), C['by2'], 0.18); put(fx, boing(), C['by2'] + 0.1, 0.16)
+put(fx, stampfx(), C['y1905'] + 0.34, 0.28); put(fx, boom(), C['y1905'] + 0.34, 0.24); put(fx, bell(midi(84), 0.4), C['frank'], 0.1); put(fx, gurgle(0.6), C['mixed'], 0.1); put(fx, splash(), C['water'], 0.12)
+put(fx, jingle(), C['california'], 0.12); put(fx, whoosh(0.8, 300, 1500), C['left'], 0.12); put(fx, crickets(1.4), C['overnight'], 0.06); put(fx, beep(1320, 0.1), C['stick'] + 0.3, 0.06); put(fx, bell(midi(72), 0.8), C['inside'], 0.06)
+put(fx, bell(midi(88), 0.5), C['morning'], 0.1); put(fx, crunch(), C['frozen'], 0.2); put(fx, jingle(), C['frozen'] + 0.1, 0.12); put(fx, riser(0.7), C['pulled'], 0.1); put(fx, boing(), C['stick2'] + 0.48, 0.2); put(fx, boom(), C['stick2'] + 0.48, 0.24)
+put(fx, crunch(), C['ate'], 0.2); fanfare(C['epsicle']); put(fx, kaching(), C['himself'], 0.14); [put(fx, tick(), C['years'] + k * 0.2, 0.08) for k in range(4)]; put(fx, cheer(0.8), C['kids'], 0.07)
+put(fx, jingle(), C['pops'], 0.12); put(fx, boing(), C['pops'] + 0.2, 0.14); put(fx, kaching(), C['won'], 0.16); put(fx, cheer(0.6), C['won'], 0.06); put(fx, stampfx(), C['every'], 0.24); put(fx, bell(midi(91), 0.5), C['send'], 0.12)
+put(fx, splash(), C['mess'], 0.14); put(fx, riser(0.8), C['end'] - 0.9, 0.2); put(fx, boom(), C['end'] - 0.1, 0.3)
 
 mix = bed * 1.35 + fx * 0.85
 mix = np.tanh(mix / max(1e-6, np.abs(mix).max()) * 2.2) * 0.89
 st = np.stack([mix, np.roll(mix, int(SR * 0.008)) * 0.96], 1)
 sf.write(OUT, st.astype(np.float32), SR)
-print("music: %.1f s, 1775 fife-and-drum march 126 + midnight gallop 140 + story-twist ballad 116" % LEN)
+print("music: %.1f s, frosty bells 120 + overnight lullaby 96 + pop-funk 118 + frosty reprise 120" % LEN)
