@@ -32,7 +32,7 @@ S21   24.61  0.79  The walls were             d 9.9
 S22   25.40  0.94  far too thin               d 5.0  snap
 S23   26.34  1.44  and nobody ever            d 6.0
 S24   27.78  1.42  And on hot                 d 10.2
-S25   29.20  1.48  people in Boston           d 5.8  snap
+S25   29.20  1.48  people in Boston           d 4.8  snap
 S26   30.68  1.71  the old street             d 5.2
 snaps 6, comic fx 2
 frame check: 0 CUT flags
