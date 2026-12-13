@@ -1,0 +1,7 @@
+   autofit S04 distance 7.2 -> 8.6
+   autofit S05 distance 5.2 -> 6.2
+   autofit S07 distance 7.0 -> 7.9
+   autofit S08 distance 5.4 -> 6.1
+   autofit S11 distance 5.4 -> 6.1
+   autofit S14 distance 6.8 -> 8.1
+   autofit S16 distance 7.0 -> 9.9
