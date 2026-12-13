@@ -145,7 +145,7 @@ s = S("far too thin", "LB", (1.2, 0.8, -2.7), 5.0, 10, pitch=6, zoom=12, type="m
 s = S("and nobody ever", "LB", (-4.0, 0.85, -2.9), 6.0, 12, pitch=12, pitchTo=3); act(s, rel(s, "math"), "mathL", pop=1.2, shake=0.6); cfx(s, rel(s, "nobody"), "question", "mathL", 0.6)
 # ---- And on hot summer days, people in Boston still say the old street smells sweet.
 s = crane("And on hot", "SM", (0.0, 0.8, -2.6), 7.6, -14, 2, 34, 8); act(s, rel(s, "summer"), "sweetS", shake=0.4); act(s, 0.1, "kidS", face="happy"); cfx(s, rel(s, "summer"), "blush", "kidS", 0.6)
-s = S("people in Boston", "SM", (4.2, 0.95, -2.9), 5.8, 10, pitch=6, yawTo=0, zoom=10); act(s, rel(s, "Boston"), "bsignM", pop=1.2, shake=0.5); snap(s, rel(s, "Boston"), 8)
+s = S("people in Boston", "SM", (0.9, 0.75, -2.7), 4.8, 10, pitch=6, yawTo=0, zoom=10, dof=dict(focus="sweetS", blur=0.4)); act(s, rel(s, "Boston"), "sweetS", pop=1.2, shake=0.5); snap(s, rel(s, "Boston"), 8)
 s = S("the old street", "ST", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroS", face="happy", shake=0.3); act(s, rel(s, "sweet"), "heroS", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 

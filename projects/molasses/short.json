@@ -2190,8 +2190,8 @@
      "face": "happy"
     }
    ],
-   "out": "dissolve",
-   "outDur": 0.4,
+   "out": "glide",
+   "outDur": 0.5,
    "glide": "dolly",
    "yawTo": 2,
    "pitchTo": 8,
@@ -2211,11 +2211,11 @@
   {
    "start": 29.2,
    "anchor": [
-    494.2,
-    0.95,
-    -2.9
+    490.9,
+    0.75,
+    -2.7
    ],
-   "distance": 5.8,
+   "distance": 4.8,
    "yaw": 10,
    "pitch": 6,
    "zoom": 10,
@@ -2226,7 +2226,7 @@
    "actions": [
     {
      "at": 0.48,
-     "who": "bsignM",
+     "who": "sweetS",
      "pop": 1.2,
      "shake": 0.5
     }
@@ -2235,6 +2235,10 @@
    "outDur": 0.4,
    "glide": "dolly",
    "yawTo": 0,
+   "dof": {
+    "focus": "sweetS",
+    "blur": 0.4
+   },
    "frameY": 0.0,
    "snap": {
     "t": 0.48,

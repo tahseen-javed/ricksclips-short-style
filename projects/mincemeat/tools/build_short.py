@@ -51,7 +51,7 @@ yard("BE", "dawn.png", "dawnfl.jpg"); yard("LD", "landing.png", "landfl.jpg"); y
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
 put("heroQ", "hero", pos("HQ", 0.0, 0.04, -3.0), 1.6); put("idQ", "idcard", pos("HQ", 3.8, 0.04, -2.9), 1.1); put("foolQ", "fooled", pos("HQ", -3.8, 0.04, -2.9), 1.2)
-put("sicS", "sicily", pos("SI", 0.0, 0.04, -3.0), 1.4); put("tankS", "tanks", pos("SI", -4.0, 0.04, -2.9), 1.0)
+put("sicS", "sicily", pos("SI", 0.0, 0.04, -3.0), 1.4); put("tankS", "tanks", pos("SI", -4.0, 0.04, -2.9), 1.4)
 human("monL", "montagu", pos("LN", -1.0, 0.04, -2.4), face="happy", h=1.5); human("chL", "cholm", pos("LN", 0.5, 0.04, -2.4), face="happy", h=1.5); put("bulbL", "bulb", pos("LN", 3.8, 0.04, -2.9), 1.4); put("idL", "idcard", pos("LN", -4.0, 0.04, -2.9), 1.1)
 put("lettD", "letters", pos("DS", 0.0, 0.04, -3.0), 1.3); put("tickD", "tickets", pos("DS", 3.8, 0.04, -2.9), 1.2); put("caseD", "case", pos("DS", -3.8, 0.04, -2.9), 1.3)
 put("subB", "sub", pos("SB", 0.0, 0.5, -3.0), 1.2); put("spainE", "spain", pos("BE", 0.0, 0.04, -3.0), 1.4)
@@ -121,22 +121,22 @@ s = S("fools the whole", "HQ", (-3.8, 0.8, -2.9), 6.0, 12, pitch=12, pitchTo=3);
 # ---- You see, the Allies want to invade Sicily, but Hitler is waiting there.
 s = crane("You see the", "SI", (0.0, 0.8, -3.0), 7.0, -20, 2, 36, 8); c = STOP(s, "c2"); hide(s, 0.25, c); act(s, rel(s, "Allies"), "sicS", shake=0.4)
 s = S("want to invade", "SI", (0.0, 0.9, -3.0), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="sicS", blur=0.5)); act(s, rel(s, "Sicily"), "sicS", pop=1.2, shake=0.5); snap(s, rel(s, "Sicily"), 9)
-s = S("but Hitler is", "SI", (-4.0, 0.7, -2.9), 5.6, -12, pitch=6, yawTo=0, zoom=-10); act(s, rel(s, "waiting"), "tankS", pop=1.15, shake=0.6)
+s = S("but Hitler is", "SI", (-4.0, 0.5, -2.9), 4.4, -12, pitch=6, yawTo=0, zoom=-10); act(s, rel(s, "waiting"), "tankS", pop=1.15, shake=0.6)
 # ---- So two British officers invent a hero and call him Major William Martin.
 s = crane("So two British", "LN", (-0.25, 0.8, -2.4), 7.0, 18, 0, 34, 8); T(s, "offc", at=rel(s, "British"), dy=0.37, wf=0.64); act(s, 0.1, "monL", face="happy"); cfx(s, rel(s, "officers"), "glint", "chL", 0.5)
 s = S("invent a hero", "LN", (3.8, 0.85, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="bulbL", blur=0.5)); act(s, rel(s, "invent"), "bulbL", pop=1.2, shake=0.5)
 s = S("call him Major", "LN", (-4.0, 0.75, -2.9), 5.6, 10, pitch=6, yawTo=-2, zoom=8); act(s, rel(s, "Martin"), "idL", pop=1.2, shake=0.5); snap(s, rel(s, "Martin"), 8)
 # ---- They fill his pockets with love letters and theater tickets, and chain secret plans to his wrist.
 s = crane("They fill his", "DS", (0.0, 0.8, -3.0), 6.8, -18, 2, 34, 8); act(s, 0.1, "lettD", shake=0.3)
-s = S("love letters", "DS", (0.0, 0.85, -3.0), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="lettD", blur=0.5)); act(s, rel(s, "love"), "lettD", pop=1.2, shake=0.5)
-s = S("theater tickets", "DS", (3.8, 0.8, -2.9), 5.6, -12, pitch=8, zoom=-10); act(s, 0.05, "tickD", pop=1.15, shake=0.4)
+s = S("love letters", "DS", (0.0, 0.45, -3.0), 5.0, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="lettD", blur=0.5)); act(s, rel(s, "love"), "lettD", pop=1.2, shake=0.5)
+s = S("theater tickets", "DS", (3.8, 0.6, -2.9), 5.6, -12, pitch=8, zoom=-10); act(s, 0.05, "tickD", pop=1.15, shake=0.4)
 s = S("and chain secret", "DS", (-3.8, 0.8, -2.9), 5.4, 12, pitch=6, yawTo=0, zoom=10, dof=dict(focus="caseD", blur=0.4)); act(s, rel(s, "secret"), "caseD", pop=1.2, shake=0.6); snap(s, rel(s, "secret"), 9)
 # ---- A submarine drops him into the sea near Spain.
 s = crane("A submarine drops", "SB", (0.0, 0.9, -3.0), 7.0, 20, 0, 30, 8); act(s, 0.1, "subB", shake=0.4)
 s = S("into the sea", "BE", (0.0, 0.85, -3.0), 5.8, -12, pitch=6, yawTo=4, zoom=6); act(s, rel(s, "Spain"), "spainE", pop=1.2, shake=0.5)
 # ---- Wait, the Germans believe every word, and move their tanks away from Sicily.
 s = S("Wait the Germans", "HQ", (-3.8, 0.8, -2.9), 6.0, -14, pitch=6, yawTo=-4, zoom=4); act(s, 0.05, "foolQ", shake=0.5); cfx(s, rel(s, "Germans"), "question", "foolQ", 0.6)
-s = S("believe every word", "MP", (3.8, 0.9, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="belM", blur=0.5)); act(s, rel(s, "every"), "belM", pop=1.2, shake=0.5); snap(s, rel(s, "every"), 9)
+s = S("believe every word", "MP", (3.8, 0.45, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="belM", blur=0.5)); act(s, rel(s, "every"), "belM", pop=1.2, shake=0.5); snap(s, rel(s, "every"), 9)
 s = crane("and move their", "MP", (0.0, 0.8, -3.0), 6.8, -18, 2, 34, 8); act(s, rel(s, "tanks"), "maptM", face="moved", pop=1.15, shake=0.5)
 s = S("away from Sicily", "MP", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="map", title="AWAY FROM SICILY", items=["SICILY", "GREECE"]))
 # ---- Then the Allies land, and the invasion succeeds.
@@ -144,7 +144,7 @@ s = crane("Then the Allies", "LD", (0.0, 0.8, -3.0), 7.0, 18, 0, 34, 8); act(s, 
 s = S("and the invasion", "LD", (3.8, 0.85, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="winL", blur=0.5)); act(s, rel(s, "succeeds"), "winL", pop=1.25, shake=0.6); snap(s, rel(s, "succeeds"), 9)
 # ---- The truth is he never lived. One poor stranger saved thousands of lives.
 s = S("The truth is", "GR", (0.0, 0.85, -3.0), 6.4, 12, pitch=12, pitchTo=3); act(s, 0.05, "strG", shake=0.3)
-s = S("never lived", "GR", (-3.8, 0.8, -2.9), 5.2, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="neverG", blur=0.5)); act(s, rel(s, "never"), "neverG", pop=1.15, shake=0.5)
+s = S("never lived", "GR", (-3.8, 0.45, -2.9), 5.2, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="neverG", blur=0.5)); act(s, rel(s, "never"), "neverG", pop=1.15, shake=0.5)
 s = S("One poor stranger", "GR", (0.0, 0.9, -3.0), 5.6, -14, pitch=6, yawTo=-2, zoom=8); act(s, rel(s, "stranger"), "strG", pop=1.1, shake=0.3)
 s = S("saved thousands", "HQ", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroQ", face="reveal", shake=0.3); act(s, rel(s, "lives"), "heroQ", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
