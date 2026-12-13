@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate short.json (and the word-cued music) for video 48: Happy Birthday was once a song you had to pay to sing on screen.
+"""Generate short.json (and the word-cued music) for video 49: the Emu War (1932).
 usage: build_short.py <project folder>
-Seven sets 70 units apart: HK coral sunset rooftop party (hook + loop: the zipped, padlocked cake with a PAY TO SING tag; scratch-off StopperText),
-LV maple-amber Louisville street, CL mint 1893 classroom, VT navy-brass record vault, PR crimson red-carpet premiere, PZ lemon pizza parlor, CT slate courtroom.
-Shots 0.8-1.8 s, every neighbour a different move. Open loop: WHO CASHED IN? -> the music company, then the judge, then the cake sings free."""
+Six sets 70 units apart: HK lilac-peach dusk desert (hook + loop: a giant emu in front of an emu wall, a toy machine gun; balloon-inflate
+StopperText), FM cobalt-sky wheat farm, CP teal-morning army camp, RN tangerine red-earth plain, MT navy lantern tent, NW plum newsroom.
+Shots 0.7-2 s, every neighbour a different move. Open loop: WHO WON? -> the army retreats, the emus still watch the desert."""
 import json, os, sys, subprocess, math
 import scene_base as base
 from scene_base import *
 
-base.X.clear(); base.X.update(HK=0, LV=70, CL=140, VT=210, PR=280, PZ=350, CT=420)
+base.X.clear(); base.X.update(HK=0, FM=70, CP=140, RN=210, MT=280, NW=350)
 DURATION = round(WORDS["words"][-1]["t1"] + 0.25, 2)       # the video ends 0.25 s after the last spoken word (loop)
 HERE = os.path.dirname(os.path.abspath(__file__)); PARK = base.PARK
 ASP = json.load(open(os.path.join(P, "aspect.json")))
@@ -45,23 +45,17 @@ def yard(loc, img, floor, w=16, rep=(8, 8)):
     plane(loc, img, 0, -0.2, -6.5, w, round(w * 1100 / 2400, 3)); box(loc, 0, 0, -1, [w, 0.04, 12], texture=floor, repeat=list(rep))
 
 
-yard("HK", "roof.png", "roofl.jpg"); box("HK", 0.0, 0.0, -3.0, [1.9, 0.42, 1.1], color="#8f5bff")
-yard("LV", "street.png", "streetfl.jpg")
-yard("CL", "mintroom.png", "mintfl.jpg")
-yard("VT", "vault.png", "vaultfl.jpg")
-yard("PR", "carpet.png", "carpetfl.jpg")
-yard("PZ", "pizza.png", "pizzafl.jpg")
-yard("CT", "marble.png", "marblefl.jpg")
+yard("HK", "dusk.png", "dunefl.jpg"); yard("FM", "farm.png", "farmfl.jpg"); yard("CP", "camp.png", "campfl.jpg")
+yard("RN", "plain.png", "plainfl.jpg"); yard("MT", "tent.png", "tentfl.jpg"); yard("NW", "news.png", "newsfl.jpg")
 
 # ================================================================== CHARACTERS (cards + background decor carry "_" in the id: not frame-checked; hero props are)
-put("heroH", "hero", pos("HK", 0.0, 0.44, -3.0), 1.65); put("reelH", "reel", pos("HK", -4.2, 0.04, -2.9), 1.3); put("catH", "cat", pos("HK", 4.2, 0.04, -2.9), 1.4)
-human("juneL", "june", pos("LV", -1.5, 0.04, -2.4), face="happy", h=1.5); human("mayL", "may", pos("LV", -0.3, 0.04, -2.4), face="happy", h=1.5)
-put("lampL", "lamp", pos("LV", 3.0, 0.04, -2.9), 1.7); put("calL", "cal", pos("LV", -4.4, 0.04, -2.9), 1.3)
-put("bellC", "bell", pos("CL", 0.0, 0.04, -3.0), 1.4)
-human("vanceV", "vance", pos("VT", -0.9, 0.04, -2.4), face="happy", h=1.5); put("deedV", "deed", pos("VT", 2.8, 0.04, -2.9), 1.5); put("mbagV", "mbag", pos("VT", -4.0, 0.04, -2.9), 1.4)
-put("tillP", "till", pos("PR", 0.0, 0.04, -3.0), 1.4); put("crowdP", "crowd", pos("PR", 4.2, 0.04, -3.0), 1.45)
-put("bandZ", "band", pos("PZ", 0.0, 0.04, -3.0), 1.3); put("tvZ", "tv", pos("PZ", 3.8, 0.04, -2.9), 1.3); put("piggyZ", "piggy", pos("PZ", -3.8, 0.04, -2.9), 1.2)
-human("roweT", "rowe", pos("CT", -0.9, 0.04, -2.4), face="happy", h=1.5); put("deedT", "deed", pos("CT", 2.8, 0.04, -2.9), 1.5)
+put("heroH", "hero", pos("HK", 0.0, 0.04, -3.0), 1.5); human("merH", "meredith", pos("HK", -3.6, 0.04, -2.4), face="happy", h=1.5); put("gunH", "gun", pos("HK", 3.8, 0.04, -2.9), 1.1); put("truckH", "truck", pos("HK", 7.4, 0.04, -2.9), 1.2)
+put("wheatF", "wheat", pos("FM", 0.2, 0.04, -3.0), 1.1); human("farmF", "farmer", pos("FM", -1.4, 0.04, -2.3), face="happy", h=1.5); put("flatF", "wheat", pos("FM", 3.8, 0.04, -2.9), 1.3); put("waF", "wasign", pos("FM", -4.2, 0.04, -2.9), 1.5)
+human("merC", "meredith", pos("CP", -0.9, 0.04, -2.4), face="happy", h=1.5); put("plateC", "mplate", pos("CP", 0.6, 0.04, -2.6), 0.8); put("cratesC", "crates", pos("CP", 4.0, 0.04, -2.9), 1.3)
+human("gunrC", "gunner", pos("CP", -4.6, 0.04, -2.4), face="happy", h=1.5); put("gunC", "gun", pos("CP", -3.2, 0.04, -2.6), 0.9)
+put("splitR", "split", pos("RN", 0.0, 0.04, -3.0), 1.3); put("herdR", "herd", pos("RN", -4.0, 0.04, -2.9), 1.3); put("speedR", "speedo", pos("RN", 4.0, 0.04, -2.9), 1.3)
+human("merM", "meredith", pos("MT", -0.9, 0.04, -2.4), face="shocked", h=1.5); put("calM", "cal", pos("MT", 0.9, 0.04, -2.7), 1.2); put("tallyM", "tally", pos("MT", -4.0, 0.04, -2.9), 1.4)
+put("paperN", "paper", pos("NW", 0.0, 0.04, -3.0), 1.5); put("medalN", "medal", pos("NW", 4.0, 0.04, -2.9), 1.5)
 # ================================================================== SHOTS
 SH = {c["id"]: c["height"] for c in chars}
 N_ = [0]; REQ = []; SNAPC = []; FXC = []; LOC = {}
@@ -107,54 +101,49 @@ def blink(s, who, t0, t1, step=0.3):
     while t < t1: act(s, round(t, 3), who, face="b" if k % 2 == 0 else "default"); t += step; k += 1
 
 
-HOOK = dict(anchor=(0.0, 1.2, -3.0), dist=6.0, yaw=-8, pitch=6)
-CAPX = dict(wordsPer=1, accent="#8f5bff", accentFrom=say("Send"), holdLast=True, accentWords=["happy", "birthday", "pay", "sing", "screen", "sisters", "louisville", "kentucky", "1893", "classroom", "good",
-            "morning", "company", "owned", "lyrics", "film", "fees", "sitcoms", "strange", "paying", "federal", "judge", "not", "valid", "14", "million", "friend", "worst", "free", "loud"])
-def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a scratch-off ticket plate, re-placed in every hook shot, a gold coin scratches the new line free
+HOOK = dict(anchor=(0.0, 1.05, -3.0), dist=6.2, yaw=-8, pitch=6)
+CAPX = dict(wordsPer=1, accent="#19c3ff", accentFrom=say("So the army's"), holdLast=True, accentWords=["1932", "army", "major", "machine", "guns", "desert", "twenty", "thousand", "emus", "giant", "birds", "wheat",
+            "western", "australia", "meredith", "bullets", "split", "sprint", "thirty", "gunners", "fire", "running", "worse", "month", "fewer", "retreats", "newspapers", "laugh", "toughest", "enemy", "flock", "watching"])
+def STOP(s, face, at=0.0, k=None, shake=None):                 # StopperText: a balloon plate, re-placed in every hook shot, inflated by face
     cid = T(s, "stop", at=at, dy=0.35, wf=0.62, hf=0.24); act(s, at, cid, face=face)
     if k: act(s, at, cid, pop=k)
     if shake: act(s, at, cid, shake=shake)
     return cid
-def SCR(s, c, t0, pre):                                        # silver foil covers the plate, the coin scrapes it away in three passes, the clean line pops
-    act(s, t0, c, face=pre + "0", shake=0.3); act(s, t0 + 0.1, c, face=pre + "1"); act(s, t0 + 0.2, c, face=pre + "2"); act(s, t0 + 0.32, c, face=pre, pop=1.15)
-# ---- Happy Birthday was once a song you had to pay to sing on screen.
+def INF(s, c, t0, pre):                                        # balloon inflate: squeezed small -> stretched overshoot -> settled with shines
+    act(s, t0, c, face=pre + "0"); act(s, t0 + 0.1, c, face=pre + "1", shake=0.4); act(s, t0 + 0.24, c, face=pre + "2", pop=1.12)
+# ---- In 1932, an army major marches machine guns into the desert to fight twenty thousand emus.
 s = S("0", "HK", zoom=10, **HOOK); c = STOP(s, "default", 0.0, k=1.2, shake=0.2); act(s, 0.0, "heroH", shake=0.4)
-s = S("once a", "HK", (0.0, 1.2, -3.0), 5.6, 12, pitch=6, yawTo=2, zoom=4, type="macro", dof=dict(focus="heroH", blur=0.4)); c = STOP(s, "default"); act(s, 0.05, "heroH", pop=1.15, shake=0.5); snap(s, 0.05, 10)
-s = S("pay to sing", "HK", (0.15, 1.15, -3.0), 5.2, -10, pitch=4, zoom=12, type="macro", dof=dict(focus="heroH", blur=0.5)); c = STOP(s, "default"); SCR(s, c, 0.1, "b"); act(s, rel(s, "sing"), "heroH", shake=0.6)
-s = S("on screen", "HK", (-4.2, 0.85, -2.9), 5.6, 8, pitch=6, yawTo=-2, zoom=8); c = STOP(s, "b"); act(s, 0.05, "reelH", pop=1.2, shake=0.5)
-# ---- The tune came from two sisters in Louisville, Kentucky, back in 1893.
-s = crane("The tune", "LV", (-0.9, 0.8, -2.4), 6.8, -18, 2, 34, 8); c = STOP(s, "b"); SCR(s, c, 0.25, "c"); ft(s, "juneL", ["happy", "shocked", "happy"]); ft(s, "mayL", ["shocked", "happy", "happy"])
-s = S("two sisters", "LV", (-0.9, 0.85, -2.4), 5.8, 14, pitch=6, yawTo=4, zoom=6); T(s, "twoc", at=0.05, dy=0.37, wf=0.6); ft(s, "juneL", ["shocked", "happy"]); ft(s, "mayL", ["happy", "shocked"])
-s = S("Louisville", "LV", (3.0, 1.0, -2.9), 5.8, -8, pitch=6, zoom=10, type="macro", dof=dict(focus="lampL", blur=0.5)); act(s, 0.05, "lampL", pop=1.2, shake=0.5)
-s = S("back in", "LV", (-4.4, 0.85, -2.9), 5.4, 10, pitch=6, zoom=-10); act(s, rel(s, "1893"), "calL", face="slam", pop=1.25, shake=0.7); snap(s, rel(s, "1893"), 9)
-# ---- It started as a classroom song called Good Morning to All.
-s = S("It started", "CL", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="timeline", title="THE TUNE", items=["1893", "CLASSROOM SONG"]))
-s = S("called Good", "CL", (0.0, 0.9, -3.0), 5.8, -12, pitch=6, yawTo=-2, zoom=10, dof=dict(focus="bellC", blur=0.4)); act(s, rel(s, "Good"), "bellC", face="write", pop=1.2, shake=0.5)
-# ---- You see, a music company claimed it owned the birthday lyrics.
-s = crane("You see", "VT", (-0.5, 0.8, -2.4), 6.6, 18, 0, 34, 8); ft(s, "vanceV", ["happy", "shocked", "happy"])
-s = S("claimed", "VT", (2.8, 0.95, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="deedV", blur=0.5)); act(s, rel(s, "owned"), "deedV", face="owned", pop=1.25, shake=0.6); snap(s, rel(s, "owned"), 9)
-s = S("birthday lyrics", "VT", (2.8, 0.9, -2.9), 6.0, 12, pitch=8, zoom=-10); act(s, rel(s, "lyrics"), "deedV", shake=0.4)
-# ---- Film studios paid fees to use them.
-s = crane("Film studios", "PR", (0.0, 0.8, -3.0), 6.8, -18, 2, 34, 8); act(s, 0.0, "tillP", shake=0.3)
-s = S("fees", "PR", (0.0, 0.95, -3.0), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="tillP", blur=0.5)); act(s, 0.05, "tillP", face="paid", pop=1.25, shake=0.6)
-# ---- Restaurants and sitcoms invented strange new birthday songs to avoid paying.
-s = crane("Restaurants", "PZ", (0.0, 0.8, -3.0), 7.0, 18, 0, 34, 8); act(s, 0.0, "bandZ", shake=0.3)
-s = S("invented", "PZ", (0.0, 0.9, -3.0), 5.6, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="bandZ", blur=0.5)); act(s, rel(s, "strange"), "bandZ", face="sing", pop=1.2, shake=0.6); snap(s, rel(s, "strange"), 9); cfx(s, rel(s, "new"), "question", "bandZ", 0.6)
-s = S("birthday songs", "PZ", (3.8, 0.85, -2.9), 5.8, 12, pitch=6, yawTo=4, zoom=8); act(s, 0.05, "tvZ", pop=1.2, shake=0.5)
-s = S("to avoid", "PZ", (-3.8, 0.8, -2.9), 5.6, -12, pitch=6, zoom=-10); T(s, "avoidc", at=rel(s, "avoid"), dy=0.37, wf=0.66); act(s, rel(s, "paying"), "piggyZ", face="shut", pop=1.2, shake=0.5)
-# ---- Then a federal judge ruled the claim was not valid.
-s = crane("Then a", "CT", (-0.5, 0.8, -2.4), 6.6, -18, 2, 34, 8); T(s, "judgec", at=rel(s, "federal"), dy=0.37, wf=0.6); ft(s, "roweT", ["happy", "shocked", "shocked"])
-s = S("ruled the", "CT", (2.8, 0.95, -2.9), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="deedT", blur=0.5)); act(s, rel(s, "not"), "deedT", face="void", pop=1.25, shake=0.7); snap(s, rel(s, "not"), 9)
-# ---- The company agreed to pay 14 million dollars.
-s = S("The company agreed", "VT", (-0.9, 0.85, -2.4), 6.0, -12, pitch=6, yawTo=-4, zoom=6); act(s, 0.0, "vanceV", face="shocked"); act(s, rel(s, "agreed"), "vanceV", pop=1.1, shake=0.4); cfx(s, rel(s, "agreed"), "sweat", "vanceV", 0.6)
-s = S("14 million", "VT", (-4.0, 0.6, -2.9), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="mbagV", blur=0.5)); act(s, 0.05, "mbagV", pop=1.25, shake=0.6)
-# ---- Send this to the friend who sings it worst.
-s = S("Send this", "HK", (4.2, 0.85, -2.9), 5.8, -14, pitch=6, yawTo=-4, zoom=10, dof=dict(focus="catH", blur=0.4)); act(s, rel(s, "friend"), "catH", pop=1.2, shake=0.5)
-s = S("who sings", "HK", (4.2, 0.95, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="catH", blur=0.5)); act(s, rel(s, "worst"), "catH", face="worst", pop=1.2, shake=0.6); snap(s, rel(s, "worst"), 9); T(s, "worstc", at=rel(s, "sings"), dy=0.37, wf=0.66)
-# ---- It is free now, so sing it loud, because Happy Birthday
-s = S("It is free", "HK", (0.0, 1.15, -3.0), 5.8, -10, pitch=6, yawTo=2, zoom=10); act(s, rel(s, "free"), "heroH", face="free", pop=1.25, shake=0.6); T(s, "freec", at=rel(s, "free"), dy=0.3, wf=0.4)
-s = crane("so sing", "PR", (4.2, 0.9, -3.0), 6.8, 18, 0, 30, 8); act(s, rel(s, "loud"), "crowdP", face="loud", pop=1.2, shake=0.5)
-s = S("because Happy", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroH", face="happy", shake=0.3); act(s, rel(s, "Happy"), "heroH", face="default", pop=1.1, shake=0.5)
+s = S("an army major", "HK", (-3.3, 1.0, -2.4), 6.6, 14, pitch=6, yawTo=4, zoom=4); c = STOP(s, "default"); go(s, 0.0, "merH", pos("HK", -3.0, 0.04, -2.4), 1.0); snap(s, rel(s, "major"), 8)
+s = S("machine guns into", "HK", (3.8, 0.75, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="gunH", blur=0.5)); c = STOP(s, "default"); INF(s, c, 0.0, "b"); act(s, 0.1, "gunH", face="fire", pop=1.15, shake=0.5)
+s = S("to fight twenty", "HK", (0.0, 1.05, -3.0), 5.6, 10, pitch=6, yawTo=-4, zoom=-10); c = STOP(s, "b2"); INF(s, c, rel(s, "emus") - 0.3, "c"); act(s, rel(s, "emus"), "heroH", face="laugh", pop=1.15, shake=0.5)
+# ---- You see, giant birds are flattening the wheat farms of Western Australia.
+s = crane("You see giant", "FM", (-0.4, 0.8, -2.6), 7.2, -20, 2, 36, 8); c = STOP(s, "c2"); hide(s, 0.25, c); ft(s, "farmF", ["happy", "shocked"])
+s = S("flattening the wheat", "FM", (3.8, 0.75, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="flatF", blur=0.5)); act(s, rel(s, "flattening"), "flatF", face="flat", pop=1.2, shake=0.6); snap(s, rel(s, "flattening"), 9)
+s = S("Western Australia", "FM", (-4.2, 0.9, -2.9), 6.2, -12, pitch=8, zoom=-10); act(s, 0.05, "waF", pop=1.15, shake=0.4)
+# ---- So Major Meredith arrives with two machine guns and ten thousand bullets.
+s = crane("So Major Meredith", "CP", (-0.05, 0.8, -2.5), 7.0, 18, 0, 34, 8); act(s, rel(s, "Meredith"), "plateC", pop=1.2, shake=0.5); act(s, 0.1, "merC", face="happy"); cfx(s, rel(s, "Meredith"), "glint", "merC", 0.5)
+s = S("two machine guns", "CP", (4.0, 0.8, -2.9), 5.4, -10, pitch=6, zoom=12, type="macro", dof=dict(focus="cratesC", blur=0.5)); act(s, rel(s, "machine"), "cratesC", pop=1.2, shake=0.5); snap(s, rel(s, "guns"), 9)
+s = S("ten thousand bullets", "CP", (0.0, 1.8, -2.4), 6.6, 0, zoom=8, pan=(-3, 0), type="cutaway", long=True, diagram=dict(kind="counter", title="BULLETS", items=["10,000"]))
+# ---- But the emus split into tiny groups and sprint away at thirty miles an hour.
+s = crane("But the emus", "RN", (0.0, 0.8, -3.0), 7.0, -18, 2, 36, 8); act(s, 0.1, "splitR", shake=0.3)
+s = S("split into tiny", "RN", (0.0, 0.85, -3.0), 5.4, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="splitR", blur=0.5)); act(s, rel(s, "split"), "splitR", pop=1.2, shake=0.6)
+s = S("sprint away", "RN", (-4.0, 0.8, -2.9), 6.0, -14, pitch=6, yawTo=-4, zoom=4, pan=(8, 0)); act(s, 0.05, "herdR", pop=1.15, shake=0.5)
+s = S("thirty miles", "RN", (4.0, 0.8, -2.9), 5.2, 8, pitch=6, zoom=12, type="macro", dof=dict(focus="speedR", blur=0.5)); act(s, rel(s, "thirty"), "speedR", pop=1.2, shake=0.6); snap(s, rel(s, "thirty"), 9)
+# ---- The gunners fire, and the birds just keep running.
+s = S("The gunners fire", "CP", (-3.85, 0.8, -2.5), 6.8, 14, pitch=6, yawTo=4, zoom=4); act(s, rel(s, "fire"), "gunC", face="fire", shake=0.5); ft(s, "gunrC", ["happy", "shocked"]); T(s, "gunc", at=0.1, dy=0.37, wf=0.6)
+s = S("the birds just", "RN", (-4.0, 0.85, -2.9), 6.4, 12, pitch=14, pitchTo=3); act(s, rel(s, "running"), "herdR", shake=0.6); cfx(s, rel(s, "running"), "speed", "herdR", 0.6)
+# ---- Wait, it gets worse. After a month, fewer than a thousand birds are down.
+s = S("Wait it gets", "MT", (0.0, 0.8, -2.5), 7.0, -14, pitch=6, yawTo=-4, zoom=4); ft(s, "merM", ["happy", "shocked"]); cfx(s, rel(s, "gets"), "sweat", "merM", 0.6); act(s, rel(s, "month"), "calM", pop=1.25, shake=0.6); snap(s, rel(s, "month"), 8)
+s = S("fewer than a", "MT", (-4.0, 0.9, -2.9), 6.0, -10, pitch=6, zoom=10, dof=dict(focus="tallyM", blur=0.4)); act(s, 0.05, "tallyM", pop=1.15, shake=0.4)
+s = S("birds are down", "MT", (-4.0, 0.75, -2.9), 5.2, 12, pitch=8, zoom=-10, type="macro", dof=dict(focus="tallyM", blur=0.5)); act(s, rel(s, "down"), "tallyM", shake=0.5)
+# ---- The army quietly retreats, and the newspapers laugh.
+s = S("The army quietly", "HK", (7.4, 0.75, -2.9), 6.2, -12, pitch=6, yawTo=0, zoom=4, pan=(-8, 0)); act(s, 0.05, "truckH", shake=0.4); T(s, "retc", at=rel(s, "retreats"), dy=0.37, wf=0.62)
+s = S("the newspapers laugh", "NW", (0.0, 0.9, -3.0), 5.8, 12, pitch=6, yawTo=-2, zoom=10, dof=dict(focus="paperN", blur=0.4)); act(s, rel(s, "laugh"), "paperN", pop=1.2, shake=0.6)
+# ---- So the army's toughest enemy is a flock of birds, and they are still watching the desert.
+s = crane("So the army's", "NW", (4.0, 0.8, -2.9), 6.6, -18, 2, 34, 8); act(s, 0.1, "medalN", shake=0.3)
+s = S("toughest enemy", "NW", (4.0, 0.95, -2.9), 5.2, 10, pitch=6, zoom=12, type="macro", dof=dict(focus="medalN", blur=0.5)); act(s, rel(s, "toughest"), "medalN", pop=1.2, shake=0.6); snap(s, rel(s, "toughest"), 9)
+s = S("a flock of", "RN", (-4.0, 0.8, -2.9), 6.6, -16, pitch=6, yawTo=-6, zoom=6); act(s, rel(s, "flock"), "herdR", pop=1.15, shake=0.4); T(s, "flockc", at=rel(s, "flock"), dy=0.37, wf=0.6)
+s = S("and they are", "HK", HOOK["anchor"], round(HOOK["dist"] * 0.9, 3), HOOK["yaw"], pitch=HOOK["pitch"], zoom=-10, pan=(0, 0)); s.pop("out"); s.pop("outDur"); act(s, 0.0, "heroH", face="default", shake=0.3); act(s, rel(s, "desert"), "heroH", face="default", pop=1.1, shake=0.5)
 for s in shots: s.setdefault("frameY", 0.0)
 
 starts = [0.0 if s["start"] == 0 else say(s["_phrase"]) for s in shots]
@@ -202,8 +191,8 @@ for s in shots:
             prev = seq[j % len(seq)]; j += 1; act(s, round(i * 0.55, 3), who, face=prev)
 # ---- atmosphere by set: dust + rays by day, bokeh by night / dawn
 D_ = lambda c=22: dict(count=c, size=1.0, drift=1.0); BK = lambda a=0.3: dict(count=12, size=1.0, alpha=a)
-ATM = dict(HK=dict(dust=D_(22), rays=dict(angle=14, intensity=0.7)), LV=dict(dust=D_(26), rays=dict(angle=22, intensity=0.8)), CL=dict(dust=D_(20), rays=dict(angle=18, intensity=0.6)), VT=dict(bokeh=BK(0.55), rays=dict(angle=20, intensity=0.5)),
-           PR=dict(bokeh=BK(0.6), rays=dict(angle=12, intensity=0.6)), PZ=dict(dust=D_(18), rays=dict(angle=16, intensity=0.5)), CT=dict(dust=D_(20), rays=dict(angle=24, intensity=0.7)))
+ATM = dict(HK=dict(dust=D_(24), rays=dict(angle=14, intensity=0.6)), FM=dict(dust=D_(22), rays=dict(angle=22, intensity=0.7)), CP=dict(dust=D_(20), rays=dict(angle=18, intensity=0.6)), RN=dict(dust=D_(30), rays=dict(angle=12, intensity=0.8)),
+           MT=dict(bokeh=BK(0.55), rays=dict(angle=20, intensity=0.4)), NW=dict(bokeh=BK(0.5), rays=dict(angle=16, intensity=0.5)))
 for s in shots:
     if s.get("type") != "cutaway": s["atmos"] = ATM[LOC[id(s)]]
 
@@ -289,30 +278,29 @@ for (s, at, cid, name, dy, dx, dz, wf, hf, c) in REQ:
     c["height"] = round(h, 3); SH[cid] = c["height"]; card(s, at, cid, dy, dx, dz); RECT[cid] = (s, at, 0.5 + dx - wfr / 2, 0.5 - dy - hfr / 2, 0.5 + dx + wfr / 2, 0.5 - dy + hfr / 2)
 
 # ================================================================== SPEC
-MOOD = dict(HK="roof", LV="street", CL="classroom", VT="vault", PR="premiere", PZ="pizza", CT="court")
-light, cur = [{"t": 0, "mood": "roof"}], "roof"
+MOOD = dict(HK="dusk", FM="farm", CP="camp", RN="plain", MT="tent", NW="news")
+light, cur = [{"t": 0, "mood": "dusk"}], "dusk"
 for k, s in enumerate(shots):
     m = MOOD[LOC[id(s)]]
     if m != cur and s.get("type") != "cutaway": light.append({"t": round(max(0.0, starts[k] - 0.2), 3), "mood": m, "fade": 0.4}); cur = m
 spec = {
     "fps": 30, "audio": {"voice": "audio/voice.mp3", "music": "audio/music.mp3", "musicDb": -11},
     "words": "audio/words.json", "captions": CAPX, "font": "fonts/Montserrat-ExtraBold.ttf", "contactShadow": 0.6, "seed": 22,
-    "moods": {"roof": {"sun": {"azimuth": 200, "elevation": 26, "color": "#ffe0c8", "intensity": 2.5}, "sky": {"top": "#ff6e6e", "horizon": "#ffbe6e"}, "fill": {"sky": "#fff2ea", "ground": "#7a3448", "intensity": 2.0}},
-              "street": {"sun": {"azimuth": 170, "elevation": 32, "color": "#fff0d0", "intensity": 2.5}, "sky": {"top": "#ff9a50", "horizon": "#ffe2aa"}, "fill": {"sky": "#fff6e6", "ground": "#6a4028", "intensity": 2.0}},
-              "classroom": {"sun": {"azimuth": 150, "elevation": 40, "color": "#f6fff6", "intensity": 2.3}, "sky": {"top": "#3aa888", "horizon": "#c8f0dc"}, "fill": {"sky": "#f4fff8", "ground": "#2a6a54", "intensity": 1.9}},
-              "vault": {"sun": {"azimuth": 180, "elevation": 38, "color": "#fff0d8", "intensity": 2.6}, "sky": {"top": "#28327a", "horizon": "#6a6ec0"}, "fill": {"sky": "#f2f0ff", "ground": "#2a2a64", "intensity": 2.5}},
-              "premiere": {"sun": {"azimuth": 160, "elevation": 36, "color": "#fff0e0", "intensity": 2.6}, "sky": {"top": "#8a1438", "horizon": "#e05a6a"}, "fill": {"sky": "#fff0f0", "ground": "#5a1428", "intensity": 2.4}},
-              "pizza": {"sun": {"azimuth": 150, "elevation": 40, "color": "#fffaf0", "intensity": 2.2}, "sky": {"top": "#e8b830", "horizon": "#fff0b0"}, "fill": {"sky": "#fffaf0", "ground": "#8a5a20", "intensity": 1.7}},
-              "court": {"sun": {"azimuth": 170, "elevation": 38, "color": "#f4f6ff", "intensity": 2.5}, "sky": {"top": "#3c5082", "horizon": "#a0b4dc"}, "fill": {"sky": "#f4f6ff", "ground": "#2a3460", "intensity": 2.2}}},
+    "moods": {"dusk": {"sun": {"azimuth": 200, "elevation": 22, "color": "#ffd6a8", "intensity": 2.4}, "sky": {"top": "#78589e", "horizon": "#ffaa78"}, "fill": {"sky": "#fff0ec", "ground": "#6a3040", "intensity": 2.0}},
+              "farm": {"sun": {"azimuth": 160, "elevation": 38, "color": "#fff4dc", "intensity": 2.3}, "sky": {"top": "#285ac8", "horizon": "#96c8ff"}, "fill": {"sky": "#f6faff", "ground": "#6a5020", "intensity": 1.8}},
+              "camp": {"sun": {"azimuth": 170, "elevation": 36, "color": "#f4fff0", "intensity": 2.4}, "sky": {"top": "#1e7882", "horizon": "#aadcc8"}, "fill": {"sky": "#f0fff8", "ground": "#3a4a2a", "intensity": 2.0}},
+              "plain": {"sun": {"azimuth": 200, "elevation": 26, "color": "#ffd6a8", "intensity": 2.4}, "sky": {"top": "#f06e28", "horizon": "#ffc878"}, "fill": {"sky": "#fff0e0", "ground": "#6a2a1a", "intensity": 1.9}},
+              "tent": {"sun": {"azimuth": 180, "elevation": 38, "color": "#ffe6b0", "intensity": 2.6}, "sky": {"top": "#141e46", "horizon": "#3c468c"}, "fill": {"sky": "#f0eeff", "ground": "#2a2a50", "intensity": 2.5}},
+              "news": {"sun": {"azimuth": 170, "elevation": 36, "color": "#ffe8d0", "intensity": 2.5}, "sky": {"top": "#461e46", "horizon": "#a05078"}, "fill": {"sky": "#fff0f6", "ground": "#4a2040", "intensity": 2.3}}},
     "lighting": light, "ground": {"texture": TEX + "pave.jpg", "repeat": [175, 175], "size": 1400},
     "backdrop": {"image": "bg/sky.jpg", "blur": 4}, "ink": {"set": 4},
-    "fxLook": {"ink": "#271925", "accent": "#8f5bff", "paper": ["#b8a0f0", "#a48ae0"], "dofPx": 8, "particle": "#fff6ee", "bokehColor": "#c8a0ff", "ray": "#fff4e8", "raySide": -1},
+    "fxLook": {"ink": "#271925", "accent": "#19c3ff", "paper": ["#6fb8d8", "#5aa4c6"], "dofPx": 8, "particle": "#fff4e8", "bokehColor": "#ffd27a", "ray": "#fff0dc", "raySide": 1},
     "fx": FX, "characters": chars, "props": props, "shots": shots, "end": DURATION,
 }
 
 # ---- music + effects synthesised to the word timings: full energy from frame 1
-CUE = dict(yousee="You see", then="Then a", send="Send", pay="pay#1", screen="screen", tune="tune", sisters="sisters", louisville="Louisville", y1893="1893", classroom="classroom", good="Good", owned="owned", fees="fees",
-           sitcoms="sitcoms", strange="strange", paying="paying", federal="federal", notv="not", n14="14", friend="friend", worst="worst", free="free", loud="loud")
+CUE = dict(yousee="You see", wait="Wait it gets", army="The army quietly", y1932="1932", guns="machine guns#1", emus="emus#1", flattening="flattening", australia="Australia", meredith="Meredith", bullets="bullets",
+           split="split", sprint="sprint", thirty="thirty", fire="fire", running="running", worse="worse", month="month", down="down", retreats="retreats", laugh="laugh", toughest="toughest", flock="flock", watching="watching")
 CUE.update({"s%02d" % k: x["_phrase"] for k, x in enumerate(shots) if x["_phrase"] != "0"})
 cues = {k: say(v) for k, v in CUE.items()}; cues["end"] = DURATION
 cp, wav = os.path.join(P, "audio", "cues.json"), os.path.join(P, "audio", "music.wav")

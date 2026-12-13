@@ -4,6 +4,7 @@ import math
 import numpy as np
 from PIL import Image
 from b41_assets import *
+from assets_base import bez
 import b41_assets as B41
 from b41_assets import _word, _paste, _plate
 from v41_assets import _layout
@@ -13,11 +14,11 @@ def _h(lines, h): return h or (300 if len(lines) == 1 else 470)
 
 
 def inflate(lines, k, face, side, plate, rim, w=1000, h=None, puff=(255, 255, 255, 255)):
-    """balloon inflate: k=0 small, squeezed letters (55 %), k=1 overshoot (114 %, wide) with puff lines, k=2 settled (100 %) with balloon shines"""
-    h = _h(lines, h); d = _plate(w, h, plate, rim); sc = (0.55, 1.14, 1.0)[k]
+    """balloon inflate: k=0 small, squeezed letters (55 %), k=1 overshoot (stretched 112 % tall) with puff lines, k=2 settled (100 %) with balloon shines"""
+    h = _h(lines, h); d = _plate(w, h, plate, rim); sc = (0.55, 1.0, 1.0)[k]
     for kk, j, tok, sz, cx, cy in _layout(lines, w, h):
         im = _word(tok, max(24, int(sz * sc)), face, side)
-        if k == 1: im = im.resize((int(im.width * 1.05), int(im.height * 0.93)))
+        if k == 1: im = im.resize((im.width, int(im.height * 1.12)))
         _paste(d, im, cx, cy)
         if k == 2:
             f = sz / 140.0; d.ellipse(cx - 26 * f * len(tok) / 2, cy - 34 * f, 12 * f, 7 * f, fill=(255, 255, 255, 190))

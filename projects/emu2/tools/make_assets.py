@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Assets for video 48 (Script 4, a fresh look for the same narration as video 44): Happy Birthday was once a song you had to pay to sing on
-screen. World (new palette): coral-tangerine sunset rooftop party (hook + loop), maple-amber Louisville street, mint 1893 classroom, navy-brass
-record vault, crimson-gold red-carpet premiere, lemon-checker pizza parlor, slate-blue marble courtroom. Accent electric violet #8f5bff.
-Cast (new): June (auburn curls, boater, teal frock) and May (black bob, straw hat, coral polka dress) - the two sisters; Mr. Vance the
-music boss (grey slick hair, derby, violet suit); Judge Rowe (bald, specs, black robe). Hero = a pink birthday cake whose mouth is zipped
-shut with a padlock and a PAY TO SING tag (free: the lock pops, it sings).
+"""Assets for video 49: the Emu War (1932: an army major marches machine guns into the desert to fight twenty thousand emus; the birds
+flatten the wheat farms of Western Australia; Major Meredith, two machine guns, ten thousand bullets; the emus split into tiny groups and
+sprint away at thirty miles an hour; after a month fewer than a thousand are down; the army quietly retreats, the newspapers laugh).
+World (new palette): lilac-peach dusk desert with red dunes (hook + loop), cobalt-sky golden wheat farm, teal-morning olive army camp,
+tangerine red-earth chase plain, navy lantern-lit tent, plum newsroom. Accent electric cyan #19c3ff.
+Cast (new): Major Meredith (slick hair, moustache, slouch hat, khaki), the gunner (ginger curls, garrison cap, olive tunic), the farmer
+(blonde bob, straw hat, denim dungarees). Hero = a giant smug emu in front of an emu wall, facing a toy machine gun.
 usage: make_assets.py <project> <font>"""
 import os, math
 import numpy as np
@@ -14,209 +15,184 @@ from assets_base import bez
 import gimli_assets as G
 import catseyes_assets as CE
 import mco_assets as M
-from b41_assets import *
+from v50_assets import *
 from pd_assets import eyes as peyes
 
 ROOT = B.ROOT
-VIO, CORAL, TANG, GOLD, MINT, NAVYV, CRIM, LEMON, SLATE, PINKC, CREAMC, TEALF = (143, 91, 255, 255), (255, 120, 100, 255), (255, 150, 60, 255), (255, 200, 50, 255), (130, 220, 180, 255), (30, 40, 90, 255), (200, 30, 60, 255), (255, 230, 110, 255), (80, 100, 140, 255), (255, 170, 200, 255), (255, 246, 232, 255), (40, 160, 150, 255)
+CYA, KHK, OLV, RED, WHEAT, DUNE, BLK, BRN, GRY = (25, 195, 255, 255), (190, 160, 100, 255), (110, 120, 60, 255), (220, 60, 50, 255), (244, 200, 80, 255), (200, 96, 72, 255), (34, 32, 44, 255), (130, 84, 50, 255), (150, 150, 160, 255)
 LA.NEW.update({
-    'june': dict(sk=0, style='curly', hair=(170, 80, 40, 255), suit=TEALF, shade=(30, 130, 122, 255), body='frock', acc=GOLD, xhat='boater', hatc=(240, 220, 160, 255)),
-    'may': dict(sk=1, style='bob', band=VIO, hair=(40, 30, 30, 255), suit=CORAL, shade=(220, 96, 80, 255), body='polka', acc=WT, xhat='straw', hatc=(250, 230, 150, 255)),
-    'vance': dict(sk=2, style='slick', hair=(170, 170, 180, 255), suit=(90, 60, 160, 255), shade=(70, 46, 130, 255), body='suit', acc=GOLD, tie=GOLD, add=('stache',), stachec=(170, 170, 180, 255), xhat='derby', hatc=(40, 30, 50, 255)),
-    'rowe': dict(sk=0, style='bald', hair=(240, 240, 244, 255), suit=(34, 30, 44, 255), shade=(24, 20, 34, 255), body='robe', acc=WT, add=('specs',)),
+    'meredith': dict(sk=1, style='slick', hair=(60, 40, 30, 255), suit=KHK, shade=(150, 124, 76, 255), body='khaki', acc=RED, add=('stache',), stachec=(60, 40, 30, 255), xhat='slouch', hatc=(150, 120, 70, 255)),
+    'gunner': dict(sk=2, style='curly', hair=(220, 110, 50, 255), suit=OLV, shade=(90, 98, 50, 255), body='tunic', acc=(240, 200, 80, 255), xhat='garrison', hatc=(96, 104, 52, 255)),
+    'farmer': dict(sk=0, style='bob', hair=(250, 210, 110, 255), suit=(70, 110, 200, 255), shade=(50, 86, 170, 255), body='dung', acc=(255, 200, 60, 255), xhat='straw', hatc=(240, 200, 110, 255), band=RED),
 })
 
 
-def notev(d, cx, cy, s, col):                                # a small music note
-    d.ellipse(cx, cy, 46 * s, 36 * s, fill=col, outline=LINE, width=int(8 * s) + 2); d.rect(cx + 30 * s, cy - 150 * s, cx + 46 * s, cy, LINE); d.poly([(cx + 46 * s, cy - 150 * s), (cx + 110 * s, cy - 110 * s), (cx + 46 * s, cy - 100 * s)], fill=LINE)
+def tgun(d, cx, cy, s, fire=False):                           # chunky toy machine gun on a tripod with an ammo belt (fire: cork puffs + confetti)
+    d.stroke([(cx, cy + 80 * s), (cx - 160 * s, cy + 330 * s)], BLK, int(26 * s) + 2); d.stroke([(cx, cy + 80 * s), (cx + 160 * s, cy + 330 * s)], BLK, int(26 * s) + 2); d.stroke([(cx, cy + 80 * s), (cx, cy + 340 * s)], BLK, int(26 * s) + 2)
+    d.rrect(cx - 260 * s, cy - 40 * s, cx + 200 * s, cy + 100 * s, 40 * s, fill=OLV, outline=LINE, width=int(14 * s) + 2); d.rrect(cx + 180 * s, cy - 6 * s, cx + 480 * s, cy + 50 * s, 20 * s, fill=(70, 76, 60, 255), outline=LINE, width=int(12 * s) + 2)
+    [d.rect(cx + (200 + k * 50) * s, cy - 10 * s, cx + (220 + k * 50) * s, cy + 54 * s, (40, 44, 36, 255)) for k in range(5)]; d.ellipse(cx - 120 * s, cy - 10 * s, 70 * s, 20 * s, fill=(255, 255, 255, 80))
+    for k in range(6): x = cx - 260 * s - k * 40 * s; d.rrect(x - 16 * s, cy + 60 * s + k * 30 * s, x + 16 * s, cy + 120 * s + k * 30 * s, 8 * s, fill=(230, 180, 60, 255), outline=LINE, width=int(6 * s) + 2)
+    if fire:
+        for k, c in enumerate((CYA, (255, 90, 160, 255), WHEAT, (120, 230, 90, 255))): d.ellipse(cx + (560 + k * 70) * s, cy + 20 * s + (k % 2) * 60 * s - 40 * s, 50 * s, 50 * s, fill=(255, 255, 255, 230), outline=LINE, width=int(6 * s) + 2); d.dot(cx + (600 + k * 80) * s, cy - 80 * s + k * 50 * s, 14 * s, c)
 
 
-def cake(d, cx, cy, s, face='default'):                      # two-tier pink cake with candles and a face; default: zipped mouth + padlock
-    d.rrect(cx - 420 * s, cy - 40 * s, cx + 420 * s, cy + 300 * s, 60 * s, fill=PINKC, outline=LINE, width=int(14 * s) + 2); d.rrect(cx - 280 * s, cy - 300 * s, cx + 280 * s, cy - 20 * s, 50 * s, fill=CREAMC, outline=LINE, width=int(14 * s) + 2)
-    d.stroke(bez((cx - 420 * s, cy + 10 * s), (cx - 200 * s, cy + 110 * s), (cx + 200 * s, cy - 50 * s), (cx + 420 * s, cy + 40 * s)), CREAMC, int(36 * s)); [d.dot(cx + a * s, cy - 300 * s + 6, 16 * s, c) for a, c in ((-200, VIO), (-60, GOLD), (80, MINT), (220, CORAL))]
-    for k, a in enumerate((-160, 0, 160)): d.rrect(cx + a * s - 22 * s, cy - 470 * s, cx + a * s + 22 * s, cy - 300 * s, 10 * s, fill=(VIO, MINT, GOLD)[k], outline=LINE, width=int(8 * s) + 2); d.ellipse(cx + a * s, cy - 510 * s, 22 * s, 40 * s, fill=TANG, outline=LINE, width=int(6 * s) + 1)
-    peyes(d, cx, cy - 180 * s, 1.0 * s, 'shocked' if face == 'default' else 'happy')
-    if face == 'default':
-        d.rrect(cx - 220 * s, cy + 100 * s, cx + 220 * s, cy + 150 * s, 20 * s, fill=(200, 200, 214, 255), outline=LINE, width=int(8 * s) + 2); [d.stroke([(cx + x * s, cy + 104 * s), (cx + x * s, cy + 146 * s)], LINE, int(5 * s) + 1) for x in range(-200, 220, 30)]
-        d.rrect(cx + 140 * s, cy + 140 * s, cx + 300 * s, cy + 290 * s, 24 * s, fill=GOLD, outline=LINE, width=int(10 * s) + 2); d.arc(cx + 220 * s, cy + 140 * s, 56 * s, 70 * s, 180, 360, LINE, int(18 * s))
-    else: d.chord(cx, cy + 110 * s, 150 * s, 110 * s, 0, 180, fill=(150, 40, 60, 255), outline=LINE, width=int(10 * s) + 2)
-
-
-def hero(face='default'):                                    # HOOK: the zipped, padlocked cake with a PAY TO SING tag (free: sings, confetti, the lock flies off; happy: loop)
-    d = Draw(1600, 1500)
-    if face == 'free':
-        r = np.random.RandomState(3); [d.rrect(x, y, x + 34, y + 18, 6, fill=(VIO, GOLD, MINT, CORAL)[k % 4]) for k, (x, y) in enumerate(zip(r.randint(60, 1500, 40), r.randint(40, 1400, 40)))]
-        [notev(d, x, y, 0.9, c) for x, y, c in ((220, 520, VIO), (1380, 460, GOLD), (1300, 900, MINT))]; d.rrect(1240, 150, 1400, 300, 24, fill=GOLD, outline=LINE, width=10); d.arc(1260, 150, 56, 70, 180, 330, LINE, 18)
-    cake(d, 800, 900, 1.0, 'free' if face == 'free' else face)
-    if face == 'default':
-        d.stroke([(1110, 1020), (1300, 640)], LINE, 8); d.poly([(1090, 300), (1580, 350), (1550, 680), (1060, 630)], fill=CREAMC, outline=LINE, width=12)
-        d.text(1320, 420, 'PAY TO', 64, VIO, font=SFONT); d.text(1310, 560, 'SING', 104, CRIM, font=SFONT)
+def hero(face='default'):                                    # HOOK: a giant smug emu in front of an emu wall, a toy machine gun and a 1932 ammo crate at its feet
+    d = Draw(1800, 1500)
+    for k, x in enumerate((300, 620, 1180, 1500)): emu(d, x, 520, 0.5, 'happy', col=(100 + 10 * k, 86, 76, 255))
+    emu(d, 980, 780, 1.05, 'happy' if face != 'default' else 'shocked'); tgun(d, 300, 1080, 0.75, fire=face == 'fire')
+    d.rrect(1300, 1150, 1700, 1420, 20, fill=OLV, outline=LINE, width=14); d.text(1500, 1285, '1932', 140, WHEAT, font=SFONT, stroke=6, stroke_fill=LINE)
+    if face == 'laugh': fburst(d, 1170, 360, 300, CYA, 12, 12)
     return d.out()
 
 
-def reel(face='default'):                                    # on screen: a film reel and a film strip showing tiny cakes, a padlock on the strip
-    d = Draw(1700, 1200); d.dot(430, 520, 330, (60, 60, 76, 255)); d.ellipse(430, 520, 330, 330, outline=LINE, width=16); [d.dot(430 + 180 * math.cos(a), 520 + 180 * math.sin(a), 70, (30, 30, 40, 255)) for a in np.linspace(0, 6.28, 6, endpoint=False)]; d.dot(430, 520, 50, GOLD)
-    d.rrect(560, 700, 1640, 1000, 10, fill=(40, 40, 50, 255), outline=LINE, width=12); [d.rect(x, 716, x + 30, 740, CREAMC) for x in range(600, 1620, 60)]; [d.rect(x, 960, x + 30, 984, CREAMC) for x in range(600, 1620, 60)]
-    for k in range(3): x = 640 + k * 320; d.rect(x, 760, x + 260, 940, (255, 236, 200, 255)); cake(d, x + 130, 880, 0.14, 'happy')
-    d.rrect(1300, 560, 1460, 700, 24, fill=GOLD, outline=LINE, width=10); d.arc(1380, 560, 56, 70, 180, 360, LINE, 18); return d.out()
+def gun(face='default'): d = Draw(1700, 1200); tgun(d, 620, 520, 1.25, fire=face == 'fire'); return d.out()
 
 
-def lamp(face='default'):                                    # Louisville, Kentucky: a street lamp with two sign blades and falling maple leaves
-    d = Draw(1500, 1400); d.rrect(700, 160, 790, 1360, 20, fill=(40, 50, 60, 255), outline=LINE, width=10); d.poly([(650, 160), (840, 160), (800, 40), (690, 40)], fill=(255, 236, 170, 255), outline=LINE, width=10)
-    d.rrect(120, 330, 1380, 560, 30, fill=(40, 110, 70, 255), outline=WT, width=14); d.text(750, 445, 'LOUISVILLE', 150, WT, font=SFONT); d.rrect(260, 610, 1240, 800, 30, fill=(40, 110, 70, 255), outline=WT, width=14); d.text(750, 705, 'KENTUCKY', 130, LEMON, font=SFONT)
-    for x, y in ((240, 960), (1180, 1000), (420, 1180), (1060, 1230)): d.poly([(x, y - 50), (x + 30, y - 10), (x + 60, y - 20), (x + 40, y + 20), (x + 50, y + 50), (x, y + 30), (x - 50, y + 50), (x - 40, y + 20), (x - 60, y - 20), (x - 30, y - 10)], fill=TANG, outline=LINE, width=6)
+def wheat(face='default'):                                   # a wheat patch (flat: flattened, a giant emu footprint pressed into it)
+    d = Draw(1700, 1200); r = np.random.RandomState(3)
+    for k in range(26):
+        x = 120 + k * 58 + r.randint(-10, 10)
+        if face == 'flat': d.stroke([(x, 1120), (x + 160, 1060 + r.randint(-20, 20))], (210, 170, 60, 255), 16); d.ellipse(x + 170, 1056, 40, 18, fill=WHEAT, outline=LINE, width=6)
+        else: d.stroke([(x, 1120), (x + r.randint(-30, 30), 460 + r.randint(0, 120))], (210, 170, 60, 255), 16); d.ellipse(x, 430 + r.randint(0, 120), 28, 80, fill=WHEAT, outline=LINE, width=6)
+    if face == 'flat':
+        for a in (-38, 0, 38): d.stroke([(850, 980), (850 + 300 * math.sin(math.radians(a)), 980 - 300 * math.cos(math.radians(a)))], (150, 100, 60, 255), 70)
+        emu(d, 1350, 420, 0.55, 'happy')
     return d.out()
 
 
-def cal(face='default'):                                     # 1893: a tear-off calendar pad (slam: burst)
-    d = Draw(1300, 1400)
-    if face == 'slam': fburst(d, 650, 700, 600, VIO, 16, 18)
-    d.rrect(230, 200, 1070, 1260, 40, fill=CREAMC, outline=LINE, width=16); d.rrect(230, 200, 1070, 460, 40, fill=CRIM, outline=LINE, width=16); [d.dot(x, 200, 30, (200, 200, 214, 255)) for x in (400, 650, 900)]
-    d.text(650, 800, '1893', 300 if face == 'slam' else 260, VIO, font=SFONT, stroke=10, stroke_fill=LINE); peyes(d, 650, 1100, 0.6, 'happy'); return d.out()
+def wasign(face='default'):                                  # a wooden road sign WESTERN AUSTRALIA with a little map outline of the west
+    d = Draw(1600, 1300); d.rect(760, 700, 840, 1280, BRN); d.rrect(100, 200, 1500, 760, 40, fill=(200, 140, 80, 255), outline=LINE, width=16); [d.stroke([(110, y), (1490, y)], (170, 110, 60, 255), 6) for y in (380, 580)]
+    d.text(800, 360, 'WESTERN', 190, WT, font=SFONT, stroke=8, stroke_fill=LINE); d.text(800, 600, 'AUSTRALIA', 170, CYA, font=SFONT, stroke=8, stroke_fill=LINE); return d.out()
 
 
-def bell(face='default'):                                    # a classroom song: a school bell and a scroll (write: the scroll unrolls GOOD MORNING TO ALL, notes)
-    d = Draw(1700, 1300); d.chord(330, 560, 220, 300, 180, 360, fill=GOLD, outline=LINE, width=14); d.rect(110, 540, 550, 600, GOLD); d.dot(330, 640, 50, (200, 150, 40, 255)); d.rrect(300, 200, 360, 270, 20, fill=(150, 100, 60, 255), outline=LINE, width=8)
-    if face == 'write':
-        d.rrect(620, 220, 1620, 1040, 30, fill=CREAMC, outline=LINE, width=14); d.text(1120, 480, 'GOOD MORNING', 92, TEALF, font=SFONT); d.text(1120, 700, 'TO ALL', 150, VIO, font=SFONT); [notev(d, x, 930, 0.6, c) for x, c in ((800, VIO), (1440, MINT))]
-    else: d.rrect(660, 300, 1580, 420, 60, fill=CREAMC, outline=LINE, width=14); d.ellipse(660, 360, 50, 60, fill=(236, 220, 190, 255), outline=LINE, width=10)
-    peyes(d, 330, 470, 0.6, 'happy'); return d.out()
+def mplate(face='default'):                                  # MAJOR MEREDITH brass name plate on a stand with a slouch-hat badge
+    d = Draw(1600, 1000); d.rrect(100, 150, 1500, 760, 50, fill=(200, 160, 70, 255), outline=LINE, width=16); d.rrect(150, 200, 1450, 710, 30, outline=(255, 230, 150, 255), width=8)
+    d.text(800, 330, 'MAJOR', 150, BLK, font=SFONT); d.text(800, 560, 'MEREDITH', 190, RED, font=SFONT, stroke=6, stroke_fill=LINE); d.rect(600, 760, 1000, 900, BRN); return d.out()
 
 
-def deed(face='default'):                                    # the music company's contract for the BIRTHDAY LYRICS (owned: a wax seal OWNED; void: NOT VALID + gavel)
-    d = Draw(1500, 1500); d.rrect(260, 120, 1240, 1380, 30, fill=CREAMC, outline=LINE, width=16); d.text(750, 300, 'BIRTHDAY', 120, NAVYV, font=SFONT); d.text(750, 430, 'LYRICS', 120, NAVYV, font=SFONT)
-    [d.stroke([(360, y), (1140, y)], (190, 180, 170, 255), 10) for y in range(560, 1250, 70)]
-    if face == 'owned': d.dot(750, 1040, 220, CRIM); d.ellipse(750, 1040, 220, 220, outline=LINE, width=12); d.text(750, 1040, 'OWNED', 72, CREAMC, font=SFONT)
-    if face == 'void':
-        s_ = stamp('NOT VALID', 860, CRIM, 140, -12); d.im.alpha_composite(s_.resize((s_.width * 3, s_.height * 3)), (int(220 * 3), int(700 * 3))); fburst(d, 1200, 1250, 200, GOLD, 12, 12)
-        d.rrect(1030, 1140, 1370, 1280, 40, fill=(110, 60, 40, 255), outline=LINE, width=12); d.stroke([(1200, 1140), (1200, 1450)], (150, 100, 60, 255), 34)
+def crates(face='default'):                                  # two machine guns on a stack of ammo crates, bullet belts spilling
+    d = Draw(1800, 1300)
+    for x, y in ((300, 900), (800, 900), (1300, 900), (550, 620), (1050, 620)): d.rrect(x - 220, y - 140, x + 220, y + 140, 20, fill=OLV, outline=LINE, width=14); d.stroke([(x - 200, y), (x + 200, y)], (80, 90, 44, 255), 10)
+    tgun(d, 460, 300, 0.55); tgun(d, 1160, 300, 0.55)
+    for k in range(12): x = 200 + k * 120; d.rrect(x - 18, 1120, x + 18, 1200, 10, fill=(230, 180, 60, 255), outline=LINE, width=6)
     return d.out()
 
 
-def till(face='default'):                                    # film studios paid fees: a golden cash register with a clapperboard and FEES (paid: coins fly, drawer open)
-    d = Draw(1600, 1300); d.rrect(300, 520, 1300, 1160, 50, fill=GOLD, outline=LINE, width=16); d.rrect(380, 300, 1020, 540, 30, fill=(250, 240, 200, 255), outline=LINE, width=14); d.text(700, 420, 'FEES', 150, CRIM, font=SFONT, stroke=4, stroke_fill=LINE)
-    [d.rrect(420 + i * 130, 640 + j * 110, 520 + i * 130, 720 + j * 110, 16, fill=CREAMC, outline=LINE, width=8) for i in range(5) for j in range(2)]; d.poly([(1060, 300), (1400, 260), (1420, 380), (1070, 420)], fill=(40, 40, 50, 255), outline=LINE, width=12)
-    if face == 'paid': d.rrect(360, 1100, 1240, 1240, 20, fill=(220, 170, 30, 255), outline=LINE, width=12); [(d.dot(x, y, 46, GOLD), d.ellipse(x, y, 46, 46, outline=LINE, width=8)) for x, y in ((240, 400), (1400, 600), (1300, 140), (200, 760))]
-    peyes(d, 800, 940, 0.7, 'shocked' if face == 'paid' else 'happy'); return d.out()
-
-
-def band(face='default'):                                    # restaurants invent strange birthday songs: three cupcake waiters with a kazoo, a tambourine and a trumpet (sing: ??? notes)
-    d = Draw(1800, 1200)
-    for k in range(3):
-        x = 330 + k * 570; c = (PINKC, MINT, LEMON)[k]; d.poly([(x - 170, 640), (x + 170, 640), (x + 130, 1000), (x - 130, 1000)], fill=(VIO, CORAL, TEALF)[k], outline=LINE, width=12)
-        d.ellipse(x, 600, 220, 150, fill=c, outline=LINE, width=12); d.dot(x, 440, 40, CRIM); peyes(d, x, 640, 0.6, 'happy' if face == 'sing' else 'shocked')
-    d.rrect(520, 720, 700, 760, 14, fill=GOLD, outline=LINE, width=6); d.ellipse(1100, 760, 80, 80, outline=GOLD, width=18); d.poly([(1560, 700), (1760, 640), (1760, 780)], fill=GOLD, outline=LINE, width=8)
-    if face == 'sing': [d.text(x, y, '?', 130, VIO, font=SFONT, stroke=5, stroke_fill=WT) for x, y in ((180, 200), (900, 160), (1620, 220))]; [notev(d, x, y, 0.7, c) for x, y, c in ((560, 260, CORAL), (1280, 260, MINT))]
+def split(face='default'):                                   # the emus split into tiny groups: three little packs darting apart with cyan arrows
+    d = Draw(1800, 1300)
+    for gx, gy, a in ((350, 700, -1), (900, 520, 0), (1450, 700, 1)):
+        for k in range(3): emu(d, gx + (k - 1) * 120, gy + (k % 2) * 60, 0.32, 'happy', run=0.6 * (1 if k % 2 else -1))
+        d.stroke([(900, 1180), (gx + a * 60, gy + 300)], CYA, 26)
     return d.out()
 
 
-def tv(face='default'):                                      # sitcoms: a retro TV with a laughing family singing a strange song
-    d = Draw(1600, 1300); d.rrect(160, 160, 1440, 1060, 90, fill=(170, 110, 70, 255), outline=LINE, width=16); d.rrect(240, 240, 1180, 980, 70, fill=(170, 230, 230, 255), outline=LINE, width=12)
-    for k in range(3): mini(d, 420 + k * 240, 600, 1.4, (VIO, CORAL, TEALF)[k], ((90, 60, 40, 255), (240, 200, 110, 255), (40, 30, 30, 255))[k], face='laugh')
-    [d.text(x, y, '?', 90, CRIM, font=SFONT) for x, y in ((380, 330), (1040, 330))]; [d.dot(1310, y, 40, (60, 60, 70, 255)) for y in (400, 560)]; d.stroke([(560, 160), (440, 20)], LINE, 10); d.stroke([(1000, 160), (1120, 20)], LINE, 10); return d.out()
+def speedo(face='default'):                                  # a giant speedometer, needle on 30, THIRTY MILES AN HOUR
+    d = Draw(1600, 1400); d.ellipse(800, 700, 620, 620, fill=(250, 246, 236, 255), outline=LINE, width=22); d.ellipse(800, 700, 560, 560, outline=CYA, width=14)
+    for k in range(9):
+        a = math.radians(210 - k * 30); d.stroke([(800 + 520 * math.cos(a), 700 - 520 * math.sin(a)), (800 + 440 * math.cos(a), 700 - 440 * math.sin(a))], LINE, 14); d.text(800 + 370 * math.cos(a), 700 - 370 * math.sin(a), str(k * 5), 70, BLK, font=SFONT)
+    a = math.radians(210 - 6 * 30); d.stroke([(800, 700), (800 + 440 * math.cos(a), 700 - 440 * math.sin(a))], RED, 30); d.dot(800, 700, 50, LINE)
+    d.text(800, 980, 'THIRTY MILES', 100, RED, font=SFONT); d.text(800, 1100, 'AN HOUR', 100, BLK, font=SFONT); return d.out()
 
 
-def piggy(face='default'):                                   # to avoid paying: a sneaky piggy bank in sunglasses tiptoeing away (shut: coin slot zipped)
-    d = Draw(1500, 1200); d.ellipse(700, 640, 430, 320, fill=PINKC, outline=LINE, width=16); [d.rrect(x, 860, x + 110, 1080, 30, fill=PINKC, outline=LINE, width=12) for x in (420, 640, 860)]
-    d.ellipse(1110, 640, 110, 90, fill=(255, 140, 180, 255), outline=LINE, width=12); [d.dot(1080 + a, 640, 16, LINE) for a in (0, 60)]; d.poly([(480, 340), (560, 200), (620, 340)], fill=PINKC, outline=LINE, width=10)
-    d.rrect(760, 480, 1080, 580, 30, fill=LINE); d.stroke([(760, 520), (620, 500)], LINE, 12); d.rrect(560, 320, 820, 360, 16, fill=GOLD if face == 'shut' else LINE)
-    if face == 'shut': [d.stroke([(x, 316), (x, 364)], LINE, 5) for x in range(580, 810, 26)]
-    [(d.dot(x, y, 40, GOLD), d.ellipse(x, y, 40, 40, outline=LINE, width=8)) for x, y in ((200, 300), (260, 140))]; return d.out()
-
-
-def mbag(face='default'):                                    # the payout: a giant money bag 14 MILLION DOLLARS with gold coins and sparkles
-    d = Draw(1600, 1400); d.poly([(560, 380), (1040, 380), (1300, 900), (1220, 1280), (380, 1280), (300, 900)], fill=(120, 190, 110, 255), outline=LINE, width=16); d.poly([(560, 380), (680, 220), (920, 220), (1040, 380)], fill=(120, 190, 110, 255), outline=LINE, width=14)
-    d.rrect(560, 360, 1040, 420, 20, fill=GOLD, outline=LINE, width=10); d.text(800, 760, '14', 260, GOLD, font=SFONT, stroke=10, stroke_fill=LINE); d.text(800, 980, 'MILLION', 150, CREAMC, font=SFONT, stroke=6, stroke_fill=LINE); d.text(800, 1150, 'DOLLARS', 100, VIO, font=SFONT, stroke=4, stroke_fill=WT)
-    [(d.dot(x, y, 50, GOLD), d.ellipse(x, y, 50, 50, outline=LINE, width=8)) for x, y in ((220, 1240), (330, 1180), (1380, 1250), (1270, 1200))]; [d.dot(x, y, 14, LEMON) for x, y in ((200, 300), (1420, 360), (1500, 800))]; return d.out()
-
-
-def cat(face='default'):                                     # the friend who sings it worst: a chibi cat friend wailing, wobbly green notes (worst: louder, cracked glass)
-    d = Draw(1500, 1400); d.ellipse(600, 960, 260, 230, fill=(255, 190, 110, 255), outline=LINE, width=14); d.dot(600, 560, 280, (255, 190, 110, 255)); d.ellipse(600, 560, 280, 280, outline=LINE, width=14)
-    [d.poly([(600 + sg * 250, 380), (600 + sg * 230, 180), (600 + sg * 90, 320)], fill=(255, 190, 110, 255), outline=LINE, width=12) for sg in (-1, 1)]; [d.stroke([(600 + sg * 230, 520), (600 + sg * 400, 500 + j * 40)], LINE, 6) for sg in (-1, 1) for j in (0, 1)]
-    peyes(d, 600, 500, 1.0, 'shocked'); d.ellipse(600, 680, 70, 90, fill=(150, 40, 60, 255), outline=LINE, width=10); d.rrect(300, 260, 360, 320, 10, fill=VIO)
-    for k in range(4 if face == 'worst' else 2): x, y = 1000 + k * 110, 520 - k * 110; notev(d, x, y, 0.8, (120, 200, 90, 255)); d.stroke(bez((x - 60, y + 80), (x - 20, y + 40), (x + 20, y + 120), (x + 60, y + 80)), LINE, 8)
-    d.poly([(1180, 900), (1360, 900), (1320, 1240), (1220, 1240)], fill=(210, 240, 255, 200), outline=LINE, width=10)
-    if face == 'worst': d.stroke([(1240, 920), (1280, 1000), (1250, 1060), (1300, 1150)], LINE, 8)
+def herd(face='default'):                                    # the birds just keep running: three emus mid-stride with dust puffs and speed lines
+    d = Draw(1800, 1300)
+    for k, (x, y) in enumerate(((420, 600), (900, 520), (1380, 640))): emu(d, x, y, 0.62, 'happy', run=0.8 * (1 if k % 2 else -1))
+    for k in range(6): d.ellipse(150 + k * 300, 1180, 110, 50, fill=(240, 200, 170, 220), outline=LINE, width=6); d.stroke([(60, 300 + k * 120), (260, 300 + k * 120)], WT, 12)
     return d.out()
 
 
-def crowd(face='default'):                                   # so sing it loud: a rooftop crowd with megaphones and party horns
-    d = Draw(1900, 1000)
-    for k in range(10):
-        x, y = 170 + (k % 5) * 360 + (k // 5) * 150, 460 + (k // 5) * 280; col = (VIO, CORAL, TEALF, GOLD, MINT)[k % 5]; mini(d, x, y, 1.15, col, ((170, 80, 40, 255), (40, 30, 30, 255), (240, 200, 110, 255))[k % 3], arm=1.6 if face == 'loud' else 0.4, face='laugh')
-        if k % 3 == 0: d.poly([(x + 90, y - 60), (x + 200, y - 120), (x + 200, y + 10)], fill=GOLD, outline=LINE, width=7)
-    if face == 'loud': [notev(d, x, y, 0.6, (VIO, CRIM, TEALF)[k % 3]) for k, (x, y) in enumerate(((150, 200), (600, 140), (1100, 190), (1600, 150)))]
+def cal(face='default'):                                     # a desk calendar torn through a whole month: AFTER A MONTH
+    d = Draw(1500, 1400); d.rrect(250, 200, 1250, 1260, 40, fill=WT, outline=LINE, width=16); d.rect(260, 210, 1240, 420, RED); [d.dot(x, 200, 40, GRY) for x in (450, 1050)]
+    d.text(750, 315, 'AFTER', 120, WT, font=SFONT); d.text(750, 700, 'A MONTH', 170, BLK, font=SFONT)
+    for j in range(3):
+        for k in range(7): d.stroke([(320 + k * 130, 880 + j * 120), (400 + k * 130, 960 + j * 120)], RED, 12)
     return d.out()
+
+
+def tally(face='default'):                                   # a chalk tally board: FEWER THAN A THOUSAND, a few dizzy emus resting with stars
+    d = Draw(1700, 1300); d.rrect(150, 100, 1550, 820, 40, fill=(40, 70, 60, 255), outline=(150, 100, 60, 255), width=30)
+    d.text(850, 300, 'FEWER THAN', 140, WT, font=SFONT); d.text(850, 520, 'A THOUSAND', 150, CYA, font=SFONT, stroke=6, stroke_fill=LINE)
+    for k in range(4): x = 450 + k * 240; [d.stroke([(x + j * 30, 650), (x + j * 30, 760)], WT, 10) for j in range(4)]; d.stroke([(x - 20, 740), (x + 120, 660)], WT, 10)
+    for x in (450, 1250): emu(d, x, 1020, 0.3, 'happy'); [star(d, x + dx, 770, 26, WHEAT) for dx in (-40, 60, 160)]
+    return d.out()
+
+
+def truck(face='default'):                                   # the army quietly retreats: an olive army truck rolling away with a white flag
+    d = Draw(1800, 1200); d.rrect(300, 420, 1200, 900, 40, fill=OLV, outline=LINE, width=16); d.rrect(1200, 560, 1560, 900, 40, fill=(90, 100, 50, 255), outline=LINE, width=16); d.rect(1280, 600, 1480, 720, (170, 220, 240, 255))
+    [d.ellipse(x, 940, 120, 120, fill=BLK, outline=LINE, width=10) for x in (500, 1350)]; [d.dot(x, 940, 40, GRY) for x in (500, 1350)]
+    d.stroke([(420, 420), (420, 80)], BRN, 22); d.poly([(430, 90), (760, 140), (720, 220), (430, 260)], fill=WT, outline=LINE, width=12)
+    for k in range(4): d.ellipse(140 - k * 30, 960 - k * 40, 90 - k * 10, 50, fill=(240, 200, 170, 200))
+    return d.out()
+
+
+def paper(face='default'):                                   # the newspapers laugh: a front page ARMY RETREATS with a grinning emu photo
+    d = Draw(1500, 1500); d.poly([(180, 120), (1340, 80), (1380, 1400), (140, 1420)], fill=(250, 246, 232, 255), outline=LINE, width=16); d.rect(220, 150, 1300, 190, BLK)
+    d.text(760, 330, 'ARMY', 220, BLK, font=SFONT); d.text(760, 560, 'RETREATS', 190, RED, font=SFONT); d.rrect(300, 700, 1200, 1300, 20, fill=(255, 220, 150, 255), outline=LINE, width=12); emu(d, 680, 1080, 0.42, 'happy')
+    [d.stroke([(1240, y), (1320, y + 6)], GRY, 8) for y in range(720, 1280, 60)]; return d.out()
+
+
+def medal(face='default'):                                   # toughest enemy: an emu proudly wearing a big gold medal with a cyan ribbon
+    d = Draw(1500, 1500); emu(d, 720, 760, 0.95, 'happy'); d.poly([(560, 560), (700, 560), (780, 900), (640, 900)], fill=CYA, outline=LINE, width=10); d.dot(720, 980, 120, (250, 200, 60, 255)); d.ellipse(720, 980, 120, 120, outline=LINE, width=12)
+    star(d, 720, 980, 60, WT); d.rrect(150, 80, 1350, 330, 40, fill=RED, outline=LINE, width=14); d.text(750, 205, 'TOUGHEST ENEMY', 120, WT, font=SFONT, stroke=6, stroke_fill=LINE); return d.out()
 
 
 # ------------------------------------------------------------------ set pictures (no text on them)
-def roof(path):                                              # coral-tangerine sunset rooftop: city silhouettes, string lights, bunting
-    im = M.sky((255, 110, 110), (255, 190, 110), 1.0); d = Draw(W2, H2); d.dot(1800, 560, 180, (255, 236, 170, 255))
-    for x, w, h in ((0, 300, 360), (320, 240, 460), (600, 360, 300), (1500, 280, 420), (1800, 300, 340), (2120, 280, 480)): d.rect(x, 900 - h, x + w, 900, (150, 60, 90, 255)); [d.rect(x + 30 + i * 60, 900 - h + 40 + j * 70, x + 55 + i * 60, 900 - h + 70 + j * 70, (255, 220, 150, 255)) for i in range(int(w // 60) - 1) for j in range(int(h // 70) - 1) if (i + j) % 3]
-    d.stroke(bez((0, 140), (800, 300), (1600, 300), (2400, 140)), LINE, 6); [d.dot(x, 140 + 150 * math.sin(math.pi * x / 2400), 14, (255, 240, 170, 255)) for x in range(60, 2400, 110)]
-    [d.poly([(x, 120 + 110 * math.sin(math.pi * x / 2400)), (x + 70, 120 + 110 * math.sin(math.pi * (x + 70) / 2400)), (x + 35, 210 + 110 * math.sin(math.pi * x / 2400))], fill=(VIO, MINT, GOLD)[(x // 140) % 3]) for x in range(30, 2300, 140)]
-    fl(d, (190, 90, 90, 255)); im.alpha_composite(d.out()); CE.glow(im, 1800, 560, 300, (255, 230, 170, 120), 60); im.convert('RGB').save(path)
+def dusk(path):                                              # lilac-peach dusk desert, red dunes, a band of wheat, a low sun
+    im = M.sky((120, 90, 170), (255, 170, 120), 1.0); d = Draw(W2, H2); d.dot(1800, 640, 150, (255, 220, 150, 255))
+    d.poly([(0, 900), (0, 640), (500, 560), (900, 700), (1400, 600), (2000, 720), (W2, 620), (W2, 900)], fill=DUNE); d.poly([(0, 900), (0, 760), (700, 700), (1500, 780), (W2, 720), (W2, 900)], fill=(170, 70, 60, 255))
+    [d.stroke([(x, 900), (x + 10, 800)], WHEAT, 10) for x in range(0, W2, 26)]; fl(d, (180, 80, 64, 255)); im.alpha_composite(d.out()); CE.glow(im, 1800, 640, 340, (255, 220, 150, 120), 60); im.convert('RGB').save(path)
 
 
-def street(path):                                            # maple-amber Louisville 1893 street: cream Victorian houses, orange maples, gas lamps
-    im = M.sky((255, 170, 90), (255, 226, 170), 1.0); d = Draw(W2, H2)
-    for x in (200, 900, 1700): d.rect(x, 420, x + 480, 900, (250, 236, 210, 255)); d.poly([(x - 30, 430), (x + 240, 260), (x + 510, 430)], fill=(140, 60, 60, 255)); [d.rect(x + 50 + i * 150, 520, x + 130 + i * 150, 640, (120, 160, 200, 255)) for i in range(3)]
-    for x in (700, 1500, 2300): d.rect(x - 14, 600, x + 14, 900, (110, 70, 50, 255)); d.dot(x, 520, 140, (235, 110, 40, 255)); d.dot(x - 70, 580, 90, (250, 150, 50, 255))
-    fl(d, (170, 110, 70, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
+def farm(path):                                              # cobalt sky, rolling golden wheat, a red windmill and a fence
+    im = M.sky((40, 90, 200), (150, 200, 255), 1.0); d = Draw(W2, H2); [d.ellipse(x, 220, 150, 50, fill=WT) for x in (400, 1300, 2000)]
+    d.poly([(0, 900), (0, 600), (800, 540), (1600, 620), (W2, 560), (W2, 900)], fill=WHEAT); d.stroke([(1900, 900), (1900, 380)], (120, 120, 130, 255), 16)
+    for a in range(0, 360, 60): d.stroke([(1900, 380), (1900 + 160 * math.cos(math.radians(a)), 380 + 160 * math.sin(math.radians(a)))], RED, 22)
+    [d.rect(x, 760, x + 12, 880, BRN) for x in range(100, 1400, 120)]; d.rect(100, 790, 1400, 806, BRN); fl(d, (220, 170, 60, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
 
 
-def mintroom(path):                                          # mint 1893 classroom: big windows, a teal chalkboard, alphabet pennants
-    im = M.sky((120, 200, 170), (210, 245, 225), 1.0); d = Draw(W2, H2); [d.rrect(x, 180, x + 320, 620, 20, fill=(220, 246, 255, 255), outline=(150, 110, 70, 255), width=20) for x in (100, 1980)]
-    d.rrect(700, 200, 1700, 640, 20, fill=(30, 100, 90, 255), outline=(150, 110, 70, 255), width=24); [d.poly([(560 + k * 140, 120), (680 + k * 140, 120), (620 + k * 140, 200)], fill=(VIO, CORAL, GOLD, TEALF)[k % 4]) for k in range(9)]
-    d.rect(0, 760, W2, 790, (150, 110, 70, 255)); fl(d, (150, 120, 90, 255)); im.alpha_composite(d.out()); [CE.glow(im, x, 400, 200, (255, 250, 220, 110), 50) for x in (260, 2140)]; im.convert('RGB').save(path)
+def camp(path):                                              # teal morning army camp: olive tents, a flagpole, crates
+    im = M.sky((30, 120, 130), (170, 220, 200), 1.0); d = Draw(W2, H2)
+    for x in (200, 800, 1600, 2100): d.poly([(x - 260, 880), (x, 560), (x + 260, 880)], fill=OLV, outline=LINE, width=10); d.poly([(x - 50, 880), (x, 700), (x + 50, 880)], fill=(60, 66, 34, 255))
+    d.stroke([(1250, 900), (1250, 260)], GRY, 14); d.poly([(1256, 270), (1440, 320), (1256, 370)], fill=CYA); [d.rect(x, 800, x + 140, 900, (140, 120, 70, 255)) for x in (1000, 1360)]
+    fl(d, (150, 130, 80, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
 
 
-def vault(path):                                             # navy-brass record vault: shelves of golden records, brass bars, velvet glow
-    im = M.sky((30, 40, 100), (80, 90, 170), 1.0); d = Draw(W2, H2)
-    for x in (100, 1600): d.rect(x, 180, x + 700, 880, (60, 40, 90, 255)); [(d.dot(x + 100 + i * 170, 300 + j * 200, 70, GOLD), d.dot(x + 100 + i * 170, 300 + j * 200, 18, LINE)) for i in range(4) for j in range(3)]
-    [d.rect(x, 140, x + 24, 900, (200, 160, 60, 255)) for x in range(900, 1520, 90)]; fl(d, (50, 50, 110, 255)); im.alpha_composite(d.out()); CE.glow(im, 1200, 400, 340, (255, 210, 120, 80), 60); im.convert('RGB').save(path)
+def plain(path):                                             # tangerine sky over a red-earth plain, spinifex tufts, a dust haze
+    im = M.sky((240, 110, 40), (255, 200, 120), 1.0); d = Draw(W2, H2); d.poly([(0, 900), (0, 700), (W2, 660), (W2, 900)], fill=(190, 80, 50, 255))
+    r = np.random.RandomState(5); [d.ellipse(r.randint(0, W2), r.randint(700, 880), 50, 26, fill=(150, 160, 70, 255)) for _ in range(30)]; fl(d, (200, 90, 56, 255)); im.alpha_composite(d.out()); CE.glow(im, 1200, 640, 900, (255, 230, 180, 70), 80); im.convert('RGB').save(path)
 
 
-def carpet(path):                                            # crimson-gold red-carpet premiere: searchlight beams, velvet ropes, a marquee shape
-    im = M.sky((120, 20, 50), (220, 80, 90), 1.0); d = Draw(W2, H2); [d.poly([(x, 900), (x - 60 + dx, 0), (x + 60 + dx, 0)], fill=(255, 240, 200, 46)) for x, dx in ((500, -300), (1900, 300), (1200, 0))]
-    d.rrect(800, 180, 1600, 460, 30, fill=(250, 220, 120, 255), outline=LINE, width=12); [d.dot(x, 200, 14, WT) for x in range(830, 1590, 50)]; [d.dot(x, 440, 14, WT) for x in range(830, 1590, 50)]
-    for x in range(200, 2300, 300): d.rect(x - 10, 760, x + 10, 900, GOLD); d.dot(x, 750, 22, GOLD)
-    d.stroke([(200, 790), (2300, 790)], CRIM, 14); fl(d, (170, 30, 60, 255)); im.alpha_composite(d.out()); im.convert('RGB').save(path)
+def tent(path):                                              # navy night inside a big tent: canvas folds, a map pinned up, two lanterns
+    im = M.sky((20, 30, 70), (60, 70, 140), 1.0); d = Draw(W2, H2); [d.stroke([(x, 0), (x + 200, 900)], (40, 50, 100, 255), 20) for x in range(-200, W2, 400)]
+    d.rrect(900, 260, 1500, 640, 20, fill=(220, 200, 150, 255), outline=LINE, width=10); [d.dot(x, y, 14, RED) for x, y in ((1050, 400), (1300, 480), (1200, 360))]
+    for x in (500, 1900): d.stroke([(x, 0), (x, 300)], LINE, 6); d.rrect(x - 50, 300, x + 50, 420, 20, fill=(255, 210, 120, 255), outline=LINE, width=8)
+    fl(d, (60, 50, 70, 255)); im.alpha_composite(d.out()); [CE.glow(im, x, 360, 260, (255, 210, 120, 140), 50) for x in (500, 1900)]; im.convert('RGB').save(path)
 
 
-def pizza(path):                                             # lemon-checker pizza parlor: checker band, round red booths, a menu board shape, hanging lamps
-    im = M.sky((255, 210, 90), (255, 240, 180), 1.0); d = Draw(W2, H2); [d.rect(x, 620, x + 60, 680, (CRIM, WT)[(x // 60) % 2]) for x in range(0, W2, 60)]
-    for x in (200, 1000, 1800): d.rrect(x, 680, x + 420, 920, 40, fill=CRIM, outline=LINE, width=8)
-    d.rrect(900, 120, 1500, 480, 20, fill=(40, 60, 50, 255), outline=(150, 100, 60, 255), width=16); [d.chord(x, 80, 80, 60, 0, 180, fill=TEALF) for x in (400, 2000)]
-    fl(d, (230, 150, 70, 255)); im.alpha_composite(d.out()); [CE.glow(im, x, 120, 160, (255, 240, 200, 100), 40) for x in (400, 2000)]; im.convert('RGB').save(path)
-
-
-def marble(path):                                            # slate-blue marble courtroom: columns, a gold seal, the bench
-    im = M.sky((60, 80, 130), (150, 170, 210), 1.0); d = Draw(W2, H2); [d.rect(x, 160, x + 140, 900, (180, 190, 214, 255)) for x in (200, 600, 1660, 2060)]; [d.rect(x - 20, 140, x + 160, 190, (200, 208, 230, 255)) for x in (200, 600, 1660, 2060)]
-    d.dot(1200, 300, 150, GOLD); d.ellipse(1200, 300, 150, 150, outline=LINE, width=10); d.dot(1200, 300, 90, (220, 170, 40, 255)); d.rect(860, 600, 1540, 900, (60, 50, 70, 255)); d.rect(840, 580, 1560, 620, GOLD)
-    fl(d, (90, 100, 140, 255)); im.alpha_composite(d.out()); CE.glow(im, 1200, 300, 260, (255, 230, 150, 100), 50); im.convert('RGB').save(path)
+def news(path):                                              # plum newsroom: printing press rollers, paper stacks, hanging lamps
+    im = M.sky((70, 30, 70), (160, 80, 120), 1.0); d = Draw(W2, H2)
+    for x in (200, 1700): d.rrect(x, 420, x + 520, 880, 30, fill=(60, 60, 80, 255), outline=LINE, width=10); [d.ellipse(x + 130 + k * 260, 560, 90, 90, fill=GRY, outline=LINE, width=8) for k in range(2)]
+    [d.rect(900 + k * 150, 700 - k * 20, 1020 + k * 150, 880, (250, 246, 232, 255)) for k in range(4)]
+    for x in (600, 1200, 1800): d.stroke([(x, 0), (x, 140)], LINE, 6); d.chord(x, 170, 80, 40, 180, 360, fill=(255, 220, 140, 255))
+    fl(d, (90, 50, 80, 255)); im.alpha_composite(d.out()); [CE.glow(im, x, 190, 240, (255, 220, 140, 120), 50) for x in (600, 1200, 1800)]; im.convert('RGB').save(path)
 
 
 if __name__ == '__main__':
     for sub in ('puppets', 'textures', 'bg', 'props', 'models', 'audio'): os.makedirs(os.path.join(ROOT, sub), exist_ok=True)
-    items = build_cast7(('june', 'may', 'vance', 'rowe'), faces=('happy', 'shocked'))
-    FACE, SIDE, PLATE, RIM = (255, 255, 255, 255), (90, 40, 200, 255), (40, 20, 90, 255), GOLD
-    L1, L2, L3 = ['PAY TO SING', 'HAPPY BIRTHDAY?!'], ['IT WAS A', 'CLASSROOM SONG!'], ['WHO CASHED IN?!', 'WAIT FOR IT']
-    st = lambda L: stopper(L, FACE, SIDE, PLATE, RIM)
-    b2, b3 = st(L2), st(L3); stop = {'default': st(L1), 'b': b2, 'c': b3}
-    for k, f in enumerate((0.0, 0.4, 0.75)): stop['b%d' % k] = scratch(b2, f, GOLD, 4 + k); stop['c%d' % k] = scratch(b3, f, GOLD, 7 + k)
-    multi = dict(stop=stop, hero={k: hero(k) for k in ('default', 'free', 'happy')}, reel={'default': reel()}, lamp={'default': lamp()}, cal={'default': cal(), 'slam': cal('slam')}, bell={'default': bell(), 'write': bell('write')},
-                 deed={k: deed(k) for k in ('default', 'owned', 'void')}, till={'default': till(), 'paid': till('paid')}, band={'default': band(), 'sing': band('sing')}, tv={'default': tv()}, piggy={'default': piggy(), 'shut': piggy('shut')},
-                 mbag={'default': mbag()}, cat={'default': cat(), 'worst': cat('worst')}, crowd={'default': crowd(), 'loud': crowd('loud')})
-    for nm, faces in multi.items(): G.build_card(nm, faces); items += [(nm + ' ' + k, im) for k, im in faces.items() if not (nm == 'stop' and k not in ('default', 'b1', 'b', 'c'))]
-    cards = dict(twoc=stamp('TWO SISTERS', 760, TEALF, 120, -3), avoidc=stamp('TO AVOID PAYING', 900, CORAL, 100, 3), judgec=P_('A FEDERAL', 'JUDGE', SLATE, 760, 120, 130, YEL),
-                 freec=M.bigneon('FREE', 'NOW!', 600, YEL, VIO), worstc=stamp('SINGS IT WORST', 900, (90, 150, 60, 255), 100, -3))
+    items = build_cast7(('meredith', 'gunner', 'farmer'), faces=('happy', 'shocked'))
+    stop = stops(inflate, ['ARMY VS', '20,000 EMUS?!'], ['2 MACHINE GUNS', '10,000 BULLETS'], ['WHO WON?!', 'WAIT FOR IT'], face=(255, 255, 255, 255), side=(10, 120, 170, 255), plate=(110, 60, 120, 255), rim=CYA)
+    multi = dict(stop=stop, hero={k: hero(k) for k in ('default', 'fire', 'laugh')}, gun={'default': gun(), 'fire': gun('fire')}, wheat={'default': wheat(), 'flat': wheat('flat')}, wasign={'default': wasign()},
+                 mplate={'default': mplate()}, crates={'default': crates()}, split={'default': split()}, speedo={'default': speedo()}, herd={'default': herd()}, cal={'default': cal()}, tally={'default': tally()},
+                 truck={'default': truck()}, paper={'default': paper()}, medal={'default': medal()})
+    for nm, faces in multi.items(): G.build_card(nm, faces); items += [(nm + ' ' + k, im) for k, im in faces.items() if not (nm == 'stop' and k not in ('default', 'b1', 'c2'))]
+    cards = dict(retc=stamp('QUIETLY RETREATS', 860, OLV, 100, -3), flockc=stamp('A FLOCK OF BIRDS', 840, (110, 60, 120, 255), 104, 3), gunc=stamp('THE GUNNERS FIRE', 840, RED, 100, -3),
+                 worsec=stamp('IT GETS WORSE', 820, (20, 30, 70, 255), 110, 3))
     cards_out(ROOT, cards, multi, items)
     T = lambda n: os.path.join(ROOT, 'textures', n)
-    CE.tiles(T('roofl.jpg'), (200, 100, 100), (186, 88, 90)); CE.tiles(T('streetfl.jpg'), (180, 120, 80), (166, 108, 70)); B.tex_wood(T('mintfl.jpg')); CE.tiles(T('vaultfl.jpg'), (60, 60, 120), (52, 52, 106))
-    M.sandtex(T('carpetfl.jpg'), (190, 40, 70), (176, 32, 62)); CE.tiles(T('pizzafl.jpg'), (250, 240, 220), (210, 60, 70)); CE.tiles(T('marblefl.jpg'), (110, 120, 160), (98, 108, 146))
-    B.tex_wood(T('wood.jpg')); CE.tiles(T('pave.jpg'), (200, 190, 180), (186, 176, 166)); G.sky(os.path.join(ROOT, 'bg', 'sky.jpg')); Pp = lambda n: os.path.join(ROOT, 'props', n)
-    SETS = dict(roof=roof, street=street, mintroom=mintroom, vault=vault, carpet=carpet, pizza=pizza, marble=marble)
+    M.sandtex(T('dunefl.jpg'), (196, 92, 70), (182, 82, 62)); M.sandtex(T('farmfl.jpg'), (226, 180, 70), (212, 166, 60)); M.sandtex(T('campfl.jpg'), (160, 136, 86), (146, 122, 76)); M.sandtex(T('plainfl.jpg'), (196, 92, 56), (182, 80, 48))
+    B.tex_wood(T('tentfl.jpg')); CE.tiles(T('newsfl.jpg'), (110, 60, 96), (96, 50, 84)); B.tex_wood(T('wood.jpg')); CE.tiles(T('pave.jpg'), (200, 190, 180), (186, 176, 166)); G.sky(os.path.join(ROOT, 'bg', 'sky.jpg'))
+    Pp = lambda n: os.path.join(ROOT, 'props', n)
+    SETS = dict(dusk=dusk, farm=farm, camp=camp, plain=plain, tent=tent, news=news)
     for n, f in SETS.items(): f(Pp(n + '.png')); items.append((n, Image.open(Pp(n + '.png'))))
     B.sheet(items, os.path.join(ROOT, 'assets_preview.jpg'))
     print('assets written to', ROOT, '-', len(items), 'items')

@@ -145,7 +145,7 @@ XPROG = dict(charleston=[(36, (64, 67, 72)), (45, (64, 67, 73)), (38, (65, 69, 7
              nightjazz=[(38, (65, 69, 72)), (43, (65, 71, 74)), (36, (64, 67, 71)), (45, (64, 67, 72))],    # Dm7 G7 Cmaj7 Am7
              dustwaltz=[(45, (64, 69, 72)), (40, (64, 68, 71)), (45, (64, 69, 72)), (38, (65, 69, 74))],    # Am E Am Dm
              bigband=[(41, (65, 69, 72)), (38, (65, 69, 74)), (36, (64, 67, 72)), (43, (67, 71, 74))])      # F Dm C G
-XPROG = dict(charleston=[(36, (64, 67, 72)), (45, (64, 67, 73)), (38, (65, 69, 74)), (43, (65, 71, 74))])
+XPROG = dict()
 CAJ = [(43, (67, 71, 74)), (48, (67, 72, 76)), (50, (66, 69, 74)), (43, (67, 71, 74))]          # G C D G
 STORM = [(38, (62, 65, 69)), (34, (62, 65, 70)), (36, (60, 64, 67)), (33, (61, 64, 69))]        # Dm Bb C A
 MINE = [(45, (69, 72, 76)), (41, (69, 72, 77)), (38, (65, 69, 74)), (40, (68, 71, 76))]         # Am F Dm E
@@ -345,22 +345,21 @@ def section(t0, t1, kind, bpm):
 
 
 # ---------------------------------------------------------------- the score
-section(0, C['yousee'], 'charleston', 132)
-section(C['yousee'], C['then'], 'trap', 124)
-section(C['then'], C['send'], 'march', 112)
-section(C['send'], C['end'], 'show', 126)
+section(0, C['yousee'], 'country', 118)
+section(C['yousee'], C['wait'], 'jig', 132)
+section(C['wait'], C['end'], 'musichall', 120)
 
 # ---------------------------------------------------------------- effects: a light whoosh on every scene change, hits on the words
-for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, flip(), C[k] + 0.12, 0.1)
-put(fx, boom(), 0.0, 0.35); put(fx, jingle(), 0.05, 0.08); put(fx, scratch(), C['pay'] + 0.1, 0.2); put(fx, kaching(), C['pay'], 0.12); put(fx, bell(midi(84), 0.4), C['screen'], 0.1); put(fx, scratch(), C['tune'] + 0.25, 0.18)
-put(fx, bell(midi(79), 0.4), C['sisters'], 0.08); put(fx, horn(392), C['louisville'], 0.07); put(fx, boom(), C['y1893'], 0.26); put(fx, flip(), C['y1893'], 0.2); put(fx, bell(midi(88), 0.5), C['classroom'], 0.1); put(fx, jingle(), C['good'], 0.1)
-put(fx, riser(0.5), C['owned'] - 0.4, 0.1); put(fx, boom(), C['owned'], 0.24); put(fx, kaching(), C['fees'], 0.18); put(fx, boing(), C['sitcoms'], 0.1); put(fx, boing(), C['strange'], 0.14); put(fx, whistle(0.5), C['paying'], 0.08)
-put(fx, bell(midi(76), 0.5), C['federal'], 0.1); put(fx, gavel(), C['notv'], 0.3); put(fx, boom(), C['notv'], 0.2); put(fx, drum_roll(0.6), C['n14'] - 0.6, 0.1); put(fx, kaching(), C['n14'], 0.2); put(fx, boom(), C['n14'], 0.2)
-put(fx, bell(midi(91), 0.4), C['friend'], 0.08); put(fx, groan(0.6), C['worst'], 0.1); put(fx, cheer(0.8), C['free'], 0.1); put(fx, clap(), C['loud'], 0.12)
+for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, poof(), C[k] + 0.1, 0.1)
+put(fx, boom(), 0.0, 0.35); put(fx, boing(), 0.05, 0.12); put(fx, stampfx(), C['y1932'], 0.2); put(fx, gunfire(0.5), C['guns'] + 0.1, 0.05); put(fx, boing(), C['emus'], 0.14); put(fx, crunch(), C['flattening'], 0.2)
+put(fx, bell(midi(84), 0.4), C['australia'], 0.1); put(fx, horn(330), C['meredith'], 0.08); put(fx, kaching(), C['bullets'], 0.12); [put(fx, tick(), C['bullets'] + 0.2 + k * 0.12, 0.08) for k in range(5)]
+put(fx, whip(), C['split'], 0.16); put(fx, whoosh(0.6, 800, 5000), C['sprint'], 0.16); put(fx, beep(1320, 0.12), C['thirty'], 0.06); put(fx, gunfire(0.5), C['fire'], 0.05); put(fx, thumps(0.8), C['running'], 0.12)
+put(fx, buzzer(), C['worse'], 0.07); put(fx, flip(), C['month'], 0.2); put(fx, boing(), C['down'], 0.12); put(fx, engine(1.0), C['retreats'] - 0.2, 0.06); put(fx, cheer(0.9), C['laugh'], 0.08)
+put(fx, riser(0.5), C['toughest'] - 0.45, 0.1); put(fx, boom(), C['toughest'], 0.24); put(fx, boing(), C['flock'], 0.12); put(fx, wind(1.2), C['watching'] - 0.3, 0.05)
 put(fx, riser(0.8), C['end'] - 0.9, 0.2); put(fx, boom(), C['end'] - 0.1, 0.3)
 
 mix = bed * 1.35 + fx * 0.85
 mix = np.tanh(mix / max(1e-6, np.abs(mix).max()) * 2.2) * 0.89
 st = np.stack([mix, np.roll(mix, int(SR * 0.008)) * 0.96], 1)
 sf.write(OUT, st.astype(np.float32), SR)
-print("music: %.1f s, party charleston 132 + sly vault trap 124 + verdict march 112 + singalong show 126" % LEN)
+print("music: %.1f s, outback country 118 + emu jig 132 + music hall 120" % LEN)
