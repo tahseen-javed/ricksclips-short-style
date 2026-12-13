@@ -210,3 +210,29 @@ frame width in close-ups, cute characters (big round heads, shiny eyes, blush).
 - At 3.2 wps word-anchored shots grow ~22 %: split any shot that was > 1.6 s at 4 wps; check the first snap stays in 0.8-2.5 s.
 - Cutaway diagrams are flat overlays (camera zoom does not move them): once the counter stops they freeze (freezedetect). Keep a cutaway <= ~0.85 s or cut back to a 3D shot.
 - render.yml save step: `git pull --rebase --autostash` + 6 retries (parallel runs lost their audio commits twice).
+
+## Videos 41-44 (2026-12-06: July 4th, Uncle Sam, Popsicle, Happy Birthday)
+- Shared cast module _tmp/v45/b41_assets.py (copied into each project's tools): build_cast7 + 7 new hats/bodies, mini() crowd figures, fburst(), bubble(); private names need `V41._plate = V37._plate`.
+- Stopper frame 0 must already be readable: split-flap / stamp-press "in-between" faces (random glyphs, empty hovering plate) made frame 0 useless twice. Start on the finished face + pop/shake, animate the escalations only.
+- The StopperText card covers the top ~27 % of the frame: in every hook shot keep the hero/character top below it (raise the anchor y or the distance), and never put a comic fx (sweat drop) on a prop in a stopper shot (it covered "TO SING?!").
+- Signs carry only script words: a historically true but unspoken name (MILDRED + PATTY) breaks the sign-vs-script rule.
+- Flat frames come from big plain blocks in set pictures (white freezer chest, black stove, white candy-shop wall): give every large shape a palette colour and keep props big (autofit then widens the camera).
+- tools\qa.cmd SPEC/LOUDNESS: engine renders carry no bt709 tag and 44.1 kHz audio at ~-15 LUFS. Deliver through _tmp/v45/deliver.sh (stream-copy video + h264_metadata bt709, loudnorm -14/-1.5, AAC 48 kHz, faststart) -> SPEC + LOUDNESS pass with no re-render.
+- DEAD_AIR flags 0.30-0.46 s sentence pauses at tts line breaks. FIX (videos 45-48): `python _tmp/v49/closegaps.py projects/<p>/audio` cuts every pause to 0.26 s in voice.mp3, shifts words.json, deletes music.mp3/cues.json (score rebuilds on the new cues); shots follow because they are phrase-anchored. Run it right after the voice exists, before the first full render.
+- Glide frames can show a neighbour shot's character at the edge (judge sliver at the claim macro): keep >= 0.5 m between a macro's frame edge and the next character.
+
+## Videos 45-48 (batch 2026-12-06 #2: Golden Gate, Snickers, Kinder, Happy Birthday new look)
+- Local dry runs: always `NO_MUSIC=1 python projects/<p>/tools/build_short.py projects/<p>`; without it the music synth takes 10+ min locally.
+- ft(s, id, [faces]) needs two different faces: ["shocked", "shocked"] hangs build_short forever (no-repeat loop). Use act(face=) for a fixed face.
+- Captions sit at 70 % height: in macro / pull-out shots a prop label at the bottom of the prop (KINDER JOY, TOMORROW) lands on the caption. Put the anchor y 0.55-0.65 (prop rides higher) for any prop with text near its base.
+- Two subjects 3+ m apart never fit the 9:16 frame (20 CUT flags); make it two single-subject shots.
+- Big prop text: size it to the board (PAY TO SING tag, GOOD MORNING scroll, OWNED seal all clipped at first) - check assets_preview before the dry run.
+- TOO_BRIGHT at a cutaway = paper too light (luma <= 190); TOO_DARK at night macros = brighten sign plate, sky, floor and mood fill together.
+
+## Videos 49-51 (Emu War, Boston molasses, Operation Mincemeat; 2026-12-13)
+- Music kinds must exist in the base prog dict of tm.py (space, march, tick, crash, lonely, funk, rag, tango, show, lament, trap, country, musicbox, epic, drift). `jig` crashed the first Emu render: the local dry run uses NO_MUSIC=1 and never runs make_music, so check every section() kind against that list before pushing.
+- The prop-label-on-caption mistake came back in 3 macro shots (LOVE LETTERS, EVERY WORD, HE NEVER LIVED). Rule: any prop with text near its base gets anchor y <= 0.5 in macro/push shots (prop rides to 25-62 % height). The frame check does not test this; only the review sheet catches it.
+- Cutaway diagram items pop in from 0.35 s after the shot start: a 1-per-second review sample can land on an empty box. Pull one frame 0.6 s into the cutaway before calling it broken.
+- The last-line twist needs its own close shot right before the loop shot (SMELLS SWEET was tiny in a wide crane). Small single props (tanks h1.0 at dist 5.6) read as an empty frame: use h >= 1.4 and dist <= 4.6.
+- review.cmd writes the _review.jpg next to the delivered mp4: move it to _tmp/vNN so the delivery folder holds only videos.
+- Very short shots (< 0.7 s) are fixed by moving the next shot's start phrase one word later ("with a fake" -> "a fake name"), not by deleting a shot.
