@@ -346,8 +346,8 @@ def section(t0, t1, kind, bpm):
 
 # ---------------------------------------------------------------- the score
 section(0, C['yousee'], 'country', 118)
-section(C['yousee'], C['wait'], 'jig', 132)
-section(C['wait'], C['end'], 'musichall', 120)
+section(C['yousee'], C['wait'], 'funk', 128)
+section(C['wait'], C['end'], 'march', 120)
 
 # ---------------------------------------------------------------- effects: a light whoosh on every scene change, hits on the words
 for k in sorted(x for x in C if x.startswith('s') and x[1:].isdigit()): put(fx, whoosh(0.45, 500, 3200), C[k] - 0.18, 0.13); put(fx, poof(), C[k] + 0.1, 0.1)
@@ -362,4 +362,4 @@ mix = bed * 1.35 + fx * 0.85
 mix = np.tanh(mix / max(1e-6, np.abs(mix).max()) * 2.2) * 0.89
 st = np.stack([mix, np.roll(mix, int(SR * 0.008)) * 0.96], 1)
 sf.write(OUT, st.astype(np.float32), SR)
-print("music: %.1f s, outback country 118 + emu jig 132 + music hall 120" % LEN)
+print("music: %.1f s, outback country 118 + emu-chase funk 128 + retreat march 120" % LEN)
