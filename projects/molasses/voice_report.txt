@@ -1,0 +1,21 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 156.2 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  34.21 s  (target 32.50 s for 104 words)
+am_fenrir @1.053  33.42 s  (target 32.50 s for 104 words)
+am_fenrir @1.083  33.07 s  (target 32.50 s for 104 words)
+am_fenrir @1.102  32.58 s  (target 32.50 s for 104 words)
+chose am_fenrir @1.102 (understood 0.939): tempo 1.002 -> about 32.50 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s]  7%|▋         | 26.0M/360M [00:00<00:01, 273MB/s] 17%|█▋        | 60.8M/360M [00:00<00:00, 326MB/s] 26%|██▌       | 93.8M/360M [00:00<00:00, 335MB/s] 36%|███▋      | 131M/360M [00:00<00:00, 358MB/s]  48%|████▊     | 174M/360M [00:00<00:00, 389MB/s] 59%|█████▊    | 211M/360M [00:00<00:00, 388MB/s] 70%|███████   | 252M/360M [00:00<00:00, 402MB/s] 82%|████████▏ | 294M/360M [00:00<00:00, 413MB/s] 93%|█████████▎| 336M/360M [00:00<00:00, 423MB/s]100%|██████████| 360M/360M [00:00<00:00, 392MB/s]
+aligned 104 words over 32.98 s, mean confidence 0.98, shortest word 0.04 s
+heard: In 1919, a wave of syrup 25 feet tall races through a Boston street at 35 miles an hour. You see, a giant tank by the harbor holds 2 million gallons of molasses. The tank leaks so the company paints it brown to hide the drips. Then one warm January lunchtime, the tank cracks with a bang like machine gun fire. Wait, the wave moves faster than a person can run. 21 people die in the sticky flood. The walls were far too thin and nobody ever did the math. And on hot summer days, people in Boston still say the old street smells sweet.
+intelligibility 0.948 (1.0 = every word understood)
+  replace: said ['twenty', 'five'] -> heard ['25']
+  replace: said ['thirty', 'five'] -> heard ['35']
+  replace: said ['two'] -> heard ['2']
+  replace: said ['twenty', 'one'] -> heard ['21']
