@@ -1,0 +1,23 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 116.2 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  46.31 s  (target 41.25 s for 132 words)
+am_fenrir @1.123  43.52 s  (target 41.25 s for 132 words)
+am_fenrir @1.184  41.89 s  (target 41.25 s for 132 words)
+am_fenrir @1.203  41.07 s  (target 41.25 s for 132 words)
+chose am_fenrir @1.203 (understood 0.985): tempo 0.996 -> about 41.25 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s] 10%|▉         | 34.6M/360M [00:00<00:00, 363MB/s] 21%|██        | 76.4M/360M [00:00<00:00, 407MB/s] 32%|███▏      | 115M/360M [00:00<00:00, 397MB/s]  43%|████▎     | 153M/360M [00:00<00:00, 390MB/s] 53%|█████▎    | 190M/360M [00:00<00:00, 363MB/s] 63%|██████▎   | 226M/360M [00:00<00:00, 304MB/s] 72%|███████▏  | 258M/360M [00:00<00:00, 314MB/s] 81%|████████  | 292M/360M [00:00<00:00, 326MB/s] 90%|█████████ | 326M/360M [00:00<00:00, 334MB/s]100%|██████████| 360M/360M [00:01<00:00, 348MB/s]
+aligned 132 words over 41.74 s, mean confidence 0.98, shortest word 0.04 s
+  0%|                                               | 0.00/461M [00:00<?, ?iB/s] 10%|███▊                                   | 44.8M/461M [00:00<00:00, 470MiB/s] 19%|███████▌                               | 89.6M/461M [00:00<00:00, 434MiB/s] 28%|███████████▍                            | 131M/461M [00:00<00:00, 400MiB/s] 38%|███████████████▏                        | 176M/461M [00:00<00:00, 423MiB/s] 47%|██████████████████▊                     | 216M/461M [00:00<00:00, 399MiB/s] 55%|██████████████████████                  | 255M/461M [00:00<00:00, 391MiB/s] 63%|█████████████████████████▎              | 292M/461M [00:00<00:00, 386MiB/s] 73%|█████████████████████████████           | 335M/461M [00:00<00:00, 406MiB/s] 82%|████████████████████████████████▋       | 377M/461M [00:00<00:00, 416MiB/s] 91%|████████████████████████████████████▌   | 421M/461M [00:01<00:00, 429MiB/s]100%|████████████████████████████████████████| 461M/461M [00:01<00:00, 418MiB/s]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+heard: The Liberty Bell was not named for 1776. For decades, Philadelphia simply called it the state house bell. It rang for meetings and news and nobody saw a symbol. Then people read the words cast into its side, proclaimed liberty throughout all the land, unto all the inhabitants. You see, the country still allowed slavery. Abolitionists read that line as a promise America had broken. In 1835, an anti-slavery magazine printed a new name for it. The Liberty Bell activists spread it and the name stuck for good. After a crack spread up its side and the bell went silent. Its fame came from a fight its makers never imagined. Subscribe if you want the hidden side of every American symbol. Send this to anyone who thinks it rang for independence because...
+intelligibility 0.985 (1.0 = every word understood)
+  replace: said ['proclaim'] -> heard ['proclaimed']
+  replace: said ['later'] -> heard ['after']
+voice 41.74 s, 132 words, timings: ctc
