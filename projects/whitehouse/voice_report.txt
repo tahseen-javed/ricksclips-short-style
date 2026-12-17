@@ -1,0 +1,20 @@
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 135.0 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+am_fenrir @1.000  41.50 s  (target 34.06 s for 109 words)
+am_fenrir @1.218  35.89 s  (target 34.06 s for 109 words)
+am_fenrir @1.284  34.28 s  (target 34.06 s for 109 words)
+chose am_fenrir @1.284 (understood 0.991): tempo 1.006 -> about 34.06 s = 3.20 words/s
+Downloading: "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth" to /home/runner/.cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth
+  0%|          | 0.00/360M [00:00<?, ?B/s] 11%|█         | 40.2M/360M [00:00<00:00, 421MB/s] 26%|██▌       | 92.9M/360M [00:00<00:00, 497MB/s] 39%|███▉      | 140M/360M [00:00<00:00, 466MB/s]  52%|█████▏    | 189M/360M [00:00<00:00, 481MB/s] 66%|██████▌   | 236M/360M [00:00<00:00, 486MB/s] 78%|███████▊  | 283M/360M [00:00<00:00, 474MB/s] 91%|█████████ | 328M/360M [00:00<00:00, 474MB/s]100%|██████████| 360M/360M [00:00<00:00, 474MB/s]
+aligned 109 words over 34.54 s, mean confidence 0.97, shortest word 0.04 s
+  0%|                                               | 0.00/461M [00:00<?, ?iB/s]  5%|█▊                                     | 21.3M/461M [00:00<00:02, 223MiB/s] 12%|████▋                                  | 55.8M/461M [00:00<00:01, 304MiB/s] 19%|███████▍                               | 87.8M/461M [00:00<00:01, 318MiB/s] 27%|██████████▊                             | 125M/461M [00:00<00:01, 346MiB/s] 36%|██████████████▏                         | 164M/461M [00:00<00:00, 370MiB/s] 44%|█████████████████▋                      | 203M/461M [00:00<00:00, 384MiB/s] 52%|████████████████████▊                   | 240M/461M [00:00<00:00, 381MiB/s] 62%|████████████████████████▋               | 285M/461M [00:00<00:00, 410MiB/s] 70%|████████████████████████████            | 324M/461M [00:00<00:00, 387MiB/s] 78%|███████████████████████████████▎        | 361M/461M [00:01<00:00, 379MiB/s] 86%|██████████████████████████████████▍     | 398M/461M [00:01<00:00, 376MiB/s] 97%|██████████████████████████████████████▋ | 445M/461M [00:01<00:00, 412MiB/s]100%|████████████████████████████████████████| 461M/461M [00:01<00:00, 382MiB/s]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+heard: The White House was not painted white to hide fire damage. The legend says British troops burned it in 1814 and America covered the scorch marks. Wrong. The walls were first coated white in 1798. Workers brushed on lime whitewash to protect the soft sandstone from freezing. You see, people already called it the White House before the fire. Written records used the nickname years before the British arrived. Officially, it was the President's House then the executive mansion. In 1901, Theodore Roosevelt made White House its official name. Subscribe and never trust a famous landmark legend again. Send this to anyone who believes the scorch mark story because...
+intelligibility 1.000 (1.0 = every word understood)
+voice 34.54 s, 109 words, timings: ctc
